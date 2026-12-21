@@ -13,6 +13,10 @@ on:
       - "v[0-9]+.[0-9]+.[0-9]+-**"
   pull_request: {}
 
+# Only read access unless a job asks for more
+permissions:
+  contents: read
+
 # Cancel previous PR/branch runs when a new commit is pushed
 concurrency:
   group: ${{ github.ref }}
@@ -26,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: ioBroker/testing-action-check@v2
+      - uses: ioBroker/testing-action-check@455406f55c78e1a9c4ec371b1ea0c4b948775ee2 # v2
         with:
           node-version: '22.x'
           # Uncomment the following line if your adapter cannot be installed using 'npm ci'
@@ -47,13 +51,43 @@ jobs:
         os: [ubuntu-latest, windows-latest]
 
     steps:
-      - uses: ioBroker/testing-action-adapter@v1
+      - uses: ioBroker/testing-action-adapter@afd89d4e3c4012b5c076365cda2491b006676d8b # v1
         with:
           node-version: ${{ matrix.node-version }}
           os: ${{ matrix.os }}
           # Uncomment the following line if your adapter cannot be installed using 'npm ci'
           # install-command: 'npm install'
           build: true
+
+  # GitHub release with the installable package (npm pack) for every version tag.
+  # Install it in ioBroker admin: Adapters → install from custom URL → the URL of the .tgz file.
+  github-release:
+    needs: [check-and-lint, adapter-tests]
+    if: |
+      contains(github.event.head_commit.message, '[skip ci]') == false &&
+      github.event_name == 'push' &&
+      startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.x'
+      - name: Build and pack
+        run: |
+          npm ci
+          npm run build
+          npm pack
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG#v}"
+          NOTES=$(awk -v v="### ${VERSION} " 'index($0, v) == 1 {on=1; next} on && /^### / {exit} on' README.md)
+          gh release create "$TAG" "iobroker.homeknob-${VERSION}.tgz" --title "$TAG" --notes "${NOTES:-Version ${VERSION}}"
 
 # TODO: To enable automatic npm releases, set up trusted publishing in your npm account
 # See https://docs.npmjs.com/trusted-publishers for more details

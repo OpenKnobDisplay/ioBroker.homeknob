@@ -30,7 +30,7 @@ Messages from the knob to the server are written **K → S**, the other directio
 | Name | Format | Example | Notes |
 |---|---|---|---|
 | Knob id | `hk-` + 12 lower-case hex digits of the Wi-Fi MAC | `hk-0123456789ab` | stable for the life of the device |
-| Server id | free string, stable | `iobroker-homeknob-0` | lets a knob notice a different server |
+| Server id | free string, stable, unique in the network | `iobroker-1a2b3c4d-homeknob-0` | lets a knob find and prefer the server it is paired with |
 | Room id | `r` + digits, given by the server | `r3` | stable as long as the room exists |
 | Device id | `d` + digits, given by the server | `d17` | stable as long as the mapping exists |
 | Property key | fixed names per device type (section 5) | `brightness` | |
@@ -61,6 +61,10 @@ so that a knob can keep the selected room.
 - If no `pong` arrives within 10 s the knob reconnects (back-off 1, 2, 5, 10, 30 s). The server drops a
   knob after 60 s without any message.
 - A newer connection with the same knob id replaces the older one.
+
+- With several servers in the network (for example a test system) the knob prefers the one whose `id` in
+  the mDNS TXT record is the server of its key. A paired knob does not start pairing with another server on
+  its own: it goes on searching; the user may forget the key on the knob to pair anew.
 
 ## 4. Messages
 

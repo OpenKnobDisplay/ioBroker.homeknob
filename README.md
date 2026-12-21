@@ -25,11 +25,25 @@ lights, blinds, thermostats, scenes and sensors.
   (mDNS `_homeknob._tcp`), so the knobs find it on their own. Protocol: [doc/protocol.md](doc/protocol.md).
 - Any number of knobs connect. All show the same rooms, devices and favourites and stay in sync; each knob
   chooses its room, scripts can switch it.
-- A new knob shows a six-digit code; confirm it in the settings (tab Test).
+- A new knob shows a six-digit code; type it in the settings (tab Test) to pair it.
+
+### Installation
+
+The adapter is not in the ioBroker repositories yet. Every version is attached to its
+[GitHub release](https://github.com/timo-g/ioBroker.homeknob/releases) as a package file
+`iobroker.homeknob-x.y.z.tgz`. Download it to the ioBroker host and install it there:
+
+```bash
+cd /opt/iobroker
+iobroker url /path/to/iobroker.homeknob-x.y.z.tgz
+```
+
+Then add an instance in admin. Installing from the repository URL does not work: the repository holds the
+TypeScript sources, the built code is only in the package.
 
 ### Setup
 
-The settings guide you: Welcome → Import (from yahka, if installed) → Rooms → Devices → Network → Test.
+The settings guide you: Start → Import (from yahka, if installed) → Rooms → Devices → Network → Test.
 Add a device from any ioBroker object: the adapter suggests type, room and states, you check them.
 
 **Documentation:** [settings, device types and properties](doc/settings.md) ·
@@ -137,15 +151,17 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
+-->
+
+### 0.0.5 (2026-12-21)
+* (timo-g) the server id is unique per ioBroker installation, so knobs find their own adapter when a test system runs in the same network
+* (timo-g) every version tag gets a GitHub release with the installable package
 
 ### 0.0.4 (2026-12-21)
 * (timo-g) pairing only with the code shown on the knob (typed in the tab Test or written to `knobs.<id>.approve`)
 * (timo-g) devices without a room are marked: the knobs do not show them
 * (timo-g) the instance is green as soon as the server waits for knobs; `knobs.<id>.online` tells whether a knob is connected
 * (timo-g) the first tab is called Start
--->
-
-### **WORK IN PROGRESS**
 
 ### 0.0.3 (2026-12-21)
 * (timo-g) devices: list on the left, the properties of the selected device on the right

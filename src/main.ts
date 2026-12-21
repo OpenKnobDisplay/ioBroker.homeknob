@@ -32,6 +32,8 @@ class Homeknob extends utils.Adapter {
 	private bonjour?: Bonjour;
 	private mdnsService?: Service;
 	private listening = '';
+	/** Id of this server for the knobs (welcome, mDNS): unique per ioBroker installation and instance. */
+	private serverId = '';
 	private rooms: RoomRow[] = [];
 	private roomNames = new Map<string, string>();
 	/** `common.type` of each state that commands are written to. */
@@ -91,6 +93,10 @@ class Homeknob extends utils.Adapter {
 		this.roomNames = enums.names;
 		await this.startMapping(toMapping(fixed.settings, enums.names));
 
+		/* knobs prefer the server they are paired with: a test system in the same network needs another id */
+		const uuid = (await this.getForeignObjectAsync('system.meta.uuid'))?.native?.uuid;
+		const inst = this.namespace.replace('.', '-');
+		this.serverId = typeof uuid === 'string' && uuid ? `iobroker-${uuid.slice(0, 8)}-${inst}` : `iobroker-${inst}`;
 		const port = Number(this.config.port) || DEFAULT_PORT;
 		const bind = typeof this.config.bind === 'string' && this.config.bind ? this.config.bind : '0.0.0.0';
 		this.server = new KnobServer(this.hooks());
@@ -126,7 +132,7 @@ class Homeknob extends utils.Adapter {
 				name: `HomeKnob ${this.namespace}`,
 				type: MDNS_TYPE,
 				port,
-				txt: { v: String(PROTOCOL_VERSION), path: WS_PATH, id: `iobroker-${this.namespace.replace('.', '-')}` },
+				txt: { v: String(PROTOCOL_VERSION), path: WS_PATH, id: this.serverId },
 			});
 			this.mdnsService.on('error', (err: Error) => this.log.warn(`mDNS: ${err.message}`));
 			this.log.info('announced in the network (mDNS), knobs find the adapter on their own');
@@ -196,7 +202,7 @@ class Homeknob extends utils.Adapter {
 	/** Connects the protocol server to ioBroker objects and states. */
 	private hooks(): KnobHooks {
 		return {
-			serverId: `iobroker-${this.namespace.replace('.', '-')}`,
+			serverId: this.serverId,
 			getKnob: async id => {
 				const obj = await this.getObjectAsync(`knobs.${id}`);
 				if (!obj) {

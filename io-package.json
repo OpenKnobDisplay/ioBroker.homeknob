@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.4",
+		"version": "0.0.5",
 		"news": {
+			"0.0.5": {
+				"en": "unique server id per installation, GitHub releases with the installable package",
+				"de": "Eindeutige Server-Kennung je Installation, GitHub-Releases mit installierbarem Paket",
+				"ru": "unique server id per installation, GitHub releases with the installable package",
+				"pt": "unique server id per installation, GitHub releases with the installable package",
+				"nl": "unique server id per installation, GitHub releases with the installable package",
+				"fr": "unique server id per installation, GitHub releases with the installable package",
+				"it": "unique server id per installation, GitHub releases with the installable package",
+				"es": "unique server id per installation, GitHub releases with the installable package",
+				"pl": "unique server id per installation, GitHub releases with the installable package",
+				"uk": "unique server id per installation, GitHub releases with the installable package",
+				"zh-cn": "unique server id per installation, GitHub releases with the installable package"
+			},
 			"0.0.4": {
 				"en": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
 				"de": "Koppeln nur mit dem Code vom Knob, Warnung bei Geräten ohne Raum, grün sobald der Server läuft",
