@@ -1,6 +1,6 @@
 {
   "name": "iobroker.homeknob",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Connects HomeKnob rotary displays and maps ioBroker states to HomeKnob devices",
   "author": {
     "name": "timo-g",

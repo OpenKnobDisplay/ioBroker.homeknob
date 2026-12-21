@@ -13,6 +13,7 @@ import {
 	type PropertySpec,
 	type ResError,
 	type Value,
+	ADAPTER_KEYS,
 	DEVICE_TYPES,
 	valueFits,
 } from './protocol';
@@ -62,6 +63,8 @@ export interface PropConfig {
 	max?: number | null;
 	step?: number | null;
 	unit?: string;
+	/** Travel time in seconds (position, brightness). */
+	travel?: number | null;
 }
 
 /** The mapping part of the instance settings. */
@@ -82,6 +85,7 @@ const KEYS: Record<string, { kind: Kind; w: boolean; spec?: PropertySpec }> = {
 	stop: { kind: 'momentary', w: true },
 	tilt: { kind: 'number', w: true, spec: { min: 0, max: 100, step: 1, unit: '%' } },
 	moving: { kind: 'text', w: false, spec: { values: ['up', 'down', 'stop'] } },
+	working: { kind: 'bool', w: false },
 	setpoint: { kind: 'number', w: true, spec: { min: 5, max: 30, step: 0.5, unit: '°C' } },
 	actual: { kind: 'number', w: false, spec: { unit: '°C' } },
 	mode: { kind: 'text', w: true },
@@ -266,6 +270,10 @@ export class Mapper {
 	private readonly byState = new Map<string, Prop[]>();
 	private readonly vals = new Map<string, Record<string, Value>>();
 	private readonly lastLevel = new Map<string, number>();
+	/** Blinds with a `working` state: motor runs, direction from the state and target of the last command. */
+	private readonly working = new Map<string, boolean | undefined>();
+	private readonly direction = new Map<string, string>();
+	private readonly target = new Map<string, number>();
 
 	public constructor(cfg: MappingConfig) {
 		const roomId = new Map(cfg.rooms.map(r => [r.name, r.id]));
@@ -290,7 +298,10 @@ export class Mapper {
 				}
 				continue;
 			}
-			const allowed = DEVICE_TYPES[dev.type as DeviceType] as readonly string[];
+			const allowed = [
+				...(DEVICE_TYPES[dev.type as DeviceType] as readonly string[]),
+				...(ADAPTER_KEYS[dev.type as DeviceType] ?? []),
+			];
 			const def = KEYS[pc.key];
 			if (!def || !allowed.includes(pc.key)) {
 				this.warnings.push(`device ${dev.id} (${dev.name}): ${dev.type} has no property ${pc.key}`);
@@ -338,6 +349,9 @@ export class Mapper {
 			if (pc.unit) {
 				p.spec.unit = pc.unit;
 			}
+			if ((pc.key === 'position' || pc.key === 'brightness') && typeof pc.travel === 'number' && pc.travel >= 0) {
+				p.spec.travel = pc.travel;
+			}
 			if (p.kind === 'text' && convert === 'map' && !p.spec.values) {
 				p.spec.values = [...new Set(p.table.map(t => t[1]))];
 			}
@@ -351,7 +365,13 @@ export class Mapper {
 				this.byState.set(p.read, list);
 			}
 			const s = specs.get(dev.id) ?? {};
-			s[pc.key] = p.spec;
+			if (pc.key === 'working') {
+				/* not a knob property: the knob sees it as `moving` */
+				this.working.set(dev.id, undefined);
+				s.moving ??= { ...KEYS.moving.spec };
+			} else {
+				s[pc.key] = p.spec;
+			}
 			specs.set(dev.id, s);
 		}
 		const usedRooms = new Set<string>();
@@ -410,17 +430,30 @@ export class Mapper {
 			if (p.ackOnly && !ack) {
 				continue;
 			}
-			const v = this.fromState(p, val);
+			let v = this.fromState(p, val);
 			if (v === undefined) {
 				continue;
 			}
+			let key = p.key;
+			if (this.working.has(p.dev) && (key === 'working' || key === 'moving')) {
+				if (key === 'working') {
+					this.working.set(p.dev, v === true);
+				} else {
+					this.direction.set(p.dev, String(v));
+				}
+				key = 'moving';
+				v = this.movingOf(p.dev);
+				if (v === undefined) {
+					continue;
+				}
+			}
 			const cur = this.vals.get(p.dev) ?? {};
-			if (cur[p.key] === v) {
+			if (cur[key] === v) {
 				continue;
 			}
-			cur[p.key] = v;
+			cur[key] = v;
 			this.vals.set(p.dev, cur);
-			(out[p.dev] ??= {})[p.key] = v;
+			(out[p.dev] ??= {})[key] = v;
 		}
 		return out;
 	}
@@ -472,7 +505,36 @@ export class Mapper {
 			return { ok: false, err: 'range' };
 		}
 		const out = this.toState(p, val);
+		if (out !== undefined && key === 'position' && typeof val === 'number') {
+			this.target.set(dev, val);
+		}
 		return out === undefined ? { ok: false, err: 'range' } : { ok: true, writes: [{ id: p.write, val: out }] };
+	}
+
+	/**
+	 * `moving` of a blind with a `working` state: stop while the motor is off; while it runs the direction
+	 * state, else the direction towards the last commanded position.
+	 *
+	 * @param dev - Device id
+	 */
+	private movingOf(dev: string): Value | undefined {
+		const w = this.working.get(dev);
+		if (w === undefined) {
+			return this.direction.get(dev);
+		}
+		if (!w) {
+			return 'stop';
+		}
+		const dir = this.direction.get(dev);
+		if (dir === 'up' || dir === 'down') {
+			return dir;
+		}
+		const target = this.target.get(dev);
+		const pos = this.vals.get(dev)?.position;
+		if (target === undefined || typeof pos !== 'number' || target === pos) {
+			return undefined;
+		}
+		return target > pos ? 'up' : 'down';
 	}
 
 	private fromState(p: Prop, val: unknown): Value | undefined {

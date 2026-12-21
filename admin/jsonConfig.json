@@ -615,6 +615,17 @@
 								"md": 1
 							},
 							{
+								"attr": "p_brightness_travel",
+								"type": "number",
+								"label": "Travel time (s)",
+								"help": "From 0 to 100 %. The knob keeps showing the target while the device moves and animates the actual value. Empty: blind 30 s, dimmer 3 s.",
+								"min": 0,
+								"max": 600,
+								"hidden": "![\"light\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
 								"attr": "_div_ct",
 								"type": "divider",
 								"hidden": "![\"light\"].includes(data.type)",
@@ -827,6 +838,17 @@
 								"md": 1
 							},
 							{
+								"attr": "p_position_travel",
+								"type": "number",
+								"label": "Travel time (s)",
+								"help": "From 0 to 100 %. The knob keeps showing the target while the device moves and animates the actual value. Empty: blind 30 s, dimmer 3 s.",
+								"min": 0,
+								"max": 600,
+								"hidden": "![\"blind\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
 								"attr": "_div_stop",
 								"type": "divider",
 								"hidden": "![\"blind\"].includes(data.type)",
@@ -1027,6 +1049,67 @@
 							},
 							{
 								"attr": "p_moving_ack",
+								"type": "checkbox",
+								"label": "Only confirmed values",
+								"hidden": "![\"blind\"].includes(data.type)",
+								"expertMode": true,
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "_div_working",
+								"type": "divider",
+								"hidden": "![\"blind\"].includes(data.type)",
+								"height": 1
+							},
+							{
+								"attr": "p_working",
+								"type": "objectId",
+								"label": "prop_working",
+								"help": "propHelp_working",
+								"hidden": "![\"blind\"].includes(data.type)",
+								"xs": 12,
+								"md": 8,
+								"newLine": true
+							},
+							{
+								"attr": "p_working_conv",
+								"type": "select",
+								"label": "Conversion",
+								"hidden": "![\"blind\"].includes(data.type)",
+								"xs": 6,
+								"md": 2,
+								"default": "none",
+								"options": [
+									{
+										"value": "none",
+										"label": "No conversion"
+									},
+									{
+										"value": "map",
+										"label": "Value table"
+									},
+									{
+										"value": "level",
+										"label": "On/off from level"
+									},
+									{
+										"value": "not",
+										"label": "Invert on/off"
+									}
+								]
+							},
+							{
+								"attr": "p_working_param",
+								"type": "text",
+								"label": "Parameter",
+								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_working_conv)",
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "p_working_ack",
 								"type": "checkbox",
 								"label": "Only confirmed values",
 								"hidden": "![\"blind\"].includes(data.type)",

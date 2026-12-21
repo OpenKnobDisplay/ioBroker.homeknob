@@ -7,7 +7,7 @@
  * HomeKnob room that belongs to it. Older settings (a separate property table, rooms by name) are still read.
  */
 import { type Convert, type DeviceConfig, type MappingConfig, type PropConfig, CONVERTS } from './mapping';
-import { DEVICE_TYPES } from './protocol';
+import { ADAPTER_KEYS, DEVICE_TYPES, type DeviceType } from './protocol';
 
 /** A room row: ioBroker room enum, optional own name, icon. Ids look like `r3` and are given by the adapter. */
 export interface RoomRow {
@@ -50,6 +50,7 @@ export const PROP_FIELDS = {
 	max: '_max',
 	step: '_step',
 	unit: '_unit',
+	travel: '_travel',
 } as const;
 
 /**
@@ -80,7 +81,8 @@ function optNum(x: unknown): number | null {
  * @param type - Device type
  */
 export function keysOf(type: string): readonly string[] {
-	return (DEVICE_TYPES as Record<string, readonly string[]>)[type] ?? [];
+	const own = (DEVICE_TYPES as Record<string, readonly string[]>)[type] ?? [];
+	return [...own, ...(ADAPTER_KEYS[type as DeviceType] ?? [])];
 }
 
 /**
@@ -111,7 +113,7 @@ export function propsOfRow(row: DeviceRow): PropConfig[] {
 		if (row[propField(key, 'ackOnly')] === true) {
 			p.ackOnly = true;
 		}
-		for (const k of ['min', 'max', 'step'] as const) {
+		for (const k of ['min', 'max', 'step', 'travel'] as const) {
 			const n = optNum(row[propField(key, k)]);
 			if (n !== null) {
 				p[k] = n;
@@ -155,7 +157,7 @@ export function rowFromDevice(dev: DeviceConfig, props: PropConfig[]): DeviceRow
 		if (p.ackOnly) {
 			row[propField(p.key, 'ackOnly')] = true;
 		}
-		for (const k of ['min', 'max', 'step'] as const) {
+		for (const k of ['min', 'max', 'step', 'travel'] as const) {
 			if (typeof p[k] === 'number') {
 				row[propField(p.key, k)] = p[k];
 			}

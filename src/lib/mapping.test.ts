@@ -129,6 +129,37 @@ describe('mapping => values', () => {
 		assert.deepEqual(m.stateChanged('knx.blind.dir', 7, true), {}); /* not in the table */
 	});
 
+	it('sends the travel time of positions and dimmers', () => {
+		const cfg: MappingConfig = {
+			...CFG,
+			props: CFG.props.map(p =>
+				p.key === 'position' || p.key === 'brightness' ? { ...p, travel: p.key === 'position' ? 25 : 2 } : p,
+			),
+		};
+		const m = new Mapper(cfg);
+		assert.equal(m.layout.devices.find(d => d.id === 'd2')?.props.position.travel, 25);
+		assert.equal(m.layout.devices.find(d => d.id === 'd1')?.props.brightness.travel, 2);
+	});
+
+	it('turns a working state into moving', () => {
+		const cfg: MappingConfig = {
+			...CFG,
+			props: [
+				...CFG.props.filter(p => p.key !== 'moving'),
+				{ device: 'd2', key: 'working', state: 'knx.blind.run' },
+			],
+		};
+		const m = new Mapper(cfg);
+		assert.deepEqual(m.warnings, []);
+		const d2 = m.layout.devices.find(d => d.id === 'd2');
+		assert.equal(d2?.props.working, undefined); /* adapter only */
+		assert.deepEqual(d2?.props.moving, { values: ['up', 'down', 'stop'] });
+		m.stateChanged('knx.blind.pos', 80, true); /* inverted: 20 % */
+		assert.equal(m.command('d2', 'position', 100).ok, true);
+		assert.deepEqual(m.stateChanged('knx.blind.run', true, true), { d2: { moving: 'up' } });
+		assert.deepEqual(m.stateChanged('knx.blind.run', false, true), { d2: { moving: 'stop' } });
+	});
+
 	it('reads numbers and switches from text', () => {
 		const m = new Mapper(CFG);
 		assert.deepEqual(m.stateChanged('hm.trv.ACTUAL', '20,5', true), { d3: { actual: 20.5 } });

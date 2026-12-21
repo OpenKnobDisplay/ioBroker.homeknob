@@ -141,7 +141,12 @@ Sent after `welcome` if the knob's `rev` differs, and to all connected knobs whe
 - Order of `rooms` and `devices` is the display order. `favorites` is shared by all knobs.
 - `room: null` = not in a room (scenes, global devices); shown under favourites or scenes.
 - A property lists only what the knob needs: `w` (writable, default `false`), `min`, `max`, `step`,
-  `unit`, `values` (allowed values of a text property). Values are not part of the layout.
+  `unit`, `values` (allowed values of a text property), `travel` (seconds from `min` to `max`, only
+  `position` and `brightness`). Values are not part of the layout.
+- `travel`: devices with a travel time report intermediate values while they move. After a `set` the knob
+  keeps showing the target until the device reports it (within one step or 2 %), a blind reports
+  `moving: stop` after moving, or `travel` plus a reserve has passed; meanwhile it shows the reported
+  actual value separately. Without `travel` the knob assumes 30 s for `position` and 3 s for `brightness`.
 - `rev` changes whenever anything in the layout changes. The knob may cache the layout (PSRAM or flash).
 - Large layouts may be split: `{"t": "layout", "rev": "…", "part": 1, "parts": 3, …}`; rooms and devices of
   all parts are joined; `favorites` comes with part 1.
@@ -256,7 +261,7 @@ states for target and actual value) is the server's job.
 | `blind` | `position` | number 0–100 (%), 0 = closed, 100 = open | |
 | | `stop` | momentary | optional |
 | | `tilt` | number 0–100 (%) | optional, later |
-| | `moving` | text `up`, `down`, `stop` | optional, read only |
+| | `moving` | text `up`, `down`, `stop` | optional, read only; the server may derive it from a "working" state |
 | `thermostat` | `setpoint` | number (°C) | |
 | | `actual` | number (°C) | read only |
 | | `mode` | text from `values` | optional, for example `auto`, `eco`, `off` |

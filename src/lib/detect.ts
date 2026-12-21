@@ -29,6 +29,7 @@ const ROLES: Array<[RegExp, string]> = [
 	[/^level\.(blind|curtain|shutter)$/, 'position'],
 	[/^button\.stop/, 'stop'],
 	[/^level\.tilt$/, 'tilt'],
+	[/^indicator\.working$/, 'working'],
 	[/^level\.temperature$/, 'setpoint'],
 	[/^value\.temperature$/, 'temperature'],
 	[/^value\.humidity$/, 'humidity'],
@@ -50,6 +51,8 @@ const NAMES: Array<[RegExp, string]> = [
 	[/^(HUMIDITY|ACTUAL_HUMIDITY)$/, 'humidity'],
 	[/^(LEVEL_2|SLATS_LEVEL|TILT)$/, 'tilt'],
 	[/^(STOP)$/, 'stop'],
+	[/^(WORKING|ACTIVITY_STATE_WORKING)$/, 'working'],
+	[/^(DIRECTION)$/, 'moving'],
 	[/^(MOTION|PRESENCE_DETECTION_STATE)$/, 'motion'],
 	[/^(LOW_BAT|LOWBAT)$/, 'battery_low'],
 	[/^(CO2|CARBON_DIOXIDE)$/, 'co2'],
@@ -130,7 +133,7 @@ export function suggestDevice(name: string, rootRole: string, states: StateInfo[
 	const allowed: Record<DeviceType, string[]> = {
 		light: ['on', 'brightness', 'ct'],
 		switch: ['on'],
-		blind: ['position', 'stop', 'tilt'],
+		blind: ['position', 'stop', 'tilt', 'moving', 'working'],
 		thermostat: ['setpoint', 'actual', 'humidity'],
 		scene: ['trigger'],
 		sensor: ['temperature', 'humidity', 'contact', 'motion', 'co2', 'battery_low'],
@@ -148,6 +151,11 @@ export function suggestDevice(name: string, rootRole: string, states: StateInfo[
 			const min = st.min ?? 0;
 			p.convert = 'scale';
 			p.param = `${min}..${st.max}`;
+		}
+		/* Homematic DIRECTION: 0 none, 1 up, 2 down */
+		if (key === 'moving' && st.type === 'number') {
+			p.convert = 'map';
+			p.param = '0=stop;1=up;2=down';
 		}
 		props.push(p);
 	}

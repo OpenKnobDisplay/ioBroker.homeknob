@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.5",
+		"version": "0.0.6",
 		"news": {
+			"0.0.6": {
+				"en": "travel time for blinds and dimmers, optional working state for blinds",
+				"de": "Laufzeit für Rollläden und Dimmer, optionaler Datenpunkt „fährt“ für Rollläden",
+				"ru": "travel time for blinds and dimmers, optional working state for blinds",
+				"pt": "travel time for blinds and dimmers, optional working state for blinds",
+				"nl": "travel time for blinds and dimmers, optional working state for blinds",
+				"fr": "travel time for blinds and dimmers, optional working state for blinds",
+				"it": "travel time for blinds and dimmers, optional working state for blinds",
+				"es": "travel time for blinds and dimmers, optional working state for blinds",
+				"pl": "travel time for blinds and dimmers, optional working state for blinds",
+				"uk": "travel time for blinds and dimmers, optional working state for blinds",
+				"zh-cn": "travel time for blinds and dimmers, optional working state for blinds"
+			},
 			"0.0.5": {
 				"en": "unique server id per installation, GitHub releases with the installable package",
 				"de": "Eindeutige Server-Kennung je Installation, GitHub-Releases mit installierbarem Paket",

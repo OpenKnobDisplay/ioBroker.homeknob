@@ -23,6 +23,15 @@ export const DEVICE_TYPES = {
 } as const;
 export type DeviceType = keyof typeof DEVICE_TYPES;
 
+/**
+ * Keys that only the adapter knows: they are configured like properties but not sent to the knobs.
+ * `working` (blind): true while the motor runs; together with `moving` (direction) or the last command it
+ * gives the knob's `moving`.
+ */
+export const ADAPTER_KEYS: Partial<Record<DeviceType, readonly string[]>> = {
+	blind: ['working'],
+};
+
 export type Value = boolean | number | string | null;
 
 /** Description of one property in a layout; values are sent separately. */
@@ -33,6 +42,8 @@ export interface PropertySpec {
 	step?: number;
 	unit?: string;
 	values?: string[];
+	/** Seconds from min to max (position, brightness): the knob keeps the target while the device moves. */
+	travel?: number;
 }
 
 export interface Room {

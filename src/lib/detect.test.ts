@@ -26,6 +26,22 @@ describe('detect', () => {
 		]);
 	});
 
+	it('finds working and direction of a blind', () => {
+		const s = suggestDevice('Rollladen Diele', '', [
+			{ id: 'x.LEVEL', type: 'number', write: true, min: 0, max: 100 },
+			{ id: 'x.DIRECTION', type: 'number', write: false },
+			{ id: 'x.WORKING', type: 'boolean', write: false },
+			{ id: 'x.STOP', type: 'boolean', write: true },
+		]);
+		assert.equal(s?.type, 'blind');
+		assert.deepEqual(s?.props, [
+			{ key: 'position', state: 'x.LEVEL' },
+			{ key: 'stop', state: 'x.STOP' },
+			{ key: 'moving', state: 'x.DIRECTION', convert: 'map', param: '0=stop;1=up;2=down' },
+			{ key: 'working', state: 'x.WORKING' },
+		]);
+	});
+
 	it('finds a thermostat by roles', () => {
 		const s = suggestDevice('Heizung', '', [
 			{ id: 't.set', role: 'level.temperature', type: 'number', write: true },

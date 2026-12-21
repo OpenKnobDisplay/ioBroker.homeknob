@@ -25,7 +25,7 @@ const t = (en, de, key = en) => {
 const TYPES = {
 	light: ['on', 'brightness', 'ct'],
 	switch: ['on'],
-	blind: ['position', 'stop', 'tilt', 'moving'],
+	blind: ['position', 'stop', 'tilt', 'moving', 'working'],
 	thermostat: ['setpoint', 'actual', 'mode', 'humidity'],
 	scene: ['trigger'],
 	sensor: ['temperature', 'humidity', 'contact', 'motion', 'co2', 'voc', 'air_quality', 'battery_low'],
@@ -81,11 +81,20 @@ const PROPS = {
 	moving: [
 		['Moving', 'Fahrtrichtung'],
 		[
-			'Text up/down/stop, or a value table such as 0=stop;1=up;2=down.',
-			'Text up/down/stop oder eine Wertetabelle wie 0=stop;1=up;2=down.',
+			'Text up/down/stop, or a value table such as 0=stop;1=up;2=down (optional).',
+			'Text up/down/stop oder eine Wertetabelle wie 0=stop;1=up;2=down (optional).',
 		],
 		false,
 		'text',
+	],
+	working: [
+		['Working', 'Fährt'],
+		[
+			'true while the motor runs, for example WORKING (optional). With it the knob knows when the blind has stopped.',
+			'true, solange der Motor läuft, z. B. WORKING (optional). Damit weiß der Knob, wann der Rollladen steht.',
+		],
+		false,
+		'bool',
 	],
 	setpoint: [
 		['Target temperature', 'Solltemperatur'],
@@ -438,6 +447,21 @@ for (const [key, [[en, de], [hEn, hDe], writable, kind]] of Object.entries(PROPS
 			expertMode: true,
 			xs: 4,
 			md: 1,
+		};
+	}
+	if (key === 'position' || key === 'brightness') {
+		devItems[`p_${key}_travel`] = {
+			type: 'number',
+			label: t('Travel time (s)', 'Laufzeit (s)'),
+			help: t(
+				'From 0 to 100 %. The knob keeps showing the target while the device moves and animates the actual value. Empty: blind 30 s, dimmer 3 s.',
+				'Von 0 bis 100 %. Der Knob zeigt während der Fahrt weiter das Ziel und animiert den Ist-Wert. Leer: Rollladen 30 s, Dimmer 3 s.',
+			),
+			min: 0,
+			max: 600,
+			hidden,
+			xs: 6,
+			md: 2,
 		};
 	}
 }
