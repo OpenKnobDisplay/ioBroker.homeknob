@@ -1,0 +1,16 @@
+{"t": "layout", "rev": "b7c2e1",
+ "rooms": [
+   {"id": "r1", "name": "Lounge", "icon": "sofa"},
+   {"id": "r2", "name": "Atelier", "icon": "desk"}
+ ],
+ "favorites": ["d17", "d20"],
+ "devices": [
+   {"id": "d17", "room": "r1", "type": "light", "name": "Ceiling",
+    "props": {"on": {"w": true}, "brightness": {"w": true, "min": 0, "max": 100, "step": 1, "unit": "%"}}},
+   {"id": "d18", "room": "r1", "type": "blind", "name": "Window",
+    "props": {"position": {"w": true, "min": 0, "max": 100, "step": 5, "unit": "%"}, "stop": {"w": true}}},
+   {"id": "d19", "room": "r2", "type": "thermostat", "name": "Radiator",
+    "props": {"setpoint": {"w": true, "min": 5, "max": 30, "step": 0.5, "unit": "°C"},
+              "actual": {"unit": "°C"}, "mode": {"w": true, "values": ["auto", "eco", "off"]}}},
+   {"id": "d20", "room": null, "type": "scene", "name": "Good night", "props": {"trigger": {"w": true}}}
+ ]}

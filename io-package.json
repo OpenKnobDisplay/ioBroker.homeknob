@@ -1,0 +1,114 @@
+{
+	"common": {
+		"name": "homeknob",
+		"version": "0.0.1",
+		"news": {
+			"0.0.1": {
+				"en": "initial release",
+				"de": "Erstveröffentlichung",
+				"ru": "Начальная версия",
+				"pt": "lançamento inicial",
+				"nl": "Eerste uitgave",
+				"fr": "Première version",
+				"it": "Versione iniziale",
+				"es": "Versión inicial",
+				"pl": "Pierwsze wydanie",
+				"uk": "Початкова версія",
+				"zh-cn": "首次出版"
+			}
+		},
+		"titleLang": {
+			"en": "HomeKnob",
+			"de": "HomeKnob",
+			"ru": "ГлавнаяРучка",
+			"pt": "Botão inicial",
+			"nl": "HomeKnop",
+			"fr": "AccueilBouton",
+			"it": "HomeManopola",
+			"es": "InicioPerilla",
+			"pl": "Strona głównaPokrętło",
+			"uk": "HomeKnob",
+			"zh-cn": "主页旋钮"
+		},
+		"desc": {
+			"en": "Connects HomeKnob rotary displays and maps ioBroker states to HomeKnob devices",
+			"de": "Verbindet HomeKnob-Drehdisplays und ordnet HomeKnob-Geräten ioBroker-Zustände zu",
+			"ru": "Подключает поворотные дисплеи HomeKnob и отображает состояния ioBroker на устройствах HomeKnob.",
+			"pt": "Conecta monitores rotativos HomeKnob e mapeia estados ioBroker para dispositivos HomeKnob",
+			"nl": "Verbindt HomeKnob-draaidisplays en wijst ioBroker-statussen toe aan HomeKnob-apparaten",
+			"fr": "Connecte les écrans rotatifs HomeKnob et mappe les états ioBroker aux appareils HomeKnob",
+			"it": "Collega i display rotanti di HomeKnob e mappa gli stati di ioBroker sui dispositivi HomeKnob",
+			"es": "Conecta pantallas giratorias HomeKnob y asigna estados de ioBroker a dispositivos HomeKnob",
+			"pl": "Łączy obrotowe wyświetlacze HomeKnob i mapuje stany ioBroker na urządzenia HomeKnob",
+			"uk": "Підключає поворотні дисплеї HomeKnob і відображає стани ioBroker на пристроях HomeKnob",
+			"zh-cn": "连接 HomeKnob 旋转显示器并将 ioBroker 状态映射到 HomeKnob 设备"
+		},
+		"authors": [
+			"timo-g <32018557+timo-g@users.noreply.github.com>"
+		],
+		"keywords": [
+			"homeknob",
+			"knob",
+			"display",
+			"remote",
+			"smarthome"
+		],
+		"licenseInformation": {
+			"type": "free",
+			"license": "Apache-2.0"
+		},
+		"platform": "Javascript/Node.js",
+		"icon": "homeknob.png",
+		"enabled": true,
+		"extIcon": "https://raw.githubusercontent.com/timo-g/ioBroker.homeknob/main/admin/homeknob.png",
+		"readme": "https://github.com/timo-g/ioBroker.homeknob/blob/main/README.md",
+		"loglevel": "info",
+		"tier": 3,
+		"nogit": true,
+		"mode": "daemon",
+		"type": "iot-systems",
+		"compact": true,
+		"connectionType": "local",
+		"dataSource": "push",
+		"adminUI": {
+			"config": "json"
+		},
+		"dependencies": [
+			{
+				"js-controller": ">=6.0.11"
+			}
+		],
+		"globalDependencies": [
+			{
+				"admin": ">=7.6.20"
+			}
+		]
+	},
+	"native": {
+		"port": 8099
+	},
+	"objects": [],
+	"instanceObjects": [
+		{
+			"_id": "info",
+			"type": "channel",
+			"common": {
+				"name": "Information"
+			},
+			"native": {}
+		},
+		{
+			"_id": "info.connection",
+			"type": "state",
+			"common": {
+				"role": "indicator.connected",
+				"name": "Device or service connected",
+				"type": "boolean",
+				"read": true,
+				"write": false,
+				"def": false
+			},
+			"native": {}
+		}
+	]
+}

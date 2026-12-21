@@ -1,0 +1,57 @@
+{
+	"cli": true,
+	"target": "directory",
+	"adapterName": "homeknob",
+	"title": "HomeKnob",
+	"description": "Connects HomeKnob rotary displays and maps ioBroker states to HomeKnob devices",
+	"keywords": [
+		"homeknob",
+		"knob",
+		"display",
+		"remote",
+		"smarthome"
+	],
+	"expert": "yes",
+	"features": [
+		"adapter"
+	],
+	"adminFeatures": [],
+	"type": "iot-systems",
+	"startMode": "daemon",
+	"connectionType": "local",
+	"dataSource": "push",
+	"connectionIndicator": "yes",
+	"adapterSettings": [
+		{
+			"key": "port",
+			"inputType": "number",
+			"defaultValue": 8099,
+			"label": "WebSocket port for the knobs"
+		}
+	],
+	"language": "TypeScript",
+	"nodeVersion": "22",
+	"adminUi": "json",
+	"tools": [
+		"ESLint",
+		"type checking"
+	],
+	"eslintConfig": "official",
+	"i18n": "words.js",
+	"releaseScript": "yes",
+	"devServer": "local",
+	"devServerPort": 8081,
+	"indentation": "Tab",
+	"quotes": "single",
+	"authorName": "timo-g",
+	"authorGithub": "timo-g",
+	"authorEmail": "32018557+timo-g@users.noreply.github.com",
+	"contributors": [],
+	"gitRemoteProtocol": "HTTPS",
+	"gitCommit": "no",
+	"defaultBranch": "main",
+	"license": "Apache License 2.0",
+	"dependabot": "yes",
+	"creatorVersion": "4.3.0",
+	"replay": "/private/tmp/claude-501/s/449182536393/scratchpad/.create-adapter.json"
+}
