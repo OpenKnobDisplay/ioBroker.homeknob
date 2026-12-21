@@ -140,6 +140,9 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 -->
 
 ### **WORK IN PROGRESS**
+* (timo-g) scripts can show a room by its name, the ids are no longer shown in the settings
+
+### 0.0.2 (2026-12-21)
 * (timo-g) initial release: WebSocket server, pairing, per-knob states, protocol version 1
 * (timo-g) mapping of states to devices with conversions, import from yahka
 * (timo-g) guided settings: welcome, import with result, rooms from ioBroker rooms with icons, devices with suggested properties, network, connection test with pairing

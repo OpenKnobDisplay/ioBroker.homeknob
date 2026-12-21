@@ -114,8 +114,8 @@ Alles lässt sich danach ändern.
 |---|---|
 | `info.connection` | mindestens ein Knob ist verbunden |
 | `knobs.<id>.online` | Knob verbunden |
-| `knobs.<id>.room` | gezeigter Raum; eine Raum-ID (`r1`, …) schreiben, um diesen Raum zu zeigen |
-| `knobs.all.room` | Raum-ID schreiben, um sie auf allen Knobs zu zeigen |
+| `knobs.<id>.room` | gezeigter Raum; einen Raumnamen (oder seinen ioBroker-Raum) schreiben, um diesen Raum zu zeigen |
+| `knobs.all.room` | Raumnamen schreiben, um ihn auf allen Knobs zu zeigen |
 | `knobs.<id>.battery`, `.charging`, `.rssi`, `.firmware` | vom Knob gemeldet |
 | `knobs.<id>.pairingCode`, `.approve` | Koppeln (geht auch im Reiter Test) |
 | `knobs.<id>.events.*` | Eingaben am Knob, für Skripte |

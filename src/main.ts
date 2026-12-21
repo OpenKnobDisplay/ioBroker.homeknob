@@ -11,7 +11,16 @@ import { type StateInfo, suggestDevice } from './lib/detect';
 import { type KnobHooks, type KnobRecord, KnobServer } from './lib/knobServer';
 import { type MappingConfig, Mapper, coerceToType } from './lib/mapping';
 import { DEFAULT_PORT, KNOB_ID_RE, PROTOCOL_VERSION, WS_PATH } from './lib/protocol';
-import { type DeviceRow, type Settings, fixSettings, propField, rowFromDevice, toMapping } from './lib/settings';
+import {
+	type DeviceRow,
+	type RoomRow,
+	type Settings,
+	findRoom,
+	fixSettings,
+	propField,
+	rowFromDevice,
+	toMapping,
+} from './lib/settings';
 import { importYahka, roomFromEnums } from './lib/yahkaImport';
 
 /** Service type the knobs look for (`_homeknob._tcp`). */
@@ -23,6 +32,8 @@ class Homeknob extends utils.Adapter {
 	private bonjour?: Bonjour;
 	private mdnsService?: Service;
 	private listening = '';
+	private rooms: RoomRow[] = [];
+	private roomNames = new Map<string, string>();
 	/** `common.type` of each state that commands are written to. */
 	private readonly writeTypes = new Map<string, string | undefined>();
 
@@ -76,6 +87,8 @@ class Homeknob extends utils.Adapter {
 			await this.updateConfig({ ...fixed.settings });
 			return;
 		}
+		this.rooms = fixed.settings.rooms;
+		this.roomNames = enums.names;
 		await this.startMapping(toMapping(fixed.settings, enums.names));
 
 		const port = Number(this.config.port) || DEFAULT_PORT;
@@ -558,7 +571,13 @@ class Homeknob extends utils.Adapter {
 			return;
 		}
 		if (what === 'room' && typeof state.val === 'string' && state.val) {
-			const n = this.server.show(knob, state.val);
+			/* a room id (r1), the room name or the ioBroker room */
+			const room = findRoom(this.rooms, this.roomNames, state.val);
+			if (!room) {
+				this.log.warn(`room ${state.val} is not a room of the knobs`);
+				return;
+			}
+			const n = this.server.show(knob, room);
 			if (!n) {
 				this.log.info(`no connected knob for ${knob}; room ${state.val} not shown`);
 			}

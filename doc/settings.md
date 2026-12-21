@@ -111,8 +111,8 @@ Everything can be changed afterwards.
 |---|---|
 | `info.connection` | at least one knob is connected |
 | `knobs.<id>.online` | knob connected |
-| `knobs.<id>.room` | room shown on the knob; write a room id (`r1`, …) to show that room |
-| `knobs.all.room` | write a room id to show it on all knobs |
+| `knobs.<id>.room` | room shown on the knob; write a room name (or its ioBroker room) to show that room |
+| `knobs.all.room` | write a room name to show it on all knobs |
 | `knobs.<id>.battery`, `.charging`, `.rssi`, `.firmware` | reported by the knob |
 | `knobs.<id>.pairingCode`, `.approve` | pairing (also possible in the tab Test) |
 | `knobs.<id>.events.*` | inputs of the knob, for scripts |

@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.1",
+		"version": "0.0.2",
 		"news": {
+			"0.0.2": {
+				"en": "guided settings, device suggestions, mDNS, logo, documentation",
+				"de": "Geführte Einstellungen, Gerätevorschläge, mDNS, Logo, Dokumentation",
+				"ru": "guided settings, device suggestions, mDNS, logo, documentation",
+				"pt": "guided settings, device suggestions, mDNS, logo, documentation",
+				"nl": "guided settings, device suggestions, mDNS, logo, documentation",
+				"fr": "guided settings, device suggestions, mDNS, logo, documentation",
+				"it": "guided settings, device suggestions, mDNS, logo, documentation",
+				"es": "guided settings, device suggestions, mDNS, logo, documentation",
+				"pl": "guided settings, device suggestions, mDNS, logo, documentation",
+				"uk": "guided settings, device suggestions, mDNS, logo, documentation",
+				"zh-cn": "guided settings, device suggestions, mDNS, logo, documentation"
+			},
 			"0.0.1": {
 				"en": "initial release",
 				"de": "Erstveröffentlichung",

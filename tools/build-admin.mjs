@@ -310,7 +310,6 @@ const rooms = {
 						label: t(`${e} ${en}`, `${e} ${de}`, `icon_${v}`),
 					})),
 				},
-				{ type: 'text', attr: 'id', title: 'ID', width: '5%', readOnly: true },
 			],
 		},
 	},
@@ -332,12 +331,16 @@ const devItems = {
 	},
 	room: { type: 'room', label: t('Room', 'Raum'), xs: 12, sm: 6, md: 3, allowDeactivate: true },
 	favorite: { type: 'checkbox', label: t('Favourite', 'Favorit'), xs: 12, sm: 6, md: 2 },
-	id: { type: 'text', label: 'ID', readOnly: true, hidden: '!data.id', xs: 6, md: 1 },
 };
 for (const [ty, [en, de]] of Object.entries(TYPE_HELP)) {
 	devItems[`_type_${ty}`] = {
 		type: 'staticText',
-		text: t(`${en}. Properties:`, `${de}. Eigenschaften:`, `typeHelp_${ty}`),
+		text: t(
+			`<b>Properties</b> · ${en}. Every property this type knows is listed below: pick a state for each one you use, leave the others empty. Other properties come with another type.`,
+			`<b>Eigenschaften</b> · ${de}. Unten stehen alle Eigenschaften, die dieser Typ kennt: Für jede, die du nutzt, einen Datenpunkt wählen, die anderen leer lassen. Andere Eigenschaften gibt es mit einem anderen Typ.`,
+			`typeHelp_${ty}`,
+		),
+		format: 'html',
 		hidden: `data.type !== '${ty}'`,
 		xs: 12,
 		newLine: true,

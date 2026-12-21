@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { Mapper } from './mapping';
-import { type Settings, fixSettings, guessIcon, propsOfRow, rowFromDevice, toMapping } from './settings';
+import { type Settings, findRoom, fixSettings, guessIcon, propsOfRow, rowFromDevice, toMapping } from './settings';
 
 const ENUMS = new Map([
 	['enum.rooms.lounge', 'Lounge'],
@@ -120,6 +120,23 @@ describe('settings', () => {
 		assert.deepEqual(settings.props, []);
 		assert.equal(settings.devices[0].p_brightness, 'x.LEVEL');
 		assert.equal(settings.devices[0].p_brightness_param, '0..255');
+	});
+
+	it('finds a room by id, name or ioBroker room', () => {
+		const rooms = [
+			{ id: 'r1', enum: 'enum.rooms.lounge', name: '', icon: 'sofa' },
+			{ id: 'r2', enum: 'enum.rooms.diele', name: 'Flur oben', icon: 'house' },
+		];
+		const names = new Map([
+			['enum.rooms.lounge', 'Lounge'],
+			['enum.rooms.diele', 'Diele'],
+		]);
+		assert.equal(findRoom(rooms, names, 'r2'), 'r2');
+		assert.equal(findRoom(rooms, names, 'lounge'), 'r1');
+		assert.equal(findRoom(rooms, names, 'Flur oben'), 'r2');
+		assert.equal(findRoom(rooms, names, 'Diele'), 'r2');
+		assert.equal(findRoom(rooms, names, 'enum.rooms.lounge'), 'r1');
+		assert.equal(findRoom(rooms, names, 'Atelier'), '');
 	});
 
 	it('guesses room icons', () => {

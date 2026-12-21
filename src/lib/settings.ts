@@ -177,6 +177,25 @@ export function roomName(room: RoomRow, enumNames: Map<string, string>): string 
 	return str(room.name) || enumNames.get(room.enum) || room.enum.split('.').pop() || '';
 }
 
+/**
+ * Finds the room a script means: its id (r1), its name on the knob or its ioBroker room (enum id or name).
+ * Case is ignored. Returns the room id or '' if no room matches.
+ */
+export function findRoom(rooms: RoomRow[], enumNames: Map<string, string>, what: string): string {
+	const w = what.trim().toLowerCase();
+	if (!w) {
+		return '';
+	}
+	const hit = rooms.find(
+		r =>
+			r.id.toLowerCase() === w ||
+			roomName(r, enumNames).toLowerCase() === w ||
+			r.enum.toLowerCase() === w ||
+			(enumNames.get(r.enum) ?? '').toLowerCase() === w,
+	);
+	return hit ? hit.id : '';
+}
+
 const nextId = (ids: string[], prefix: string): (() => string) => {
 	const re = new RegExp(`^${prefix}([1-9]\\d*)$`);
 	let n = 1 + Math.max(0, ...ids.map(i => Number(re.exec(i)?.[1] ?? 0)));

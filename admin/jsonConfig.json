@@ -209,13 +209,6 @@
 									"label": "icon_house"
 								}
 							]
-						},
-						{
-							"type": "text",
-							"attr": "id",
-							"title": "ID",
-							"width": "5%",
-							"readOnly": true
 						}
 					]
 				}
@@ -358,18 +351,10 @@
 							"md": 2
 						},
 						{
-							"attr": "id",
-							"type": "text",
-							"label": "ID",
-							"readOnly": true,
-							"hidden": "!data.id",
-							"xs": 6,
-							"md": 1
-						},
-						{
 							"attr": "_type_light",
 							"type": "staticText",
 							"text": "typeHelp_light",
+							"format": "html",
 							"hidden": "data.type !== 'light'",
 							"xs": 12,
 							"newLine": true,
@@ -381,6 +366,7 @@
 							"attr": "_type_switch",
 							"type": "staticText",
 							"text": "typeHelp_switch",
+							"format": "html",
 							"hidden": "data.type !== 'switch'",
 							"xs": 12,
 							"newLine": true,
@@ -392,6 +378,7 @@
 							"attr": "_type_blind",
 							"type": "staticText",
 							"text": "typeHelp_blind",
+							"format": "html",
 							"hidden": "data.type !== 'blind'",
 							"xs": 12,
 							"newLine": true,
@@ -403,6 +390,7 @@
 							"attr": "_type_thermostat",
 							"type": "staticText",
 							"text": "typeHelp_thermostat",
+							"format": "html",
 							"hidden": "data.type !== 'thermostat'",
 							"xs": 12,
 							"newLine": true,
@@ -414,6 +402,7 @@
 							"attr": "_type_scene",
 							"type": "staticText",
 							"text": "typeHelp_scene",
+							"format": "html",
 							"hidden": "data.type !== 'scene'",
 							"xs": 12,
 							"newLine": true,
@@ -425,6 +414,7 @@
 							"attr": "_type_sensor",
 							"type": "staticText",
 							"text": "typeHelp_sensor",
+							"format": "html",
 							"hidden": "data.type !== 'sensor'",
 							"xs": 12,
 							"newLine": true,
@@ -436,6 +426,7 @@
 							"attr": "_type_energy",
 							"type": "staticText",
 							"text": "typeHelp_energy",
+							"format": "html",
 							"hidden": "data.type !== 'energy'",
 							"xs": 12,
 							"newLine": true,
