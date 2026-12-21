@@ -17,7 +17,7 @@ The tabs of the settings follow these steps. Save after each step.
 3. **Rooms** – the rooms on the knob, in this order (swipe left and right on the knob). Pick an ioBroker room
    (`enum.rooms`), optionally give it another name for the knob, and choose an icon. Rooms that a device
    uses are added automatically when the settings are saved.
-4. **Devices** – choose an ioBroker device, channel or state and press **Add device**. The adapter looks at
+4. **Devices** – the list on the left, the selected device on the right. Choose an ioBroker device, channel or state and press **Add device**, or add an empty device with **+**. The adapter looks at
    the states below it and suggests type, name, room and properties (see "How devices are recognised").
    Then open the device and check it. Each device shows only the properties of its type.
 5. **Network** – address and port of the server (default all addresses, port 8099). With

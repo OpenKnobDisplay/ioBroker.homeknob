@@ -18,7 +18,7 @@ Die Reiter der Einstellungen folgen diesen Schritten. Nach jedem Schritt speiche
 3. **Räume** – die Räume auf dem Knob, in dieser Reihenfolge (auf dem Knob nach links und rechts wischen).
    ioBroker-Raum wählen (`enum.rooms`), optional einen eigenen Namen für den Knob vergeben, Symbol wählen.
    Räume, die ein Gerät nutzt, kommen beim Speichern von selbst dazu.
-4. **Geräte** – ein ioBroker-Gerät, einen Kanal oder einen Datenpunkt wählen und **Gerät hinzufügen**
+4. **Geräte** – links die Liste, rechts das gewählte Gerät. Ein ioBroker-Gerät, einen Kanal oder einen Datenpunkt wählen und **Gerät hinzufügen**
    drücken. Der Adapter sieht sich die Datenpunkte darunter an und schlägt Typ, Name, Raum und
    Eigenschaften vor (siehe „Wie Geräte erkannt werden“). Danach das Gerät aufklappen und prüfen. Jedes
    Gerät zeigt nur die Eigenschaften seines Typs.

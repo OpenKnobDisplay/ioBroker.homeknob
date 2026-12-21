@@ -119,7 +119,7 @@
 	"ioBroker object": "ioBroker-Objekt",
 	"Add device": "Gerät hinzufügen",
 	"Your devices": "Deine Geräte",
-	"devicesText": "<p>Gerät aufklappen, um seine Eigenschaften zu sehen. Es erscheinen nur die Eigenschaften seines Typs; leere werden nicht genutzt. Reihenfolge = Reihenfolge auf dem Knob.</p>",
+	"devicesText": "<p>Links ein Gerät wählen, rechts stehen seine Eigenschaften. Es erscheinen nur die Eigenschaften seines Typs; leere werden nicht genutzt. Reihenfolge = Reihenfolge auf dem Knob.</p>",
 	"Network": "Netzwerk",
 	"networkText": "<p>Die Knobs verbinden sich mit dieser Adresse und diesem Port. Mit „Im Netzwerk ankündigen“ finden sie den Adapter selbst (mDNS, wie bei Druckern); sonst die Adresse am Knob eintragen.</p>",
 	"Address": "Adresse",

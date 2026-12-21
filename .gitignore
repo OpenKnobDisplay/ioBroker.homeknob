@@ -22,3 +22,5 @@ build/
 # Local only (notes, never in the repository)
 /Notes/
 .DS_Store
+.dev-server/
+src-admin/build/

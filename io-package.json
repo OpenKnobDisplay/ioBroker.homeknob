@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.2",
+		"version": "0.0.3",
 		"news": {
+			"0.0.3": {
+				"en": "device list with the properties of the selected device",
+				"de": "Geräteliste mit den Eigenschaften des gewählten Geräts",
+				"ru": "device list with the properties of the selected device",
+				"pt": "device list with the properties of the selected device",
+				"nl": "device list with the properties of the selected device",
+				"fr": "device list with the properties of the selected device",
+				"it": "device list with the properties of the selected device",
+				"es": "device list with the properties of the selected device",
+				"pl": "device list with the properties of the selected device",
+				"uk": "device list with the properties of the selected device",
+				"zh-cn": "device list with the properties of the selected device"
+			},
 			"0.0.2": {
 				"en": "guided settings, device suggestions, mDNS, logo, documentation",
 				"de": "Geführte Einstellungen, Gerätevorschläge, mDNS, Logo, Dokumentation",

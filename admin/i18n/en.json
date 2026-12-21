@@ -119,7 +119,7 @@
 	"ioBroker object": "ioBroker object",
 	"Add device": "Add device",
 	"Your devices": "Your devices",
-	"devicesText": "<p>Open a device to see its properties. Only the properties of its type are shown; empty ones are not used. Order = order on the knob.</p>",
+	"devicesText": "<p>Pick a device on the left to see its properties on the right. Only the properties of its type are shown; empty ones are not used. Order = order on the knob.</p>",
 	"Network": "Network",
 	"networkText": "<p>The knobs connect to this address and port. With \"Announce in the network\" they find the adapter on their own (mDNS, like printers do); otherwise enter the address on the knob.</p>",
 	"Address": "Address",

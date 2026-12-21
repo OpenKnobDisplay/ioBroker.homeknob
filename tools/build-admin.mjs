@@ -6,7 +6,7 @@
  * be long and error-prone, so the page is generated. Run after a change: `node tools/build-admin.mjs`.
  * German and English texts are kept here; the other languages get the English text (until translated).
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -463,18 +463,24 @@ const devices = {
 		},
 		_dHead2: { type: 'header', text: t('Your devices', 'Deine Geräte'), size: 4, newLine: true },
 		_dText2: html(
-			'<p>Open a device to see its properties. Only the properties of its type are shown; empty ones are not used. Order = order on the knob.</p>',
-			'<p>Gerät aufklappen, um seine Eigenschaften zu sehen. Es erscheinen nur die Eigenschaften seines Typs; leere werden nicht genutzt. Reihenfolge = Reihenfolge auf dem Knob.</p>',
+			'<p>Pick a device on the left to see its properties on the right. Only the properties of its type are shown; empty ones are not used. Order = order on the knob.</p>',
+			'<p>Links ein Gerät wählen, rechts stehen seine Eigenschaften. Es erscheinen nur die Eigenschaften seines Typs; leere werden nicht genutzt. Reihenfolge = Reihenfolge auf dem Knob.</p>',
 			'devicesText',
 		),
+		/* device list on the left, the selected device on the right (src-admin, built into admin/custom) */
 		devices: {
-			type: 'accordion',
-			titleAttr: 'name',
-			titleCheckbox: 'enabled',
-			clone: true,
+			type: 'custom',
+			url: 'custom/customComponents.js',
+			name: 'ConfigCustomHomeKnobSet/Components/DeviceEditor',
+			i18n: true,
 			xs: 12,
 			newLine: true,
-			items: Object.entries(devItems).map(([attr, it]) => ({ attr, ...it })),
+			/* the fields of one device; `data` is free for the component (`items` is not allowed for custom) */
+			data: {
+				items: Object.entries(devItems)
+					.filter(([attr]) => attr !== 'enabled') /* the checkbox is in the list */
+					.map(([attr, it]) => ({ attr, ...it })),
+			},
 		},
 	},
 };
@@ -570,4 +576,31 @@ for (const lang of LANGS) {
 	}
 	writeFileSync(file, `${JSON.stringify(out, null, '\t')}\n`);
 }
+/* texts of the admin component (src-admin), loaded by admin from admin/custom/i18n */
+const C = {
+	'hk_%s devices': ['%s devices', '%s Geräte'],
+	'hk_New device': ['New device', 'Neues Gerät'],
+	hk_Duplicate: ['Duplicate', 'Duplizieren'],
+	'hk_Move up': ['Move up', 'Nach oben'],
+	'hk_Move down': ['Move down', 'Nach unten'],
+	hk_Delete: ['Delete', 'Löschen'],
+	'hk_Delete device %s?': ['Delete device %s?', 'Gerät %s löschen?'],
+	hk_unnamed: ['(no name)', '(ohne Namen)'],
+	'hk_no room': ['no room', 'kein Raum'],
+	hk_Active: ['Active (shown on the knobs)', 'Aktiv (auf den Knobs zu sehen)'],
+	'hk_No devices yet': [
+		'No devices yet: add one above from an ioBroker object, or with +.',
+		'Noch keine Geräte: oben aus einem ioBroker-Objekt hinzufügen oder mit +.',
+	],
+	'hk_Select a device': ['Select a device on the left.', 'Links ein Gerät wählen.'],
+};
+mkdirSync(join(ROOT, 'admin/custom/i18n'), { recursive: true });
+for (const lang of LANGS) {
+	const out = {};
+	for (const [key, [en, de]] of Object.entries(C)) {
+		out[key] = lang === 'de' ? de : en;
+	}
+	writeFileSync(join(ROOT, 'admin/custom/i18n', `${lang}.json`), `${JSON.stringify(out, null, '\t')}\n`);
+}
+
 console.log(`admin/jsonConfig.json and ${LANGS.length} languages written, ${Object.keys(T).length} texts`);

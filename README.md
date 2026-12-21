@@ -140,6 +140,9 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 -->
 
 ### **WORK IN PROGRESS**
+
+### 0.0.3 (2026-12-21)
+* (timo-g) devices: list on the left, the properties of the selected device on the right
 * (timo-g) scripts can show a room by its name, the ids are no longer shown in the settings
 
 ### 0.0.2 (2026-12-21)

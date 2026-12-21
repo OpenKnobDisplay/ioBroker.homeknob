@@ -1,0 +1,26 @@
+{
+  "name": "iobroker-admin-component-homeknob",
+  "private": true,
+  "version": "0.0.3",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && vite build && node ../tools/copy-admin-component.mjs"
+  },
+  "devDependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@iobroker/gui-components": "10.3.14",
+    "@iobroker/json-config": "10.1.8",
+    "@module-federation/vite": "1.25.1",
+    "@mui/icons-material": "9.5.0",
+    "@mui/material": "9.5.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "~5.9.0",
+    "vite": "^8.4.0",
+    "vite-plugin-commonjs": "^0.10.4"
+  }
+}

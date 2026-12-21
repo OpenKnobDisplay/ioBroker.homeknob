@@ -1,0 +1,14 @@
+{
+	"hk_%s devices": "%s Geräte",
+	"hk_New device": "Neues Gerät",
+	"hk_Duplicate": "Duplizieren",
+	"hk_Move up": "Nach oben",
+	"hk_Move down": "Nach unten",
+	"hk_Delete": "Löschen",
+	"hk_Delete device %s?": "Gerät %s löschen?",
+	"hk_unnamed": "(ohne Namen)",
+	"hk_no room": "kein Raum",
+	"hk_Active": "Aktiv (auf den Knobs zu sehen)",
+	"hk_No devices yet": "Noch keine Geräte: oben aus einem ioBroker-Objekt hinzufügen oder mit +.",
+	"hk_Select a device": "Links ein Gerät wählen."
+}

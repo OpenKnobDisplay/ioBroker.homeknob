@@ -1,0 +1,14 @@
+{
+	"hk_%s devices": "%s devices",
+	"hk_New device": "New device",
+	"hk_Duplicate": "Duplicate",
+	"hk_Move up": "Move up",
+	"hk_Move down": "Move down",
+	"hk_Delete": "Delete",
+	"hk_Delete device %s?": "Delete device %s?",
+	"hk_unnamed": "(no name)",
+	"hk_no room": "no room",
+	"hk_Active": "Active (shown on the knobs)",
+	"hk_No devices yet": "No devices yet: add one above from an ioBroker object, or with +.",
+	"hk_Select a device": "Select a device on the left."
+}
