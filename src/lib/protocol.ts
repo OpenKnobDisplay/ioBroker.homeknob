@@ -114,6 +114,8 @@ export interface WelcomeMsg {
 	t: 'welcome';
 	v: number;
 	server: string;
+	/** Name of the server for display, for example `ioBroker · homeknob.0` */
+	label?: string;
 	status: WelcomeStatus;
 	name?: string;
 	write?: boolean;

@@ -203,6 +203,7 @@ class Homeknob extends utils.Adapter {
 	private hooks(): KnobHooks {
 		return {
 			serverId: this.serverId,
+			serverLabel: `ioBroker · ${this.namespace}`,
 			getKnob: async id => {
 				const obj = await this.getObjectAsync(`knobs.${id}`);
 				if (!obj) {

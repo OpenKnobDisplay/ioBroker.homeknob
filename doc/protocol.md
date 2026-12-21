@@ -98,7 +98,8 @@ so that a knob can keep the selected room.
 | `rejected` | blocked or wrong key | shows a hint; does not reconnect by itself until the user asks |
 
 Further fields: `v` = protocol version the server uses (at most the knob's `v`), `name` = name of the knob
-as set in the server, `write` = whether this knob may send commands (`false` = read only).
+as set in the server, `write` = whether this knob may send commands (`false` = read only), `label` =
+name of the server for display (optional, for example `ioBroker · homeknob.0`).
 
 Pairing:
 

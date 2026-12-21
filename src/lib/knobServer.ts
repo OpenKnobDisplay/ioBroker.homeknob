@@ -38,6 +38,8 @@ export interface KnobRecord {
 /** Everything the server needs from its owner (the adapter, or a test). */
 export interface KnobHooks {
 	serverId: string;
+	/** Name of the server shown on the knob, for example `ioBroker · homeknob.0` (optional). */
+	serverLabel?: string;
 	getKnob(id: string): Promise<KnobRecord | undefined>;
 	saveKnob(rec: KnobRecord): Promise<void>;
 	/** A knob asks to be paired; `code` is shown on the knob and must be confirmed by the user. */
@@ -346,7 +348,12 @@ export class KnobServer {
 			}
 		}
 		const rec = await this.hooks.getKnob(m.knob);
-		const base = { t: 'welcome' as const, v: PROTOCOL_VERSION, server: this.hooks.serverId };
+		const base = {
+			t: 'welcome' as const,
+			v: PROTOCOL_VERSION,
+			server: this.hooks.serverId,
+			...(this.hooks.serverLabel ? { label: this.hooks.serverLabel } : {}),
+		};
 		if (rec?.blocked) {
 			this.send(s, { ...base, status: 'rejected' });
 			return;

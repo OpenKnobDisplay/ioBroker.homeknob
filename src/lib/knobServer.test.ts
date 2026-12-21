@@ -26,6 +26,7 @@ function memoryHooks(): KnobHooks & { knobs: Map<string, KnobRecord>; rooms: str
 		rooms,
 		online,
 		serverId: 'test-server',
+		serverLabel: 'ioBroker · homeknob.0',
 		getKnob: id => Promise.resolve(knobs.get(id)),
 		saveKnob: rec => {
 			knobs.set(rec.id, rec);
