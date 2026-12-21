@@ -1,0 +1,570 @@
+#!/usr/bin/env node
+/**
+ * Builds admin/jsonConfig.json and the texts in admin/i18n from this file.
+ *
+ * Every device shows only the properties of its type; writing these fields by hand for 24 properties would
+ * be long and error-prone, so the page is generated. Run after a change: `node tools/build-admin.mjs`.
+ * German and English texts are kept here; the other languages get the English text (until translated).
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const LANGS = ['en', 'de', 'ru', 'pt', 'nl', 'fr', 'it', 'es', 'pl', 'uk', 'zh-cn'];
+
+/** Texts: key → [English, German]. Keys are the English text, except for long texts. */
+const T = {};
+const t = (en, de, key = en) => {
+	T[key] = [en, de];
+	return key;
+};
+
+/* ------------------------------------------------------------------ device types and properties */
+
+const TYPES = {
+	light: ['on', 'brightness', 'ct'],
+	switch: ['on'],
+	blind: ['position', 'stop', 'tilt', 'moving'],
+	thermostat: ['setpoint', 'actual', 'mode', 'humidity'],
+	scene: ['trigger'],
+	sensor: ['temperature', 'humidity', 'contact', 'motion', 'co2', 'voc', 'air_quality', 'battery_low'],
+	energy: ['pv', 'load', 'grid', 'battery_power', 'battery'],
+};
+const TYPE_HELP = {
+	light: ['Light, dimmable or not', 'Licht, dimmbar oder nicht'],
+	switch: ['Socket or anything that is switched on and off', 'Steckdose oder alles, was ein- und ausgeschaltet wird'],
+	blind: ['Blind, shutter or awning', 'Rollladen, Jalousie oder Markise'],
+	thermostat: ['Heating or cooling with a target temperature', 'Heizung oder Kühlung mit Solltemperatur'],
+	scene: ['Scene or script that is started', 'Szene oder Skript, das gestartet wird'],
+	sensor: ['Sensor: temperature, contacts, motion, air', 'Sensor: Temperatur, Kontakte, Bewegung, Luft'],
+	energy: ['Energy: solar, consumption, grid, battery', 'Energie: Solar, Verbrauch, Netz, Speicher'],
+};
+
+/** Property: label, help, writable, kind */
+const PROPS = {
+	on: [
+		['On/off', 'Ein/aus'],
+		[
+			'Boolean state. A dimmer without one: choose its level and "On/off from level".',
+			'Wahr/falsch-Datenpunkt. Dimmer ohne eigenen: Helligkeit wählen und „An/aus aus Helligkeit“.',
+		],
+		true,
+		'bool',
+	],
+	brightness: [
+		['Brightness', 'Helligkeit'],
+		[
+			'0–100 %. Other ranges (0–1, 0–255): conversion "Scale range" with parameter 0..255.',
+			'0–100 %. Andere Bereiche (0–1, 0–255): Umrechnung „Bereich skalieren“ mit Parameter 0..255.',
+		],
+		true,
+		'number',
+	],
+	ct: [['Colour temperature', 'Farbtemperatur'], ['In Kelvin.', 'In Kelvin.'], true, 'number'],
+	position: [
+		['Position', 'Position'],
+		[
+			'0 = closed, 100 = open. If your device counts the other way round: conversion "Invert".',
+			'0 = zu, 100 = offen. Zählt dein Gerät andersherum: Umrechnung „Umkehren“.',
+		],
+		true,
+		'number',
+	],
+	stop: [
+		['Stop', 'Stopp'],
+		['Button state that stops the blind.', 'Taster-Datenpunkt, der den Rollladen anhält.'],
+		true,
+		'momentary',
+	],
+	tilt: [['Slat angle', 'Lamellenwinkel'], ['0–100 %.', '0–100 %.'], true, 'number'],
+	moving: [
+		['Moving', 'Fahrtrichtung'],
+		[
+			'Text up/down/stop, or a value table such as 0=stop;1=up;2=down.',
+			'Text up/down/stop oder eine Wertetabelle wie 0=stop;1=up;2=down.',
+		],
+		false,
+		'text',
+	],
+	setpoint: [
+		['Target temperature', 'Solltemperatur'],
+		['°C. Range 5–30 °C unless set in expert mode.', '°C. Bereich 5–30 °C, im Expertenmodus änderbar.'],
+		true,
+		'number',
+	],
+	actual: [['Room temperature', 'Raumtemperatur'], ['°C, measured.', '°C, gemessen.'], false, 'number'],
+	mode: [
+		['Mode', 'Modus'],
+		['Text such as auto, manual, eco (optional).', 'Text wie auto, manual, eco (optional).'],
+		true,
+		'text',
+	],
+	humidity: [['Humidity', 'Luftfeuchte'], ['%.', '%.'], false, 'number'],
+	trigger: [
+		['Start', 'Auslösen'],
+		[
+			'State that starts the scene (true is written).',
+			'Datenpunkt, der die Szene startet (es wird true geschrieben).',
+		],
+		true,
+		'momentary',
+	],
+	temperature: [['Temperature', 'Temperatur'], ['°C.', '°C.'], false, 'number'],
+	contact: [['Contact', 'Kontakt'], ['true = open.', 'true = offen.'], false, 'bool'],
+	motion: [['Motion', 'Bewegung'], ['true = motion.', 'true = Bewegung.'], false, 'bool'],
+	co2: [['CO₂', 'CO₂'], ['ppm.', 'ppm.'], false, 'number'],
+	voc: [['VOC', 'VOC'], ['', ''], false, 'number'],
+	air_quality: [
+		['Air quality', 'Luftqualität'],
+		['1 (good) to 5 (bad).', '1 (gut) bis 5 (schlecht).'],
+		false,
+		'number',
+	],
+	battery_low: [
+		['Battery low', 'Batterie schwach'],
+		['true = replace the battery.', 'true = Batterie wechseln.'],
+		false,
+		'bool',
+	],
+	pv: [['Solar power', 'Solarleistung'], ['W.', 'W.'], false, 'number'],
+	load: [['Consumption', 'Verbrauch'], ['W.', 'W.'], false, 'number'],
+	grid: [['Grid', 'Netz'], ['W, + import, − export.', 'W, + Bezug, − Einspeisung.'], false, 'number'],
+	battery_power: [
+		['Storage power', 'Speicherleistung'],
+		['W, + charging, − discharging.', 'W, + Laden, − Entladen.'],
+		false,
+		'number',
+	],
+	battery: [['Storage level', 'Speicherstand'], ['%.', '%.'], false, 'number'],
+};
+
+const CONV = [
+	['none', 'No conversion', 'Keine Umrechnung', ['bool', 'number', 'text', 'momentary']],
+	['invert', 'Invert (max − value)', 'Umkehren (Max − Wert)', ['number']],
+	['scale', 'Scale range to 0–100', 'Bereich auf 0–100 skalieren', ['number']],
+	['map', 'Value table', 'Wertetabelle', ['bool', 'number', 'text']],
+	['level', 'On/off from level', 'An/aus aus Helligkeit', ['bool']],
+	['not', 'Invert on/off', 'An/aus umkehren', ['bool']],
+];
+
+const ROOM_ICONS = [
+	['sofa', '🛋️', 'Living room', 'Wohnzimmer'],
+	['kitchen', '🍳', 'Kitchen', 'Küche'],
+	['dining', '🍽️', 'Dining room', 'Esszimmer'],
+	['bed', '🛏️', 'Bedroom', 'Schlafzimmer'],
+	['kids', '🧸', "Children's room", 'Kinderzimmer'],
+	['bath', '🛁', 'Bathroom', 'Bad'],
+	['office', '💻', 'Office', 'Büro'],
+	['hallway', '🚪', 'Hallway', 'Flur'],
+	['stairs', '🪜', 'Stairs', 'Treppe'],
+	['basement', '📦', 'Basement', 'Keller'],
+	['attic', '🏠', 'Attic', 'Dachboden'],
+	['laundry', '🧺', 'Laundry', 'Hauswirtschaft'],
+	['garage', '🚗', 'Garage', 'Garage'],
+	['garden', '🌳', 'Garden', 'Garten'],
+	['terrace', '☀️', 'Terrace', 'Terrasse'],
+	['guest', '🧳', 'Guest room', 'Gästezimmer'],
+	['gym', '🏋️', 'Gym', 'Fitness'],
+	['workshop', '🔧', 'Workshop', 'Werkstatt'],
+	['house', '🏡', 'Other', 'Sonstiges'],
+];
+
+/* ------------------------------------------------------------------ helpers */
+
+const hiddenUnlessType = types => `!${JSON.stringify(types)}.includes(data.type)`;
+const typesOfKey = key => Object.keys(TYPES).filter(ty => TYPES[ty].includes(key));
+const html = (en, de, key) => ({ type: 'staticText', text: t(en, de, key), format: 'html', xs: 12, newLine: true });
+
+/* ------------------------------------------------------------------ tabs */
+
+const welcome = {
+	type: 'panel',
+	label: t('Welcome', 'Willkommen'),
+	items: {
+		_wHead: { type: 'header', text: t('Welcome to HomeKnob', 'Willkommen bei HomeKnob'), size: 2 },
+		_wText: html(
+			'<p>HomeKnob is a round smart-home remote with a rotary ring and a touch display. This adapter connects the knobs to ioBroker: it decides which rooms and devices they show and turns a turn of the ring into a command for your states.</p><p>You can use any number of knobs. All of them show the same devices and favourites; each one chooses its room on its own.</p>',
+			'<p>HomeKnob ist eine runde Smart-Home-Fernbedienung mit Drehring und Touch-Display. Dieser Adapter verbindet die Knobs mit ioBroker: Er legt fest, welche Räume und Geräte sie zeigen, und macht aus einer Drehung am Ring einen Befehl an deine Datenpunkte.</p><p>Du kannst beliebig viele Knobs nutzen. Alle zeigen dieselben Geräte und Favoriten; den Raum wählt jeder für sich.</p>',
+			'welcomeText',
+		),
+		_wSteps: html(
+			'<h3>Setup in five steps</h3><ol><li><b>Import</b> – take over your devices from yahka (only shown if yahka is installed).</li><li><b>Rooms</b> – pick your ioBroker rooms and give each an icon.</li><li><b>Devices</b> – add a device from an ioBroker object; the adapter suggests its type and states. Check and complete them.</li><li><b>Network</b> – address and port; the knobs find the adapter on their own.</li><li><b>Test</b> – switch the knob on, confirm the code on its screen. Done.</li></ol><p>Save after each step; nothing is written to your devices until a paired knob sends a command.</p>',
+			'<h3>Einrichtung in fünf Schritten</h3><ol><li><b>Import</b> – Geräte aus yahka übernehmen (nur sichtbar, wenn yahka installiert ist).</li><li><b>Räume</b> – deine ioBroker-Räume wählen und jedem ein Symbol geben.</li><li><b>Geräte</b> – ein Gerät aus einem ioBroker-Objekt anlegen; der Adapter schlägt Typ und Datenpunkte vor. Prüfen und ergänzen.</li><li><b>Netzwerk</b> – Adresse und Port; die Knobs finden den Adapter selbst.</li><li><b>Test</b> – Knob einschalten, den Code auf seinem Display bestätigen. Fertig.</li></ol><p>Nach jedem Schritt speichern. An deine Geräte wird erst etwas geschrieben, wenn ein gekoppelter Knob einen Befehl schickt.</p>',
+			'welcomeSteps',
+		),
+		_wDoc: {
+			type: 'staticLink',
+			label: t(
+				'Documentation: all device types and properties',
+				'Dokumentation: alle Gerätetypen und Eigenschaften',
+			),
+			href: 'https://github.com/timo-g/ioBroker.homeknob/blob/main/doc/settings.md',
+			button: true,
+			variant: 'outlined',
+			icon: 'book',
+			newLine: true,
+		},
+	},
+};
+
+const importTab = {
+	type: 'panel',
+	label: t('Import', 'Import'),
+	showByAdapters: ['yahka'],
+	items: {
+		_iText: html(
+			'<p>yahka is installed. The adapter can take over its devices: type, name, room (from the ioBroker rooms) and the states of their properties. Afterwards check them in the tab <b>Devices</b>.</p>',
+			'<p>yahka ist installiert. Der Adapter kann dessen Geräte übernehmen: Typ, Name, Raum (aus den ioBroker-Räumen) und die Datenpunkte ihrer Eigenschaften. Danach im Reiter <b>Geräte</b> prüfen.</p>',
+			'importText',
+		),
+		yahkaInstance: {
+			type: 'instance',
+			adapter: 'yahka',
+			label: t('yahka instance', 'yahka-Instanz'),
+			sm: 6,
+			md: 4,
+			newLine: true,
+		},
+		yahkaReplace: {
+			type: 'checkbox',
+			label: t('Replace all devices (otherwise add new ones)', 'Alle Geräte ersetzen (sonst neue hinzufügen)'),
+			sm: 6,
+			md: 6,
+		},
+		_importBtn: {
+			type: 'sendTo',
+			command: 'importYahka',
+			label: t('Import from yahka', 'Aus yahka übernehmen'),
+			jsonData:
+				'{"instance":"${data.yahkaInstance}","replace":${!!data.yahkaReplace},"rooms":${JSON.stringify(data.rooms||[])},"devices":${JSON.stringify(data.devices||[])}}',
+			useNative: true,
+			showProcess: true,
+			variant: 'contained',
+			icon: 'send',
+			newLine: true,
+			confirm: {
+				condition: '!!data.yahkaReplace',
+				title: t('Replace devices?', 'Geräte ersetzen?'),
+				text: t(
+					'All devices in the tab Devices are replaced by the devices of yahka.',
+					'Alle Geräte im Reiter Geräte werden durch die Geräte aus yahka ersetzt.',
+				),
+				ok: t('Replace', 'Ersetzen'),
+				cancel: t('Cancel', 'Abbrechen'),
+				type: 'warning',
+			},
+		},
+		lastImport: {
+			type: 'text',
+			label: t(
+				'Result of the last import (save to keep the devices)',
+				'Ergebnis des letzten Imports (speichern, um die Geräte zu behalten)',
+			),
+			readOnly: true,
+			minRows: 4,
+			maxRows: 14,
+			hidden: '!data.lastImport',
+			xs: 12,
+			newLine: true,
+		},
+	},
+};
+
+const rooms = {
+	type: 'panel',
+	label: t('Rooms', 'Räume'),
+	items: {
+		_rText: html(
+			'<p>Rooms appear on the knob in this order (swipe left and right). Pick the ioBroker room; a name of your own is optional. Rooms that a device uses are added automatically when saving.</p>',
+			'<p>In dieser Reihenfolge erscheinen die Räume auf dem Knob (nach links und rechts wischen). Wähle den ioBroker-Raum; ein eigener Name ist optional. Räume, die ein Gerät nutzt, kommen beim Speichern von selbst dazu.</p>',
+			'roomsText',
+		),
+		rooms: {
+			type: 'table',
+			xs: 12,
+			newLine: true,
+			showSecondAddAt: 8,
+			items: [
+				{
+					type: 'room',
+					attr: 'enum',
+					title: t('ioBroker room', 'ioBroker-Raum'),
+					width: '40%',
+					allowDeactivate: true,
+				},
+				{
+					type: 'text',
+					attr: 'name',
+					title: t('Name on the knob (optional)', 'Name auf dem Knob (optional)'),
+					width: '30%',
+				},
+				{
+					type: 'select',
+					attr: 'icon',
+					title: t('Icon', 'Symbol'),
+					width: '25%',
+					default: 'house',
+					options: ROOM_ICONS.map(([v, e, en, de]) => ({
+						value: v,
+						label: t(`${e} ${en}`, `${e} ${de}`, `icon_${v}`),
+					})),
+				},
+				{ type: 'text', attr: 'id', title: 'ID', width: '5%', readOnly: true },
+			],
+		},
+	},
+};
+
+/* one accordion section per device */
+const devItems = {
+	enabled: { type: 'checkbox', label: t('Active', 'Aktiv'), default: true },
+	name: { type: 'text', label: t('Name', 'Name'), xs: 12, sm: 6, md: 4, default: '' },
+	type: {
+		type: 'select',
+		label: t('Type', 'Typ'),
+		xs: 12,
+		sm: 6,
+		md: 3,
+		default: 'light',
+		noTranslation: true,
+		options: Object.keys(TYPES).map(ty => ({ value: ty, label: ty })),
+	},
+	room: { type: 'room', label: t('Room', 'Raum'), xs: 12, sm: 6, md: 3, allowDeactivate: true },
+	favorite: { type: 'checkbox', label: t('Favourite', 'Favorit'), xs: 12, sm: 6, md: 2 },
+	id: { type: 'text', label: 'ID', readOnly: true, hidden: '!data.id', xs: 6, md: 1 },
+};
+for (const [ty, [en, de]] of Object.entries(TYPE_HELP)) {
+	devItems[`_type_${ty}`] = {
+		type: 'staticText',
+		text: t(`${en}. Properties:`, `${de}. Eigenschaften:`, `typeHelp_${ty}`),
+		hidden: `data.type !== '${ty}'`,
+		xs: 12,
+		newLine: true,
+		style: { opacity: 0.8 },
+	};
+}
+for (const [key, [[en, de], [hEn, hDe], writable, kind]] of Object.entries(PROPS)) {
+	const types = typesOfKey(key);
+	const hidden = hiddenUnlessType(types);
+	const label = t(en, de, `prop_${key}`);
+	const help = hEn ? t(hEn, hDe, `propHelp_${key}`) : undefined;
+	devItems[`_div_${key}`] = { type: 'divider', hidden, height: 1 };
+	devItems[`p_${key}`] = {
+		type: 'objectId',
+		label,
+		help,
+		hidden,
+		xs: 12,
+		md: writable ? 5 : 8,
+		newLine: true,
+	};
+	if (writable && kind !== 'momentary') {
+		devItems[`p_${key}_w`] = {
+			type: 'objectId',
+			label: t('State for commands (optional)', 'Datenpunkt für Befehle (optional)'),
+			help: t(
+				'Only if commands go to another state, for example a target value',
+				'Nur wenn Befehle an einen anderen Datenpunkt gehen, z. B. einen Sollwert',
+			),
+			hidden,
+			xs: 12,
+			md: 3,
+		};
+	}
+	devItems[`p_${key}_conv`] = {
+		type: 'select',
+		label: t('Conversion', 'Umrechnung'),
+		hidden,
+		xs: 6,
+		md: 2,
+		default: 'none',
+		options: CONV.filter(c => c[3].includes(kind)).map(([v, cEn, cDe]) => ({ value: v, label: t(cEn, cDe) })),
+	};
+	devItems[`p_${key}_param`] = {
+		type: 'text',
+		label: t('Parameter', 'Parameter'),
+		help: t(
+			'Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level',
+			'Skalieren: 0..255 · Tabelle: 0=stop;1=up · Umkehren: Max · Helligkeit: Einschaltwert',
+		),
+		hidden: `${hidden} || !['scale','map','invert','level'].includes(data.p_${key}_conv)`,
+		xs: 6,
+		md: 2,
+	};
+	devItems[`p_${key}_ack`] = {
+		type: 'checkbox',
+		label: t('Only confirmed values', 'Nur bestätigte Werte'),
+		hidden,
+		expertMode: true,
+		xs: 6,
+		md: 2,
+	};
+	if (kind === 'number') {
+		for (const [what, en2, de2] of [
+			['min', 'Min', 'Min'],
+			['max', 'Max', 'Max'],
+			['step', 'Step', 'Schritt'],
+		]) {
+			devItems[`p_${key}_${what}`] = {
+				type: 'number',
+				label: t(en2, de2),
+				hidden,
+				expertMode: true,
+				xs: 4,
+				md: 1,
+			};
+		}
+		devItems[`p_${key}_unit`] = {
+			type: 'text',
+			label: t('Unit', 'Einheit'),
+			hidden,
+			expertMode: true,
+			xs: 4,
+			md: 1,
+		};
+	}
+}
+
+const devices = {
+	type: 'panel',
+	label: t('Devices', 'Geräte'),
+	items: {
+		_dHead: { type: 'header', text: t('Add a device', 'Gerät hinzufügen'), size: 4 },
+		_dText: html(
+			'<p>Choose an ioBroker device, channel or state. The adapter looks at its states and suggests type, name, room and properties. You can change everything afterwards.</p>',
+			'<p>Wähle ein ioBroker-Gerät, einen Kanal oder einen Datenpunkt. Der Adapter sieht sich die Datenpunkte an und schlägt Typ, Name, Raum und Eigenschaften vor. Danach lässt sich alles ändern.</p>',
+			'addText',
+		),
+		wizardObj: {
+			type: 'objectId',
+			label: t('ioBroker object', 'ioBroker-Objekt'),
+			customFilter: { type: ['device', 'channel', 'state'] },
+			xs: 12,
+			md: 8,
+			newLine: true,
+		},
+		_addBtn: {
+			type: 'sendTo',
+			command: 'addDevice',
+			label: t('Add device', 'Gerät hinzufügen'),
+			jsonData:
+				'{"obj":"${data.wizardObj}","rooms":${JSON.stringify(data.rooms||[])},"devices":${JSON.stringify(data.devices||[])}}',
+			useNative: true,
+			showProcess: true,
+			variant: 'contained',
+			icon: 'search',
+			disabled: '!data.wizardObj',
+			xs: 12,
+			md: 4,
+		},
+		_dHead2: { type: 'header', text: t('Your devices', 'Deine Geräte'), size: 4, newLine: true },
+		_dText2: html(
+			'<p>Open a device to see its properties. Only the properties of its type are shown; empty ones are not used. Order = order on the knob.</p>',
+			'<p>Gerät aufklappen, um seine Eigenschaften zu sehen. Es erscheinen nur die Eigenschaften seines Typs; leere werden nicht genutzt. Reihenfolge = Reihenfolge auf dem Knob.</p>',
+			'devicesText',
+		),
+		devices: {
+			type: 'accordion',
+			titleAttr: 'name',
+			titleCheckbox: 'enabled',
+			clone: true,
+			xs: 12,
+			newLine: true,
+			items: Object.entries(devItems).map(([attr, it]) => ({ attr, ...it })),
+		},
+	},
+};
+
+const network = {
+	type: 'panel',
+	label: t('Network', 'Netzwerk'),
+	items: {
+		_nText: html(
+			'<p>The knobs connect to this address and port. With "Announce in the network" they find the adapter on their own (mDNS, like printers do); otherwise enter the address on the knob.</p>',
+			'<p>Die Knobs verbinden sich mit dieser Adresse und diesem Port. Mit „Im Netzwerk ankündigen“ finden sie den Adapter selbst (mDNS, wie bei Druckern); sonst die Adresse am Knob eintragen.</p>',
+			'networkText',
+		),
+		bind: {
+			type: 'ip',
+			label: t('Address', 'Adresse'),
+			listenOnAllPorts: true,
+			onlyIp4: true,
+			xs: 12,
+			sm: 6,
+			md: 4,
+			newLine: true,
+		},
+		port: { type: 'port', label: t('Port', 'Port'), min: 1, xs: 12, sm: 6, md: 2 },
+		mdns: {
+			type: 'checkbox',
+			label: t('Announce in the network (mDNS)', 'Im Netzwerk ankündigen (mDNS)'),
+			xs: 12,
+			md: 6,
+			newLine: true,
+		},
+	},
+};
+
+const test = {
+	type: 'panel',
+	label: t('Test', 'Test'),
+	items: {
+		_tText: html(
+			'<p>Shows the state of the saved and running settings. Switch a knob on: it finds the adapter and shows a six-digit code. Compare it with the code here and confirm.</p>',
+			'<p>Zeigt den Zustand der gespeicherten, laufenden Einstellungen. Schalte einen Knob ein: Er findet den Adapter und zeigt einen sechsstelligen Code. Vergleiche ihn mit dem Code hier und bestätige.</p>',
+			'testText',
+		),
+		_status: { type: 'textSendTo', command: 'status', container: 'html', xs: 12, newLine: true },
+		_approve: {
+			type: 'sendTo',
+			command: 'approve',
+			label: t('Confirm pairing', 'Koppeln bestätigen'),
+			variant: 'contained',
+			icon: 'auth',
+			newLine: true,
+		},
+		_tAlive: {
+			type: 'infoBox',
+			text: t(
+				'The adapter is not running: start the instance, then open this tab again.',
+				'Der Adapter läuft nicht: Instanz starten, dann diesen Reiter neu öffnen.',
+			),
+			boxType: 'warning',
+			closeable: false,
+			hidden: '_alive',
+			xs: 12,
+			newLine: true,
+		},
+		_tDone: html(
+			'<h3>Done?</h3><p>Save and close. The knob now shows your rooms; turn the ring to choose a device, tap to open it.</p>',
+			'<h3>Fertig?</h3><p>Speichern und schließen. Der Knob zeigt jetzt deine Räume; Ring drehen, um ein Gerät zu wählen, tippen, um es zu öffnen.</p>',
+			'doneText',
+		),
+	},
+};
+
+const config = {
+	i18n: true,
+	type: 'tabs',
+	items: { _welcome: welcome, _import: importTab, _rooms: rooms, _devices: devices, _network: network, _test: test },
+};
+
+writeFileSync(join(ROOT, 'admin/jsonConfig.json'), `${JSON.stringify(config, null, '\t')}\n`);
+
+for (const lang of LANGS) {
+	const file = join(ROOT, 'admin/i18n', `${lang}.json`);
+	let old = {};
+	try {
+		old = JSON.parse(readFileSync(file, 'utf8'));
+	} catch {
+		/* new file */
+	}
+	const out = {};
+	for (const [key, [en, de]] of Object.entries(T)) {
+		/* other languages keep an existing translation that is not just the English text */
+		out[key] = lang === 'en' ? en : lang === 'de' ? de : old[key] && old[key] !== en ? old[key] : en;
+	}
+	writeFileSync(file, `${JSON.stringify(out, null, '\t')}\n`);
+}
+console.log(`admin/jsonConfig.json and ${LANGS.length} languages written, ${Object.keys(T).length} texts`);

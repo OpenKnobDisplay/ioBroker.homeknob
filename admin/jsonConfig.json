@@ -2,385 +2,65 @@
 	"i18n": true,
 	"type": "tabs",
 	"items": {
-		"_devices": {
+		"_welcome": {
 			"type": "panel",
-			"label": "Devices",
+			"label": "Welcome",
 			"items": {
-				"_devHelp": {
-					"type": "staticText",
-					"text": "devicesHelp",
-					"newLine": true,
-					"xs": 12
+				"_wHead": {
+					"type": "header",
+					"text": "Welcome to HomeKnob",
+					"size": 2
 				},
-				"devices": {
-					"type": "table",
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12,
-					"showSecondAddAt": 10,
-					"items": [
-						{
-							"type": "text",
-							"attr": "id",
-							"title": "ID",
-							"width": "7%",
-							"filter": false,
-							"sort": false,
-							"readOnly": true
-						},
-						{
-							"type": "checkbox",
-							"attr": "enabled",
-							"title": "Active",
-							"width": "6%",
-							"default": true
-						},
-						{
-							"type": "text",
-							"attr": "name",
-							"title": "Name",
-							"width": "30%",
-							"filter": true,
-							"sort": true
-						},
-						{
-							"type": "text",
-							"attr": "room",
-							"title": "Room",
-							"width": "22%",
-							"filter": true,
-							"sort": true
-						},
-						{
-							"type": "select",
-							"attr": "type",
-							"title": "Type",
-							"width": "15%",
-							"filter": true,
-							"options": [
-								{
-									"label": "light",
-									"value": "light"
-								},
-								{
-									"label": "switch",
-									"value": "switch"
-								},
-								{
-									"label": "blind",
-									"value": "blind"
-								},
-								{
-									"label": "thermostat",
-									"value": "thermostat"
-								},
-								{
-									"label": "scene",
-									"value": "scene"
-								},
-								{
-									"label": "sensor",
-									"value": "sensor"
-								},
-								{
-									"label": "energy",
-									"value": "energy"
-								}
-							],
-							"default": "light"
-						},
-						{
-							"type": "checkbox",
-							"attr": "favorite",
-							"title": "Favorite",
-							"width": "8%",
-							"default": false
-						}
-					]
-				}
-			}
-		},
-		"_props": {
-			"type": "panel",
-			"label": "Properties",
-			"items": {
-				"_propHelp": {
+				"_wText": {
 					"type": "staticText",
-					"text": "propsHelp",
-					"newLine": true,
-					"xs": 12
-				},
-				"props": {
-					"type": "table",
-					"newLine": true,
+					"text": "welcomeText",
+					"format": "html",
 					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12,
-					"showSecondAddAt": 10,
-					"items": [
-						{
-							"type": "text",
-							"attr": "device",
-							"title": "Device ID",
-							"width": "7%",
-							"filter": true,
-							"sort": true
-						},
-						{
-							"type": "select",
-							"attr": "key",
-							"title": "Property",
-							"width": "10%",
-							"filter": true,
-							"options": [
-								{
-									"label": "on",
-									"value": "on"
-								},
-								{
-									"label": "brightness",
-									"value": "brightness"
-								},
-								{
-									"label": "ct",
-									"value": "ct"
-								},
-								{
-									"label": "position",
-									"value": "position"
-								},
-								{
-									"label": "stop",
-									"value": "stop"
-								},
-								{
-									"label": "tilt",
-									"value": "tilt"
-								},
-								{
-									"label": "moving",
-									"value": "moving"
-								},
-								{
-									"label": "setpoint",
-									"value": "setpoint"
-								},
-								{
-									"label": "actual",
-									"value": "actual"
-								},
-								{
-									"label": "mode",
-									"value": "mode"
-								},
-								{
-									"label": "humidity",
-									"value": "humidity"
-								},
-								{
-									"label": "trigger",
-									"value": "trigger"
-								},
-								{
-									"label": "temperature",
-									"value": "temperature"
-								},
-								{
-									"label": "contact",
-									"value": "contact"
-								},
-								{
-									"label": "motion",
-									"value": "motion"
-								},
-								{
-									"label": "co2",
-									"value": "co2"
-								},
-								{
-									"label": "voc",
-									"value": "voc"
-								},
-								{
-									"label": "air_quality",
-									"value": "air_quality"
-								},
-								{
-									"label": "battery_low",
-									"value": "battery_low"
-								},
-								{
-									"label": "pv",
-									"value": "pv"
-								},
-								{
-									"label": "load",
-									"value": "load"
-								},
-								{
-									"label": "grid",
-									"value": "grid"
-								},
-								{
-									"label": "battery_power",
-									"value": "battery_power"
-								},
-								{
-									"label": "battery",
-									"value": "battery"
-								}
-							],
-							"default": "on"
-						},
-						{
-							"type": "objectId",
-							"attr": "state",
-							"title": "State",
-							"width": "24%",
-							"filter": true
-						},
-						{
-							"type": "objectId",
-							"attr": "stateWrite",
-							"title": "State for commands (optional)",
-							"width": "20%"
-						},
-						{
-							"type": "checkbox",
-							"attr": "ackOnly",
-							"title": "Only confirmed",
-							"width": "6%",
-							"default": false
-						},
-						{
-							"type": "select",
-							"attr": "convert",
-							"title": "Conversion",
-							"width": "12%",
-							"options": [
-								{
-									"label": "No conversion",
-									"value": "none"
-								},
-								{
-									"label": "Invert (max − value)",
-									"value": "invert"
-								},
-								{
-									"label": "Scale range to 0–100",
-									"value": "scale"
-								},
-								{
-									"label": "Value table",
-									"value": "map"
-								},
-								{
-									"label": "On/off from level",
-									"value": "level"
-								},
-								{
-									"label": "Invert on/off",
-									"value": "not"
-								}
-							],
-							"default": "none"
-						},
-						{
-							"type": "text",
-							"attr": "param",
-							"title": "Parameter",
-							"width": "9%"
-						},
-						{
-							"type": "number",
-							"attr": "min",
-							"title": "Min",
-							"width": "4%"
-						},
-						{
-							"type": "number",
-							"attr": "max",
-							"title": "Max",
-							"width": "4%"
-						},
-						{
-							"type": "number",
-							"attr": "step",
-							"title": "Step",
-							"width": "4%"
-						}
-					]
-				}
-			}
-		},
-		"_rooms": {
-			"type": "panel",
-			"label": "Rooms",
-			"items": {
-				"_roomHelp": {
+					"newLine": true
+				},
+				"_wSteps": {
 					"type": "staticText",
-					"text": "roomsHelp",
-					"newLine": true,
-					"xs": 12
-				},
-				"rooms": {
-					"type": "table",
-					"newLine": true,
+					"text": "welcomeSteps",
+					"format": "html",
 					"xs": 12,
-					"md": 8,
-					"items": [
-						{
-							"type": "text",
-							"attr": "id",
-							"title": "ID",
-							"width": "15%",
-							"readOnly": true
-						},
-						{
-							"type": "text",
-							"attr": "name",
-							"title": "Name",
-							"width": "55%"
-						},
-						{
-							"type": "text",
-							"attr": "icon",
-							"title": "Icon",
-							"width": "30%"
-						}
-					]
+					"newLine": true
+				},
+				"_wDoc": {
+					"type": "staticLink",
+					"label": "Documentation: all device types and properties",
+					"href": "https://github.com/timo-g/ioBroker.homeknob/blob/main/doc/settings.md",
+					"button": true,
+					"variant": "outlined",
+					"icon": "book",
+					"newLine": true
 				}
 			}
 		},
 		"_import": {
 			"type": "panel",
 			"label": "Import",
+			"showByAdapters": [
+				"yahka"
+			],
 			"items": {
-				"_importHelp": {
+				"_iText": {
 					"type": "staticText",
-					"text": "importHelp",
-					"newLine": true,
-					"xs": 12
+					"text": "importText",
+					"format": "html",
+					"xs": 12,
+					"newLine": true
 				},
 				"yahkaInstance": {
 					"type": "instance",
 					"adapter": "yahka",
-					"short": true,
 					"label": "yahka instance",
-					"newLine": true,
-					"xs": 12,
 					"sm": 6,
-					"md": 4
+					"md": 4,
+					"newLine": true
 				},
 				"yahkaReplace": {
 					"type": "checkbox",
 					"label": "Replace all devices (otherwise add new ones)",
-					"xs": 12,
 					"sm": 6,
 					"md": 6
 				},
@@ -388,29 +68,2526 @@
 					"type": "sendTo",
 					"command": "importYahka",
 					"label": "Import from yahka",
-					"variant": "contained",
-					"showProcess": true,
+					"jsonData": "{\"instance\":\"${data.yahkaInstance}\",\"replace\":${!!data.yahkaReplace},\"rooms\":${JSON.stringify(data.rooms||[])},\"devices\":${JSON.stringify(data.devices||[])}}",
 					"useNative": true,
+					"showProcess": true,
+					"variant": "contained",
+					"icon": "send",
 					"newLine": true,
-					"jsonData": "{\"instance\": \"${data.yahkaInstance}\", \"replace\": ${!!data.yahkaReplace}, \"rooms\": ${JSON.stringify(data.rooms || [])}, \"devices\": ${JSON.stringify(data.devices || [])}, \"props\": ${JSON.stringify(data.props || [])}}"
+					"confirm": {
+						"condition": "!!data.yahkaReplace",
+						"title": "Replace devices?",
+						"text": "All devices in the tab Devices are replaced by the devices of yahka.",
+						"ok": "Replace",
+						"cancel": "Cancel",
+						"type": "warning"
+					}
+				},
+				"lastImport": {
+					"type": "text",
+					"label": "Result of the last import (save to keep the devices)",
+					"readOnly": true,
+					"minRows": 4,
+					"maxRows": 14,
+					"hidden": "!data.lastImport",
+					"xs": 12,
+					"newLine": true
 				}
 			}
 		},
-		"_connection": {
+		"_rooms": {
 			"type": "panel",
-			"label": "Connection",
+			"label": "Rooms",
 			"items": {
-				"port": {
-					"type": "number",
-					"label": "WebSocket port for the knobs",
-					"min": 1,
-					"max": 65535,
-					"newLine": true,
+				"_rText": {
+					"type": "staticText",
+					"text": "roomsText",
+					"format": "html",
 					"xs": 12,
-					"sm": 12,
+					"newLine": true
+				},
+				"rooms": {
+					"type": "table",
+					"xs": 12,
+					"newLine": true,
+					"showSecondAddAt": 8,
+					"items": [
+						{
+							"type": "room",
+							"attr": "enum",
+							"title": "ioBroker room",
+							"width": "40%",
+							"allowDeactivate": true
+						},
+						{
+							"type": "text",
+							"attr": "name",
+							"title": "Name on the knob (optional)",
+							"width": "30%"
+						},
+						{
+							"type": "select",
+							"attr": "icon",
+							"title": "Icon",
+							"width": "25%",
+							"default": "house",
+							"options": [
+								{
+									"value": "sofa",
+									"label": "icon_sofa"
+								},
+								{
+									"value": "kitchen",
+									"label": "icon_kitchen"
+								},
+								{
+									"value": "dining",
+									"label": "icon_dining"
+								},
+								{
+									"value": "bed",
+									"label": "icon_bed"
+								},
+								{
+									"value": "kids",
+									"label": "icon_kids"
+								},
+								{
+									"value": "bath",
+									"label": "icon_bath"
+								},
+								{
+									"value": "office",
+									"label": "icon_office"
+								},
+								{
+									"value": "hallway",
+									"label": "icon_hallway"
+								},
+								{
+									"value": "stairs",
+									"label": "icon_stairs"
+								},
+								{
+									"value": "basement",
+									"label": "icon_basement"
+								},
+								{
+									"value": "attic",
+									"label": "icon_attic"
+								},
+								{
+									"value": "laundry",
+									"label": "icon_laundry"
+								},
+								{
+									"value": "garage",
+									"label": "icon_garage"
+								},
+								{
+									"value": "garden",
+									"label": "icon_garden"
+								},
+								{
+									"value": "terrace",
+									"label": "icon_terrace"
+								},
+								{
+									"value": "guest",
+									"label": "icon_guest"
+								},
+								{
+									"value": "gym",
+									"label": "icon_gym"
+								},
+								{
+									"value": "workshop",
+									"label": "icon_workshop"
+								},
+								{
+									"value": "house",
+									"label": "icon_house"
+								}
+							]
+						},
+						{
+							"type": "text",
+							"attr": "id",
+							"title": "ID",
+							"width": "5%",
+							"readOnly": true
+						}
+					]
+				}
+			}
+		},
+		"_devices": {
+			"type": "panel",
+			"label": "Devices",
+			"items": {
+				"_dHead": {
+					"type": "header",
+					"text": "Add a device",
+					"size": 4
+				},
+				"_dText": {
+					"type": "staticText",
+					"text": "addText",
+					"format": "html",
+					"xs": 12,
+					"newLine": true
+				},
+				"wizardObj": {
+					"type": "objectId",
+					"label": "ioBroker object",
+					"customFilter": {
+						"type": [
+							"device",
+							"channel",
+							"state"
+						]
+					},
+					"xs": 12,
+					"md": 8,
+					"newLine": true
+				},
+				"_addBtn": {
+					"type": "sendTo",
+					"command": "addDevice",
+					"label": "Add device",
+					"jsonData": "{\"obj\":\"${data.wizardObj}\",\"rooms\":${JSON.stringify(data.rooms||[])},\"devices\":${JSON.stringify(data.devices||[])}}",
+					"useNative": true,
+					"showProcess": true,
+					"variant": "contained",
+					"icon": "search",
+					"disabled": "!data.wizardObj",
+					"xs": 12,
+					"md": 4
+				},
+				"_dHead2": {
+					"type": "header",
+					"text": "Your devices",
+					"size": 4,
+					"newLine": true
+				},
+				"_dText2": {
+					"type": "staticText",
+					"text": "devicesText",
+					"format": "html",
+					"xs": 12,
+					"newLine": true
+				},
+				"devices": {
+					"type": "accordion",
+					"titleAttr": "name",
+					"titleCheckbox": "enabled",
+					"clone": true,
+					"xs": 12,
+					"newLine": true,
+					"items": [
+						{
+							"attr": "enabled",
+							"type": "checkbox",
+							"label": "Active",
+							"default": true
+						},
+						{
+							"attr": "name",
+							"type": "text",
+							"label": "Name",
+							"xs": 12,
+							"sm": 6,
+							"md": 4,
+							"default": ""
+						},
+						{
+							"attr": "type",
+							"type": "select",
+							"label": "Type",
+							"xs": 12,
+							"sm": 6,
+							"md": 3,
+							"default": "light",
+							"noTranslation": true,
+							"options": [
+								{
+									"value": "light",
+									"label": "light"
+								},
+								{
+									"value": "switch",
+									"label": "switch"
+								},
+								{
+									"value": "blind",
+									"label": "blind"
+								},
+								{
+									"value": "thermostat",
+									"label": "thermostat"
+								},
+								{
+									"value": "scene",
+									"label": "scene"
+								},
+								{
+									"value": "sensor",
+									"label": "sensor"
+								},
+								{
+									"value": "energy",
+									"label": "energy"
+								}
+							]
+						},
+						{
+							"attr": "room",
+							"type": "room",
+							"label": "Room",
+							"xs": 12,
+							"sm": 6,
+							"md": 3,
+							"allowDeactivate": true
+						},
+						{
+							"attr": "favorite",
+							"type": "checkbox",
+							"label": "Favourite",
+							"xs": 12,
+							"sm": 6,
+							"md": 2
+						},
+						{
+							"attr": "id",
+							"type": "text",
+							"label": "ID",
+							"readOnly": true,
+							"hidden": "!data.id",
+							"xs": 6,
+							"md": 1
+						},
+						{
+							"attr": "_type_light",
+							"type": "staticText",
+							"text": "typeHelp_light",
+							"hidden": "data.type !== 'light'",
+							"xs": 12,
+							"newLine": true,
+							"style": {
+								"opacity": 0.8
+							}
+						},
+						{
+							"attr": "_type_switch",
+							"type": "staticText",
+							"text": "typeHelp_switch",
+							"hidden": "data.type !== 'switch'",
+							"xs": 12,
+							"newLine": true,
+							"style": {
+								"opacity": 0.8
+							}
+						},
+						{
+							"attr": "_type_blind",
+							"type": "staticText",
+							"text": "typeHelp_blind",
+							"hidden": "data.type !== 'blind'",
+							"xs": 12,
+							"newLine": true,
+							"style": {
+								"opacity": 0.8
+							}
+						},
+						{
+							"attr": "_type_thermostat",
+							"type": "staticText",
+							"text": "typeHelp_thermostat",
+							"hidden": "data.type !== 'thermostat'",
+							"xs": 12,
+							"newLine": true,
+							"style": {
+								"opacity": 0.8
+							}
+						},
+						{
+							"attr": "_type_scene",
+							"type": "staticText",
+							"text": "typeHelp_scene",
+							"hidden": "data.type !== 'scene'",
+							"xs": 12,
+							"newLine": true,
+							"style": {
+								"opacity": 0.8
+							}
+						},
+						{
+							"attr": "_type_sensor",
+							"type": "staticText",
+							"text": "typeHelp_sensor",
+							"hidden": "data.type !== 'sensor'",
+							"xs": 12,
+							"newLine": true,
+							"style": {
+								"opacity": 0.8
+							}
+						},
+						{
+							"attr": "_type_energy",
+							"type": "staticText",
+							"text": "typeHelp_energy",
+							"hidden": "data.type !== 'energy'",
+							"xs": 12,
+							"newLine": true,
+							"style": {
+								"opacity": 0.8
+							}
+						},
+						{
+							"attr": "_div_on",
+							"type": "divider",
+							"hidden": "![\"light\",\"switch\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_on",
+							"type": "objectId",
+							"label": "prop_on",
+							"help": "propHelp_on",
+							"hidden": "![\"light\",\"switch\"].includes(data.type)",
+							"xs": 12,
+							"md": 5,
+							"newLine": true
+						},
+						{
+							"attr": "p_on_w",
+							"type": "objectId",
+							"label": "State for commands (optional)",
+							"help": "Only if commands go to another state, for example a target value",
+							"hidden": "![\"light\",\"switch\"].includes(data.type)",
+							"xs": 12,
+							"md": 3
+						},
+						{
+							"attr": "p_on_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"light\",\"switch\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								},
+								{
+									"value": "level",
+									"label": "On/off from level"
+								},
+								{
+									"value": "not",
+									"label": "Invert on/off"
+								}
+							]
+						},
+						{
+							"attr": "p_on_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"light\",\"switch\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_on_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_on_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"light\",\"switch\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "_div_brightness",
+							"type": "divider",
+							"hidden": "![\"light\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_brightness",
+							"type": "objectId",
+							"label": "prop_brightness",
+							"help": "propHelp_brightness",
+							"hidden": "![\"light\"].includes(data.type)",
+							"xs": 12,
+							"md": 5,
+							"newLine": true
+						},
+						{
+							"attr": "p_brightness_w",
+							"type": "objectId",
+							"label": "State for commands (optional)",
+							"help": "Only if commands go to another state, for example a target value",
+							"hidden": "![\"light\"].includes(data.type)",
+							"xs": 12,
+							"md": 3
+						},
+						{
+							"attr": "p_brightness_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"light\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_brightness_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"light\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_brightness_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_brightness_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_brightness_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_brightness_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_brightness_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_brightness_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_ct",
+							"type": "divider",
+							"hidden": "![\"light\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_ct",
+							"type": "objectId",
+							"label": "prop_ct",
+							"help": "propHelp_ct",
+							"hidden": "![\"light\"].includes(data.type)",
+							"xs": 12,
+							"md": 5,
+							"newLine": true
+						},
+						{
+							"attr": "p_ct_w",
+							"type": "objectId",
+							"label": "State for commands (optional)",
+							"help": "Only if commands go to another state, for example a target value",
+							"hidden": "![\"light\"].includes(data.type)",
+							"xs": 12,
+							"md": 3
+						},
+						{
+							"attr": "p_ct_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"light\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_ct_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"light\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_ct_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_ct_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_ct_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_ct_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_ct_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_ct_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"light\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_position",
+							"type": "divider",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_position",
+							"type": "objectId",
+							"label": "prop_position",
+							"help": "propHelp_position",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 12,
+							"md": 5,
+							"newLine": true
+						},
+						{
+							"attr": "p_position_w",
+							"type": "objectId",
+							"label": "State for commands (optional)",
+							"help": "Only if commands go to another state, for example a target value",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 12,
+							"md": 3
+						},
+						{
+							"attr": "p_position_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_position_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_position_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_position_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_position_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_position_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_position_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_position_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_stop",
+							"type": "divider",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_stop",
+							"type": "objectId",
+							"label": "prop_stop",
+							"help": "propHelp_stop",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 12,
+							"md": 5,
+							"newLine": true
+						},
+						{
+							"attr": "p_stop_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								}
+							]
+						},
+						{
+							"attr": "p_stop_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_stop_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_stop_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "_div_tilt",
+							"type": "divider",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_tilt",
+							"type": "objectId",
+							"label": "prop_tilt",
+							"help": "propHelp_tilt",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 12,
+							"md": 5,
+							"newLine": true
+						},
+						{
+							"attr": "p_tilt_w",
+							"type": "objectId",
+							"label": "State for commands (optional)",
+							"help": "Only if commands go to another state, for example a target value",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 12,
+							"md": 3
+						},
+						{
+							"attr": "p_tilt_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_tilt_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_tilt_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_tilt_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_tilt_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_tilt_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_tilt_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_tilt_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_moving",
+							"type": "divider",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_moving",
+							"type": "objectId",
+							"label": "prop_moving",
+							"help": "propHelp_moving",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_moving_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_moving_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_moving_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_moving_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"blind\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "_div_setpoint",
+							"type": "divider",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_setpoint",
+							"type": "objectId",
+							"label": "prop_setpoint",
+							"help": "propHelp_setpoint",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"xs": 12,
+							"md": 5,
+							"newLine": true
+						},
+						{
+							"attr": "p_setpoint_w",
+							"type": "objectId",
+							"label": "State for commands (optional)",
+							"help": "Only if commands go to another state, for example a target value",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"xs": 12,
+							"md": 3
+						},
+						{
+							"attr": "p_setpoint_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_setpoint_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"thermostat\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_setpoint_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_setpoint_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_setpoint_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_setpoint_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_setpoint_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_setpoint_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_actual",
+							"type": "divider",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_actual",
+							"type": "objectId",
+							"label": "prop_actual",
+							"help": "propHelp_actual",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_actual_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_actual_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"thermostat\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_actual_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_actual_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_actual_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_actual_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_actual_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_actual_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_mode",
+							"type": "divider",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_mode",
+							"type": "objectId",
+							"label": "prop_mode",
+							"help": "propHelp_mode",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"xs": 12,
+							"md": 5,
+							"newLine": true
+						},
+						{
+							"attr": "p_mode_w",
+							"type": "objectId",
+							"label": "State for commands (optional)",
+							"help": "Only if commands go to another state, for example a target value",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"xs": 12,
+							"md": 3
+						},
+						{
+							"attr": "p_mode_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_mode_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"thermostat\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_mode_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_mode_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"thermostat\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "_div_humidity",
+							"type": "divider",
+							"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_humidity",
+							"type": "objectId",
+							"label": "prop_humidity",
+							"help": "propHelp_humidity",
+							"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_humidity_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_humidity_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"thermostat\",\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_humidity_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_humidity_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_humidity_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_humidity_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_humidity_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_humidity_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_trigger",
+							"type": "divider",
+							"hidden": "![\"scene\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_trigger",
+							"type": "objectId",
+							"label": "prop_trigger",
+							"help": "propHelp_trigger",
+							"hidden": "![\"scene\"].includes(data.type)",
+							"xs": 12,
+							"md": 5,
+							"newLine": true
+						},
+						{
+							"attr": "p_trigger_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"scene\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								}
+							]
+						},
+						{
+							"attr": "p_trigger_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"scene\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_trigger_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_trigger_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"scene\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "_div_temperature",
+							"type": "divider",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_temperature",
+							"type": "objectId",
+							"label": "prop_temperature",
+							"help": "propHelp_temperature",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_temperature_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_temperature_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_temperature_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_temperature_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_temperature_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_temperature_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_temperature_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_temperature_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_contact",
+							"type": "divider",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_contact",
+							"type": "objectId",
+							"label": "prop_contact",
+							"help": "propHelp_contact",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_contact_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								},
+								{
+									"value": "level",
+									"label": "On/off from level"
+								},
+								{
+									"value": "not",
+									"label": "Invert on/off"
+								}
+							]
+						},
+						{
+							"attr": "p_contact_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_contact_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_contact_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "_div_motion",
+							"type": "divider",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_motion",
+							"type": "objectId",
+							"label": "prop_motion",
+							"help": "propHelp_motion",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_motion_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								},
+								{
+									"value": "level",
+									"label": "On/off from level"
+								},
+								{
+									"value": "not",
+									"label": "Invert on/off"
+								}
+							]
+						},
+						{
+							"attr": "p_motion_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_motion_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_motion_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "_div_co2",
+							"type": "divider",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_co2",
+							"type": "objectId",
+							"label": "prop_co2",
+							"help": "propHelp_co2",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_co2_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_co2_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_co2_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_co2_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_co2_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_co2_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_co2_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_co2_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_voc",
+							"type": "divider",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_voc",
+							"type": "objectId",
+							"label": "prop_voc",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_voc_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_voc_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_voc_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_voc_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_voc_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_voc_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_voc_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_voc_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_air_quality",
+							"type": "divider",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_air_quality",
+							"type": "objectId",
+							"label": "prop_air_quality",
+							"help": "propHelp_air_quality",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_air_quality_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_air_quality_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_air_quality_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_air_quality_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_air_quality_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_air_quality_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_air_quality_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_air_quality_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_battery_low",
+							"type": "divider",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_battery_low",
+							"type": "objectId",
+							"label": "prop_battery_low",
+							"help": "propHelp_battery_low",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_battery_low_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								},
+								{
+									"value": "level",
+									"label": "On/off from level"
+								},
+								{
+									"value": "not",
+									"label": "Invert on/off"
+								}
+							]
+						},
+						{
+							"attr": "p_battery_low_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_battery_low_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_battery_low_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"sensor\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "_div_pv",
+							"type": "divider",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_pv",
+							"type": "objectId",
+							"label": "prop_pv",
+							"help": "propHelp_pv",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_pv_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_pv_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_pv_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_pv_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_pv_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_pv_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_pv_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_pv_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_load",
+							"type": "divider",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_load",
+							"type": "objectId",
+							"label": "prop_load",
+							"help": "propHelp_load",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_load_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_load_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_load_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_load_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_load_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_load_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_load_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_load_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_grid",
+							"type": "divider",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_grid",
+							"type": "objectId",
+							"label": "prop_grid",
+							"help": "propHelp_grid",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_grid_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_grid_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_grid_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_grid_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_grid_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_grid_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_grid_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_grid_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_battery_power",
+							"type": "divider",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_battery_power",
+							"type": "objectId",
+							"label": "prop_battery_power",
+							"help": "propHelp_battery_power",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_battery_power_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_battery_power_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_battery_power_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_battery_power_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_battery_power_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_battery_power_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_battery_power_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_battery_power_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "_div_battery",
+							"type": "divider",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"height": 1
+						},
+						{
+							"attr": "p_battery",
+							"type": "objectId",
+							"label": "prop_battery",
+							"help": "propHelp_battery",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 12,
+							"md": 8,
+							"newLine": true
+						},
+						{
+							"attr": "p_battery_conv",
+							"type": "select",
+							"label": "Conversion",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"xs": 6,
+							"md": 2,
+							"default": "none",
+							"options": [
+								{
+									"value": "none",
+									"label": "No conversion"
+								},
+								{
+									"value": "invert",
+									"label": "Invert (max − value)"
+								},
+								{
+									"value": "scale",
+									"label": "Scale range to 0–100"
+								},
+								{
+									"value": "map",
+									"label": "Value table"
+								}
+							]
+						},
+						{
+							"attr": "p_battery_param",
+							"type": "text",
+							"label": "Parameter",
+							"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+							"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_battery_conv)",
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_battery_ack",
+							"type": "checkbox",
+							"label": "Only confirmed values",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 6,
+							"md": 2
+						},
+						{
+							"attr": "p_battery_min",
+							"type": "number",
+							"label": "Min",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_battery_max",
+							"type": "number",
+							"label": "Max",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_battery_step",
+							"type": "number",
+							"label": "Step",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						},
+						{
+							"attr": "p_battery_unit",
+							"type": "text",
+							"label": "Unit",
+							"hidden": "![\"energy\"].includes(data.type)",
+							"expertMode": true,
+							"xs": 4,
+							"md": 1
+						}
+					]
+				}
+			}
+		},
+		"_network": {
+			"type": "panel",
+			"label": "Network",
+			"items": {
+				"_nText": {
+					"type": "staticText",
+					"text": "networkText",
+					"format": "html",
+					"xs": 12,
+					"newLine": true
+				},
+				"bind": {
+					"type": "ip",
+					"label": "Address",
+					"listenOnAllPorts": true,
+					"onlyIp4": true,
+					"xs": 12,
+					"sm": 6,
+					"md": 4,
+					"newLine": true
+				},
+				"port": {
+					"type": "port",
+					"label": "Port",
+					"min": 1,
+					"xs": 12,
+					"sm": 6,
+					"md": 2
+				},
+				"mdns": {
+					"type": "checkbox",
+					"label": "Announce in the network (mDNS)",
+					"xs": 12,
 					"md": 6,
-					"lg": 4,
-					"xl": 4
+					"newLine": true
+				}
+			}
+		},
+		"_test": {
+			"type": "panel",
+			"label": "Test",
+			"items": {
+				"_tText": {
+					"type": "staticText",
+					"text": "testText",
+					"format": "html",
+					"xs": 12,
+					"newLine": true
+				},
+				"_status": {
+					"type": "textSendTo",
+					"command": "status",
+					"container": "html",
+					"xs": 12,
+					"newLine": true
+				},
+				"_approve": {
+					"type": "sendTo",
+					"command": "approve",
+					"label": "Confirm pairing",
+					"variant": "contained",
+					"icon": "auth",
+					"newLine": true
+				},
+				"_tAlive": {
+					"type": "infoBox",
+					"text": "The adapter is not running: start the instance, then open this tab again.",
+					"boxType": "warning",
+					"closeable": false,
+					"hidden": "_alive",
+					"xs": 12,
+					"newLine": true
+				},
+				"_tDone": {
+					"type": "staticText",
+					"text": "doneText",
+					"format": "html",
+					"xs": 12,
+					"newLine": true
 				}
 			}
 		}

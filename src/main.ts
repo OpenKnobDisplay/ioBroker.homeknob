@@ -6,14 +6,23 @@
  * be filled from a yahka instance).
  */
 import * as utils from '@iobroker/adapter-core';
+import { Bonjour, type Service } from 'bonjour-service';
+import { type StateInfo, suggestDevice } from './lib/detect';
 import { type KnobHooks, type KnobRecord, KnobServer } from './lib/knobServer';
-import { type MappingConfig, Mapper, assignIds, coerceToType } from './lib/mapping';
-import { DEFAULT_PORT, KNOB_ID_RE } from './lib/protocol';
+import { type MappingConfig, Mapper, coerceToType } from './lib/mapping';
+import { DEFAULT_PORT, KNOB_ID_RE, PROTOCOL_VERSION, WS_PATH } from './lib/protocol';
+import { type DeviceRow, type Settings, fixSettings, propField, rowFromDevice, toMapping } from './lib/settings';
 import { importYahka, roomFromEnums } from './lib/yahkaImport';
+
+/** Service type the knobs look for (`_homeknob._tcp`). */
+const MDNS_TYPE = 'homeknob';
 
 class Homeknob extends utils.Adapter {
 	private server?: KnobServer;
 	private mapper = new Mapper({ rooms: [], devices: [], props: [] });
+	private bonjour?: Bonjour;
+	private mdnsService?: Service;
+	private listening = '';
 	/** `common.type` of each state that commands are written to. */
 	private readonly writeTypes = new Map<string, string | undefined>();
 
@@ -59,32 +68,65 @@ class Homeknob extends utils.Adapter {
 		}
 		this.subscribeStates('knobs.*');
 
-		/* Rooms and devices without id get one; saving the settings restarts the adapter */
-		const fixed = assignIds(this.mappingConfig());
+		/* New rooms and devices get ids, rooms used by devices a row; saving the settings restarts the adapter */
+		const enums = await roomEnums(this);
+		const fixed = fixSettings(this.settings(), enums.names);
 		if (fixed.changed) {
-			this.log.info('new rooms or devices got their ids; saving settings');
-			await this.updateConfig({ ...fixed.cfg });
+			this.log.info('settings completed (ids, rooms of the devices); saving them');
+			await this.updateConfig({ ...fixed.settings });
 			return;
 		}
-		await this.startMapping(fixed.cfg);
+		await this.startMapping(toMapping(fixed.settings, enums.names));
 
 		const port = Number(this.config.port) || DEFAULT_PORT;
+		const bind = typeof this.config.bind === 'string' && this.config.bind ? this.config.bind : '0.0.0.0';
 		this.server = new KnobServer(this.hooks());
 		try {
-			await this.server.start(port);
-			this.log.info(`waiting for knobs on port ${port}`);
+			await this.server.start(port, bind);
+			this.listening = `${bind}:${port}`;
+			this.log.info(`waiting for knobs on ${this.listening}`);
 		} catch (e) {
-			this.log.error(`cannot listen on port ${port}: ${(e as Error).message}`);
+			this.log.error(`cannot listen on ${bind}:${port}: ${(e as Error).message}`);
+			return;
+		}
+		if (this.config.mdns !== false) {
+			this.announce(port, bind);
 		}
 	}
 
-	/** Mapping part of the instance settings. */
-	private mappingConfig(): MappingConfig {
-		const c = this.config as unknown as Partial<MappingConfig>;
+	/**
+	 * Announces the server in the local network (mDNS, `_homeknob._tcp`), so knobs find it on their own.
+	 *
+	 * @param port - Port of the server
+	 * @param bind - Address the server listens on
+	 */
+	private announce(port: number, bind: string): void {
+		try {
+			/* the options go on to multicast-dns, which knows `interface` */
+			const opts = (bind !== '0.0.0.0' ? { interface: bind } : {}) as ConstructorParameters<typeof Bonjour>[0];
+			this.bonjour = new Bonjour(opts, (err: unknown) => {
+				this.log.warn(`mDNS: ${err instanceof Error ? err.message : String(err)}`);
+			});
+			this.mdnsService = this.bonjour.publish({
+				name: `HomeKnob ${this.namespace}`,
+				type: MDNS_TYPE,
+				port,
+				txt: { v: String(PROTOCOL_VERSION), path: WS_PATH, id: `iobroker-${this.namespace.replace('.', '-')}` },
+			});
+			this.mdnsService.on('error', (err: Error) => this.log.warn(`mDNS: ${err.message}`));
+			this.log.info('announced in the network (mDNS), knobs find the adapter on their own');
+		} catch (e) {
+			this.log.warn(`mDNS not available: ${(e as Error).message}`);
+		}
+	}
+
+	/** Rooms and devices of the instance settings. */
+	private settings(): Settings {
+		const c = this.config as unknown as Partial<Settings>;
 		return {
 			rooms: Array.isArray(c.rooms) ? c.rooms : [],
 			devices: Array.isArray(c.devices) ? c.devices : [],
-			props: Array.isArray(c.props) ? c.props : [],
+			props: Array.isArray(c.props) ? c.props : undefined,
 		};
 	}
 
@@ -262,62 +304,204 @@ class Homeknob extends utils.Adapter {
 	}
 
 	/**
-	 * Messages from the admin page or from scripts (sendTo).
-	 * `importYahka`: `{ instance?: 'yahka.0', replace?: boolean, rooms?, devices?, props? }` (current form
-	 * data; the saved settings if missing). Answers `{ native: { rooms, devices, props }, result }`, which the
-	 * admin page puts into the form; saving it applies the import.
+	 * Messages from the admin page (sendTo). Commands:
+	 * - `importYahka` `{ instance, replace, rooms, devices }`: devices of a yahka instance added to the form data
+	 * - `addDevice` `{ obj, rooms, devices }`: device suggested for an ioBroker object, added to the form data
+	 * - `status`: HTML with the state of the server and the knobs
+	 * - `approve`: confirms pairing of all knobs that show a code
+	 * Answers with `native` are put into the form by the admin page; saving applies them.
 	 *
 	 * @param obj - Message
 	 */
 	private onMessage(obj: ioBroker.Message): void {
-		if (obj.command !== 'importYahka' || !obj.callback) {
+		if (!obj.callback) {
 			return;
 		}
-		const reply = (m: Record<string, unknown>): void => {
-			this.sendTo(obj.from, obj.command, m, obj.callback);
+		const reply = (m: unknown): void => {
+			this.sendTo(obj.from, obj.command, m as Record<string, unknown>, obj.callback);
 		};
-		void this.importFromYahka(obj.message).then(reply, e => reply({ error: (e as Error).message }));
+		const run = async (): Promise<unknown> => {
+			switch (obj.command) {
+				case 'importYahka':
+					return this.importFromYahka(obj.message);
+				case 'addDevice':
+					return this.addDevice(obj.message);
+				case 'status':
+					return this.statusHtml();
+				case 'approve':
+					return this.approvePending();
+				default:
+					return { error: `unknown command ${obj.command}` };
+			}
+		};
+		void run().then(reply, e => reply({ error: (e as Error).message }));
+	}
+
+	/** Form data sent by the admin page, or the saved settings where missing. */
+	private formData(msg: unknown): Settings & Record<string, unknown> {
+		const m = (typeof msg === 'object' && msg !== null ? msg : {}) as Partial<Settings> & Record<string, unknown>;
+		const saved = this.settings();
+		return {
+			...m,
+			rooms: Array.isArray(m.rooms) ? m.rooms : saved.rooms,
+			devices: Array.isArray(m.devices) ? m.devices : saved.devices,
+		};
 	}
 
 	/**
-	 * Builds the mapping with the devices of a yahka instance added (or instead of the current ones).
+	 * Adds the devices of a yahka instance to the form data (or replaces the devices).
 	 *
 	 * @param msg - Message of `importYahka`
 	 */
 	private async importFromYahka(msg: unknown): Promise<Record<string, unknown>> {
-		const m = (typeof msg === 'object' && msg !== null ? msg : {}) as Partial<MappingConfig> & {
-			instance?: string;
-			replace?: boolean;
-		};
-		const instance = /^yahka\.\d+$/.test(m.instance ?? '') ? m.instance! : 'yahka.0';
+		const m = this.formData(msg);
+		const inst = typeof m.instance === 'string' ? m.instance : '';
+		const instance = /^yahka\.\d+$/.test(inst) ? inst : 'yahka.0';
 		const yahka = await this.getForeignObjectAsync(`system.adapter.${instance}`);
 		if (!yahka) {
 			return { error: `${instance} not found` };
 		}
-		const saved = this.mappingConfig();
-		const cur: MappingConfig = m.replace
-			? { rooms: Array.isArray(m.rooms) ? m.rooms : saved.rooms, devices: [], props: [] }
-			: {
-					rooms: Array.isArray(m.rooms) ? m.rooms : saved.rooms,
-					devices: Array.isArray(m.devices) ? m.devices : saved.devices,
-					props: Array.isArray(m.props) ? m.props : saved.props,
-				};
-		const members = await roomMembers(this);
-		const firstId = 1 + Math.max(0, ...cur.devices.map(d => Number(/^d(\d+)$/.exec(d.id)?.[1] ?? 0)));
+		const devices: DeviceRow[] = m.replace === true ? [] : m.devices;
+		const enums = await roomEnums(this);
+		const firstId = 1 + Math.max(0, ...devices.map(d => Number(/^d(\d+)$/.exec(String(d.id))?.[1] ?? 0)));
 		const imp = importYahka(yahka.native, {
 			firstId,
-			roomOf: id => roomFromEnums(members, id),
-			existing: new Set(cur.devices.map(d => d.name)),
+			roomOf: id => roomFromEnums(enums.members, id),
+			existing: new Set(devices.map(d => d.name)),
 		});
-		const merged = assignIds({
-			rooms: cur.rooms,
-			devices: [...cur.devices, ...imp.devices],
-			props: [...cur.props, ...imp.props],
-		}).cfg;
+		const rows = imp.devices.map(d =>
+			rowFromDevice(
+				d,
+				imp.props.filter(p => p.device === d.id),
+			),
+		);
+		const fixed = fixSettings({ rooms: m.rooms, devices: [...devices, ...rows] }, enums.names);
 		for (const line of imp.report) {
 			this.log.info(`yahka import: ${line}`);
 		}
-		return { native: { ...merged }, result: imp.report.join('\n') };
+		const report = `${new Date().toLocaleString()}: ${imp.report.join('\n')}`;
+		return {
+			native: { rooms: fixed.settings.rooms, devices: fixed.settings.devices, props: [], lastImport: report },
+			result: imp.report[0],
+		};
+	}
+
+	/**
+	 * Suggests a device for an ioBroker object and adds it to the form data.
+	 *
+	 * @param msg - `{ obj, rooms, devices }`
+	 */
+	private async addDevice(msg: unknown): Promise<Record<string, unknown>> {
+		const m = this.formData(msg);
+		const id = typeof m.obj === 'string' ? m.obj.trim() : '';
+		if (!id) {
+			return { error: 'Choose an object first' };
+		}
+		const root = await this.getForeignObjectAsync(id);
+		if (!root) {
+			return { error: `${id} not found` };
+		}
+		const lang = await systemLanguage(this);
+		const objs = root.type === 'state' ? { [id]: root } : await this.getForeignObjectsAsync(`${id}.*`, 'state');
+		const states: StateInfo[] = Object.values(objs)
+			.filter(o => o.type === 'state')
+			.map(o => {
+				const c = o.common;
+				return { id: o._id, role: c.role, type: c.type, write: c.write !== false, min: c.min, max: c.max };
+			});
+		/* a single state: look at its siblings too (for example the LEVEL next to a chosen STATE) */
+		if (root.type === 'state') {
+			const parent = id.split('.').slice(0, -1).join('.');
+			const sib = await this.getForeignObjectsAsync(`${parent}.*`, 'state');
+			for (const o of Object.values(sib)) {
+				if (o._id !== id && o._id.split('.').length === id.split('.').length) {
+					const c = o.common;
+					states.push({
+						id: o._id,
+						role: c.role,
+						type: c.type,
+						write: c.write !== false,
+						min: c.min,
+						max: c.max,
+					});
+				}
+			}
+		}
+		const name = nameOf(
+			root.type === 'state'
+				? ((await this.getForeignObjectAsync(id.split('.').slice(0, -1).join('.'))) ?? root)
+				: root,
+			lang,
+		);
+		const sug = suggestDevice(name, String(root.common?.role ?? ''), states);
+		if (!sug) {
+			return { error: `Nothing usable found below ${id}` };
+		}
+		const enums = await roomEnums(this);
+		const room = roomFromEnums(enums.members, id) || roomFromEnums(enums.members, sug.props[0]?.state ?? '');
+		const row: DeviceRow = { id: '', enabled: true, name, type: sug.type, room, favorite: false };
+		for (const p of sug.props) {
+			row[propField(p.key, 'state')] = p.state;
+			if (p.convert) {
+				row[propField(p.key, 'convert')] = p.convert;
+			}
+			if (p.param) {
+				row[propField(p.key, 'param')] = p.param;
+			}
+		}
+		const fixed = fixSettings({ rooms: m.rooms, devices: [...m.devices, row] }, enums.names);
+		const keys = sug.props.map(p => p.key).join(', ');
+		return {
+			native: { rooms: fixed.settings.rooms, devices: fixed.settings.devices, wizardObj: '' },
+			result: `${name}: ${sug.type} (${keys})`,
+		};
+	}
+
+	/** State of the server and the knobs, as HTML for the admin page. */
+	private async statusHtml(): Promise<string> {
+		const esc = (x: string): string => x.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+		const lines: string[] = [];
+		const ok = (b: boolean): string => (b ? '✅' : '⚠️');
+		lines.push(`${ok(!!this.listening)} Server: ${this.listening ? esc(this.listening) : 'not running'}`);
+		lines.push(`${ok(!!this.mdnsService)} mDNS: ${this.mdnsService ? `_${MDNS_TYPE}._tcp` : 'off'}`);
+		const l = this.mapper.layout;
+		lines.push(`${ok(l.devices.length > 0)} ${l.devices.length} devices in ${l.rooms.length} rooms`);
+		for (const w of this.mapper.warnings) {
+			lines.push(`⚠️ ${esc(w)}`);
+		}
+		const online = new Set(this.server?.onlineKnobs() ?? []);
+		const pending = this.server?.pendingKnobs() ?? [];
+		const knobs = await this.getDevicesAsync();
+		lines.push('');
+		if (!knobs.length && !pending.length) {
+			lines.push('No knob has connected yet.');
+		}
+		for (const k of knobs) {
+			const id = k._id.split('.').pop() ?? '';
+			const name = typeof k.common.name === 'string' ? k.common.name : id;
+			const p = pending.find(x => x.id === id);
+			const st = p ? `waits for pairing, code <b>${esc(p.code)}</b>` : online.has(id) ? 'connected' : 'offline';
+			lines.push(`${p ? '🔑' : online.has(id) ? '🟢' : '⚪'} ${esc(name)} (${esc(id)}): ${st}`);
+		}
+		return `<div style="line-height:1.7">${lines.join('<br>')}</div>`;
+	}
+
+	/** Confirms pairing of all knobs that wait for it. */
+	private async approvePending(): Promise<Record<string, unknown>> {
+		const pending = this.server?.pendingKnobs() ?? [];
+		if (!pending.length) {
+			return { result: 'No knob waits for pairing' };
+		}
+		const done: string[] = [];
+		for (const p of pending) {
+			const obj = await this.getObjectAsync(`knobs.${p.id}`);
+			const name = obj && typeof obj.common.name === 'string' ? obj.common.name : defaultName(p.id);
+			if (await this.server?.approve(p.id, name)) {
+				done.push(`${name} (${p.code})`);
+				this.log.info(`knob ${p.id} paired in the admin`);
+			}
+		}
+		return { result: `Paired: ${done.join(', ')}` };
 	}
 
 	/**
@@ -326,6 +510,12 @@ class Homeknob extends utils.Adapter {
 	 * @param callback - Callback function
 	 */
 	private onUnload(callback: () => void): void {
+		try {
+			this.mdnsService?.stop?.();
+			this.bonjour?.destroy();
+		} catch {
+			/* ignore */
+		}
 		const server = this.server;
 		this.server = undefined;
 		if (!server) {
@@ -383,22 +573,47 @@ class Homeknob extends utils.Adapter {
 }
 
 /**
- * Room names by member object id, from ioBroker's room enums.
+ * Language of the ioBroker system (for names in several languages).
  *
  * @param adapter - Adapter instance
  */
-async function roomMembers(adapter: utils.AdapterInstance): Promise<Map<string, string>> {
-	const out = new Map<string, string>();
-	const lang = (await adapter.getForeignObjectAsync('system.config'))?.common.language ?? 'en';
+async function systemLanguage(adapter: utils.AdapterInstance): Promise<string> {
+	return (await adapter.getForeignObjectAsync('system.config'))?.common.language ?? 'en';
+}
+
+/**
+ * Name of an object in the system language.
+ *
+ * @param obj - Object
+ * @param lang - Language
+ */
+function nameOf(obj: ioBroker.Object, lang: string): string {
+	const n = obj.common?.name as ioBroker.StringOrTranslated | undefined;
+	const s = typeof n === 'string' ? n : (n?.[lang as ioBroker.Languages] ?? n?.en ?? '');
+	return s || (obj._id.split('.').pop() ?? obj._id);
+}
+
+/**
+ * ioBroker's room enums: their names, and the enum id of every member object.
+ *
+ * @param adapter - Adapter instance
+ */
+async function roomEnums(adapter: utils.AdapterInstance): Promise<{
+	names: Map<string, string>;
+	members: Map<string, string>;
+}> {
+	const names = new Map<string, string>();
+	const members = new Map<string, string>();
+	const lang = await systemLanguage(adapter);
 	const enums = await adapter.getForeignObjectsAsync('enum.rooms.*', 'enum');
 	for (const e of Object.values(enums)) {
-		const n = e.common.name;
-		const name = typeof n === 'string' ? n : (n?.[lang] ?? n?.en ?? e._id.split('.').pop() ?? '');
+		const name = nameOf(e, lang);
+		names.set(e._id, name);
 		for (const m of e.common.members ?? []) {
-			out.set(m, name);
+			members.set(m, e._id);
 		}
 	}
-	return out;
+	return { names, members };
 }
 
 /**

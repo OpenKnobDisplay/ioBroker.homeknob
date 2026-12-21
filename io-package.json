@@ -83,15 +83,27 @@
 			{
 				"admin": ">=7.6.20"
 			}
-		]
+		],
+		"docs": {
+			"en": [
+				"doc/settings.md"
+			],
+			"de": [
+				"doc/de/settings.md"
+			]
+		}
 	},
 	"native": {
+		"bind": "0.0.0.0",
 		"port": 8099,
+		"mdns": true,
 		"rooms": [],
 		"devices": [],
 		"props": [],
 		"yahkaInstance": "yahka.0",
-		"yahkaReplace": false
+		"yahkaReplace": false,
+		"wizardObj": "",
+		"lastImport": ""
 	},
 	"objects": [],
 	"instanceObjects": [

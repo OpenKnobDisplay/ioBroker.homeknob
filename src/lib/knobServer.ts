@@ -110,10 +110,16 @@ export class KnobServer {
 	 * Starts listening.
 	 *
 	 * @param port - TCP port (0 = any free port)
+	 * @param host - Address to listen on (default: all)
 	 */
-	public start(port: number): Promise<void> {
+	public start(port: number, host?: string): Promise<void> {
 		return new Promise((resolve, reject) => {
-			const wss = new WebSocketServer({ port, path: WS_PATH, maxPayload: MAX_MESSAGE_BYTES });
+			const wss = new WebSocketServer({
+				port,
+				host: host || undefined,
+				path: WS_PATH,
+				maxPayload: MAX_MESSAGE_BYTES,
+			});
 			wss.once('listening', () => resolve());
 			wss.once('error', reject);
 			wss.on('connection', (ws, req) => this.onConnection(ws, req));
@@ -134,6 +140,11 @@ export class KnobServer {
 	}
 
 	/** Ids of the knobs connected and accepted right now. */
+	/** Knobs that wait for the user to confirm pairing, with the code on their screen. */
+	public pendingKnobs(): Array<{ id: string; code: string }> {
+		return [...this.sessions].filter(x => x.pending).map(x => ({ ...x.pending! }));
+	}
+
 	public onlineKnobs(): string[] {
 		return [...this.sessions].filter(s => s.knob).map(s => s.knob!.id);
 	}

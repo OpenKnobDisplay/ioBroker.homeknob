@@ -283,7 +283,7 @@ export function importYahka(native: unknown, opts: YahkaImportOptions): YahkaImp
 /**
  * Finds the room of a state: the state itself, its channel or its device may be member of a room enum.
  *
- * @param members - Object id → room name, from `enum.rooms.*`
+ * @param members - Object id → room (enum id or name), from `enum.rooms.*`
  * @param stateId - State id
  */
 export function roomFromEnums(members: Map<string, string>, stateId: string): string {
