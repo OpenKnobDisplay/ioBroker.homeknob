@@ -67,6 +67,7 @@
 		"nogit": true,
 		"mode": "daemon",
 		"type": "iot-systems",
+		"messagebox": true,
 		"compact": true,
 		"connectionType": "local",
 		"dataSource": "push",
@@ -85,7 +86,12 @@
 		]
 	},
 	"native": {
-		"port": 8099
+		"port": 8099,
+		"rooms": [],
+		"devices": [],
+		"props": [],
+		"yahkaInstance": "yahka.0",
+		"yahkaReplace": false
 	},
 	"objects": [],
 	"instanceObjects": [

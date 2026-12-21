@@ -15,10 +15,10 @@ export const KNOB_ID_RE = /^hk-[0-9a-f]{12}$/;
 export const DEVICE_TYPES = {
 	light: ['on', 'brightness', 'ct'],
 	switch: ['on'],
-	blind: ['position', 'stop', 'tilt'],
+	blind: ['position', 'stop', 'tilt', 'moving'],
 	thermostat: ['setpoint', 'actual', 'mode', 'humidity'],
 	scene: ['trigger'],
-	sensor: ['temperature', 'humidity', 'contact', 'motion'],
+	sensor: ['temperature', 'humidity', 'contact', 'motion', 'co2', 'voc', 'air_quality', 'battery_low'],
 	energy: ['pv', 'load', 'grid', 'battery_power', 'battery'],
 } as const;
 export type DeviceType = keyof typeof DEVICE_TYPES;

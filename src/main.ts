@@ -1,19 +1,21 @@
 /*
  * Created with @iobroker/create-adapter v4.3.0
  *
- * HomeKnob adapter: lets HomeKnob devices ("knobs") connect over WebSocket (doc/protocol.md) and will map
- * ioBroker states to HomeKnob devices. This first version handles connections, pairing and the per-knob
- * states; the mapping of states to devices (layout, values, commands) follows.
+ * HomeKnob adapter: lets HomeKnob devices ("knobs") connect over WebSocket (doc/protocol.md) and maps
+ * ioBroker states to HomeKnob devices (rooms, devices and properties from the instance settings, which can
+ * be filled from a yahka instance).
  */
 import * as utils from '@iobroker/adapter-core';
 import { type KnobHooks, type KnobRecord, KnobServer } from './lib/knobServer';
-import { type LayoutMsg, DEFAULT_PORT, KNOB_ID_RE } from './lib/protocol';
-
-/** Layout until the mapping exists: no rooms, no devices. */
-const EMPTY_LAYOUT: LayoutMsg = { t: 'layout', rev: '0', rooms: [], favorites: [], devices: [] };
+import { type MappingConfig, Mapper, assignIds, coerceToType } from './lib/mapping';
+import { DEFAULT_PORT, KNOB_ID_RE } from './lib/protocol';
+import { importYahka, roomFromEnums } from './lib/yahkaImport';
 
 class Homeknob extends utils.Adapter {
 	private server?: KnobServer;
+	private mapper = new Mapper({ rooms: [], devices: [], props: [] });
+	/** `common.type` of each state that commands are written to. */
+	private readonly writeTypes = new Map<string, string | undefined>();
 
 	public constructor(options: Partial<utils.AdapterOptions> = {}) {
 		super({
@@ -22,6 +24,7 @@ class Homeknob extends utils.Adapter {
 		});
 		this.on('ready', this.onReady.bind(this));
 		this.on('stateChange', this.onStateChange.bind(this));
+		this.on('message', this.onMessage.bind(this));
 		this.on('unload', this.onUnload.bind(this));
 	}
 
@@ -56,6 +59,15 @@ class Homeknob extends utils.Adapter {
 		}
 		this.subscribeStates('knobs.*');
 
+		/* Rooms and devices without id get one; saving the settings restarts the adapter */
+		const fixed = assignIds(this.mappingConfig());
+		if (fixed.changed) {
+			this.log.info('new rooms or devices got their ids; saving settings');
+			await this.updateConfig({ ...fixed.cfg });
+			return;
+		}
+		await this.startMapping(fixed.cfg);
+
 		const port = Number(this.config.port) || DEFAULT_PORT;
 		this.server = new KnobServer(this.hooks());
 		try {
@@ -64,6 +76,51 @@ class Homeknob extends utils.Adapter {
 		} catch (e) {
 			this.log.error(`cannot listen on port ${port}: ${(e as Error).message}`);
 		}
+	}
+
+	/** Mapping part of the instance settings. */
+	private mappingConfig(): MappingConfig {
+		const c = this.config as unknown as Partial<MappingConfig>;
+		return {
+			rooms: Array.isArray(c.rooms) ? c.rooms : [],
+			devices: Array.isArray(c.devices) ? c.devices : [],
+			props: Array.isArray(c.props) ? c.props : [],
+		};
+	}
+
+	/**
+	 * Builds the layout, reads the current values and subscribes to the mapped states.
+	 *
+	 * @param cfg - Mapping with ids
+	 */
+	private async startMapping(cfg: MappingConfig): Promise<void> {
+		this.mapper = new Mapper(cfg);
+		for (const w of this.mapper.warnings) {
+			this.log.warn(`settings: ${w}`);
+		}
+		const reads = this.mapper.readStates();
+		for (const id of reads) {
+			const st = await this.getForeignStateAsync(id);
+			const obj = st ? undefined : await this.getForeignObjectAsync(id);
+			if (!st && !obj) {
+				this.log.warn(`state ${id} does not exist`);
+				continue;
+			}
+			if (st) {
+				this.mapper.stateChanged(id, st.val, st.ack);
+			}
+			await this.subscribeForeignStatesAsync(id);
+		}
+		for (const id of this.mapper.writeStates()) {
+			const obj = await this.getForeignObjectAsync(id);
+			if (!obj) {
+				this.log.warn(`state ${id} (for commands) does not exist`);
+			}
+			this.writeTypes.set(id, obj?.type === 'state' ? obj.common.type : undefined);
+		}
+		this.log.info(
+			`${this.mapper.layout.devices.length} devices in ${this.mapper.layout.rooms.length} rooms, ${reads.length} states watched`,
+		);
 	}
 
 	/** Connects the protocol server to ioBroker objects and states. */
@@ -102,9 +159,24 @@ class Homeknob extends utils.Adapter {
 					`knob ${id} asks to be paired, code ${code} on its screen; confirm with ${this.namespace}.knobs.${id}.approve`,
 				);
 			},
-			getLayout: () => EMPTY_LAYOUT,
-			getValues: () => Promise.resolve({}),
-			setValue: () => Promise.resolve('unknown'),
+			getLayout: () => this.mapper.layout,
+			getValues: devs => Promise.resolve(this.mapper.values(devs)),
+			setValue: async (knob, m) => {
+				const r = this.mapper.command(m.dev, m.key, m.val);
+				if (!r.ok) {
+					return r.err;
+				}
+				try {
+					for (const w of r.writes) {
+						await this.setForeignStateAsync(w.id, coerceToType(this.writeTypes.get(w.id), w.val), false);
+					}
+				} catch (e) {
+					this.log.warn(`command of ${knob.id} for ${m.dev}.${m.key} failed: ${(e as Error).message}`);
+					return 'failed';
+				}
+				this.log.debug(`${knob.id}: ${m.dev}.${m.key} = ${JSON.stringify(m.val)}`);
+				return undefined;
+			},
 			onlineChanged: async (id, online) => {
 				await this.setState(`knobs.${id}.online`, online, true);
 				await this.setState('info.connection', (this.server?.onlineKnobs().length ?? 0) > 0, true);
@@ -190,6 +262,65 @@ class Homeknob extends utils.Adapter {
 	}
 
 	/**
+	 * Messages from the admin page or from scripts (sendTo).
+	 * `importYahka`: `{ instance?: 'yahka.0', replace?: boolean, rooms?, devices?, props? }` (current form
+	 * data; the saved settings if missing). Answers `{ native: { rooms, devices, props }, result }`, which the
+	 * admin page puts into the form; saving it applies the import.
+	 *
+	 * @param obj - Message
+	 */
+	private onMessage(obj: ioBroker.Message): void {
+		if (obj.command !== 'importYahka' || !obj.callback) {
+			return;
+		}
+		const reply = (m: Record<string, unknown>): void => {
+			this.sendTo(obj.from, obj.command, m, obj.callback);
+		};
+		void this.importFromYahka(obj.message).then(reply, e => reply({ error: (e as Error).message }));
+	}
+
+	/**
+	 * Builds the mapping with the devices of a yahka instance added (or instead of the current ones).
+	 *
+	 * @param msg - Message of `importYahka`
+	 */
+	private async importFromYahka(msg: unknown): Promise<Record<string, unknown>> {
+		const m = (typeof msg === 'object' && msg !== null ? msg : {}) as Partial<MappingConfig> & {
+			instance?: string;
+			replace?: boolean;
+		};
+		const instance = /^yahka\.\d+$/.test(m.instance ?? '') ? m.instance! : 'yahka.0';
+		const yahka = await this.getForeignObjectAsync(`system.adapter.${instance}`);
+		if (!yahka) {
+			return { error: `${instance} not found` };
+		}
+		const saved = this.mappingConfig();
+		const cur: MappingConfig = m.replace
+			? { rooms: Array.isArray(m.rooms) ? m.rooms : saved.rooms, devices: [], props: [] }
+			: {
+					rooms: Array.isArray(m.rooms) ? m.rooms : saved.rooms,
+					devices: Array.isArray(m.devices) ? m.devices : saved.devices,
+					props: Array.isArray(m.props) ? m.props : saved.props,
+				};
+		const members = await roomMembers(this);
+		const firstId = 1 + Math.max(0, ...cur.devices.map(d => Number(/^d(\d+)$/.exec(d.id)?.[1] ?? 0)));
+		const imp = importYahka(yahka.native, {
+			firstId,
+			roomOf: id => roomFromEnums(members, id),
+			existing: new Set(cur.devices.map(d => d.name)),
+		});
+		const merged = assignIds({
+			rooms: cur.rooms,
+			devices: [...cur.devices, ...imp.devices],
+			props: [...cur.props, ...imp.props],
+		}).cfg;
+		for (const line of imp.report) {
+			this.log.info(`yahka import: ${line}`);
+		}
+		return { native: { ...merged }, result: imp.report.join('\n') };
+	}
+
+	/**
 	 * Is called when adapter shuts down - callback has to be called under any circumstances!
 	 *
 	 * @param callback - Callback function
@@ -217,7 +348,17 @@ class Homeknob extends utils.Adapter {
 	 * @param state - State object
 	 */
 	private onStateChange(id: string, state: ioBroker.State | null | undefined): void {
-		if (!state || state.ack || !this.server) {
+		if (!state || !this.server) {
+			return;
+		}
+		if (!id.startsWith(`${this.namespace}.`)) {
+			const changed = this.mapper.stateChanged(id, state.val, state.ack);
+			if (Object.keys(changed).length > 0) {
+				this.server.pushValues(changed, state.ack);
+			}
+			return;
+		}
+		if (state.ack) {
 			return;
 		}
 		const parts = id.split('.'); /* homeknob.0.knobs.<knob>.<state> */
@@ -239,6 +380,25 @@ class Homeknob extends utils.Adapter {
 			});
 		}
 	}
+}
+
+/**
+ * Room names by member object id, from ioBroker's room enums.
+ *
+ * @param adapter - Adapter instance
+ */
+async function roomMembers(adapter: utils.AdapterInstance): Promise<Map<string, string>> {
+	const out = new Map<string, string>();
+	const lang = (await adapter.getForeignObjectAsync('system.config'))?.common.language ?? 'en';
+	const enums = await adapter.getForeignObjectsAsync('enum.rooms.*', 'enum');
+	for (const e of Object.values(enums)) {
+		const n = e.common.name;
+		const name = typeof n === 'string' ? n : (n?.[lang] ?? n?.en ?? e._id.split('.').pop() ?? '');
+		for (const m of e.common.members ?? []) {
+			out.set(m, name);
+		}
+	}
+	return out;
 }
 
 /**

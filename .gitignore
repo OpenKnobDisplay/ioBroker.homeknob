@@ -21,3 +21,4 @@ admin/i18n/*/flat.txt
 build/
 # Local only (notes, never in the repository)
 /Notes/
+.DS_Store

@@ -252,6 +252,7 @@ states for target and actual value) is the server's job.
 | `blind` | `position` | number 0–100 (%), 0 = closed, 100 = open | |
 | | `stop` | momentary | optional |
 | | `tilt` | number 0–100 (%) | optional, later |
+| | `moving` | text `up`, `down`, `stop` | optional, read only |
 | `thermostat` | `setpoint` | number (°C) | |
 | | `actual` | number (°C) | read only |
 | | `mode` | text from `values` | optional, for example `auto`, `eco`, `off` |
@@ -261,6 +262,10 @@ states for target and actual value) is the server's job.
 | | `humidity` | number 0–100 (%) | |
 | | `contact` | bool, `true` = open | windows, doors |
 | | `motion` | bool | |
+| | `co2` | number (ppm) | |
+| | `voc` | number | volatile organic compounds, unit as given in `unit` |
+| | `air_quality` | number 1–5 | 1 = excellent, 5 = poor |
+| | `battery_low` | bool | |
 | `energy` | `pv`, `load`, `grid`, `battery_power` | number (W) | `grid` > 0 = drawing from the grid |
 | | `battery` | number 0–100 (%) | |
 

@@ -1,0 +1,281 @@
+{
+  "firstTimeInitialized": true,
+  "bridge": {
+    "name": "Test bridge",
+    "username": "xx:xx:xx:xx:xx:xx",
+    "pincode": "xxx-xx-xxx",
+    "port": 0,
+    "devices": [
+      {
+        "configType": "customdevice",
+        "name": "Socket Atelier",
+        "enabled": true,
+        "category": "1",
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "publishAsOwnDevice": false,
+        "groupString": "",
+        "services": [
+          {
+            "name": "Socket Atelier",
+            "type": "Outlet",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "On",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "sonoff.0.socket1.POWER",
+                "conversionFunction": null,
+                "conversionParameters": null,
+                "customCharacteristic": false
+              },
+              {
+                "name": "OutletInUse",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "sonoff.0.socket1.alive",
+                "conversionFunction": null,
+                "conversionParameters": null,
+                "customCharacteristic": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "name": "Ceiling Lounge",
+        "enabled": true,
+        "category": "1",
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "publishAsOwnDevice": false,
+        "groupString": "",
+        "services": [
+          {
+            "name": "Ceiling Lounge",
+            "type": "Lightbulb",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "On",
+                "enabled": true,
+                "inOutFunction": "ioBroker.homematic.Dimmer.On",
+                "inOutParameters": {
+                  "levelState": "hm-rpc.0.DIM0000001.1.LEVEL",
+                  "restoreToPreviousLevel": true,
+                  "defaultSwitchOnLevel": 80
+                },
+                "conversionFunction": "passthrough",
+                "conversionParameters": null,
+                "customCharacteristic": false
+              },
+              {
+                "name": "Brightness",
+                "enabled": true,
+                "inOutFunction": "ioBroker.homematic.Dimmer.Brightness",
+                "inOutParameters": {
+                  "levelState": "hm-rpc.0.DIM0000001.1.LEVEL"
+                },
+                "conversionFunction": "passthrough",
+                "conversionParameters": null,
+                "customCharacteristic": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "name": "Radiator Lounge",
+        "enabled": true,
+        "category": "1",
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "publishAsOwnDevice": false,
+        "groupString": "",
+        "services": [
+          {
+            "name": "Radiator Lounge",
+            "type": "Thermostat",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "CurrentHeatingCoolingState",
+                "enabled": true,
+                "inOutFunction": "const",
+                "inOutParameters": 3,
+                "conversionFunction": "HomematicControlModeToHomekitHeathingCoolingState",
+                "conversionParameters": 3,
+                "customCharacteristic": false
+              },
+              {
+                "name": "TargetTemperature",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hm-rpc.0.TRV0000001.4.SET_TEMPERATURE",
+                "conversionFunction": null,
+                "conversionParameters": null,
+                "customCharacteristic": false,
+                "properties": {
+                  "minValue": 5,
+                  "maxValue": 25,
+                  "minStep": 0.5
+                }
+              },
+              {
+                "name": "CurrentTemperature",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hm-rpc.0.TRV0000001.4.ACTUAL_TEMPERATURE",
+                "conversionFunction": null,
+                "conversionParameters": null,
+                "customCharacteristic": false,
+                "properties": {
+                  "minStep": 0.1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "name": "Blind Atelier",
+        "enabled": true,
+        "category": "1",
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "publishAsOwnDevice": false,
+        "groupString": "",
+        "services": [
+          {
+            "name": "Blind Atelier",
+            "type": "WindowCovering",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "TargetPosition",
+                "enabled": true,
+                "inOutFunction": "ioBroker.homematic.WindowCovering.TargetPosition",
+                "inOutParameters": [
+                  "hm-rpc.0.BLD0000001.1.LEVEL",
+                  "hm-rpc.0.BLD0000001.1.WORKING"
+                ],
+                "conversionFunction": "passthrough",
+                "conversionParameters": null,
+                "customCharacteristic": false
+              },
+              {
+                "name": "CurrentPosition",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State.OnlyACK",
+                "inOutParameters": "hm-rpc.0.BLD0000001.1.LEVEL",
+                "conversionFunction": "passthrough",
+                "conversionParameters": null,
+                "customCharacteristic": false
+              },
+              {
+                "name": "PositionState",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State.OnlyACK",
+                "inOutParameters": "hm-rpc.0.BLD0000001.1.DIRECTION",
+                "conversionFunction": "HomematicDirectionToHomekitPositionState",
+                "conversionParameters": null,
+                "customCharacteristic": false
+              },
+              {
+                "name": "HoldPosition",
+                "enabled": false,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hm-rpc.0.BLD0000001.1.STOP",
+                "conversionFunction": null,
+                "conversionParameters": null,
+                "customCharacteristic": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "name": "Window Diele",
+        "enabled": true,
+        "category": "1",
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "publishAsOwnDevice": false,
+        "groupString": "",
+        "services": [
+          {
+            "name": "Window Diele",
+            "type": "ContactSensor",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "ContactSensorState",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hm-rpc.0.WIN0000001.1.STATE",
+                "conversionFunction": null,
+                "conversionParameters": null,
+                "customCharacteristic": false
+              },
+              {
+                "name": "StatusLowBattery",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "hm-rpc.0.WIN0000001.0.LOWBAT",
+                "conversionFunction": null,
+                "conversionParameters": null,
+                "customCharacteristic": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "configType": "customdevice",
+        "name": "Doorbell",
+        "enabled": true,
+        "category": "1",
+        "manufacturer": "",
+        "model": "",
+        "serial": "",
+        "firmware": "",
+        "publishAsOwnDevice": false,
+        "groupString": "",
+        "services": [
+          {
+            "name": "Doorbell",
+            "type": "Doorbell",
+            "subType": "",
+            "characteristics": [
+              {
+                "name": "ProgrammableSwitchEvent",
+                "enabled": true,
+                "inOutFunction": "ioBroker.State",
+                "inOutParameters": "0_userdata.0.bell",
+                "conversionFunction": null,
+                "conversionParameters": null,
+                "customCharacteristic": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cameras": []
+}

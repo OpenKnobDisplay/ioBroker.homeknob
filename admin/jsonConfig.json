@@ -1,16 +1,418 @@
 {
 	"i18n": true,
-	"type": "panel",
+	"type": "tabs",
 	"items": {
-		"port": {
-			"type": "number",
-			"label": "WebSocket port for the knobs",
-			"newLine": true,
-			"xs": 12,
-			"sm": 12,
-			"md": 6,
-			"lg": 4,
-			"xl": 4
+		"_devices": {
+			"type": "panel",
+			"label": "Devices",
+			"items": {
+				"_devHelp": {
+					"type": "staticText",
+					"text": "devicesHelp",
+					"newLine": true,
+					"xs": 12
+				},
+				"devices": {
+					"type": "table",
+					"newLine": true,
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12,
+					"showSecondAddAt": 10,
+					"items": [
+						{
+							"type": "text",
+							"attr": "id",
+							"title": "ID",
+							"width": "7%",
+							"filter": false,
+							"sort": false,
+							"readOnly": true
+						},
+						{
+							"type": "checkbox",
+							"attr": "enabled",
+							"title": "Active",
+							"width": "6%",
+							"default": true
+						},
+						{
+							"type": "text",
+							"attr": "name",
+							"title": "Name",
+							"width": "30%",
+							"filter": true,
+							"sort": true
+						},
+						{
+							"type": "text",
+							"attr": "room",
+							"title": "Room",
+							"width": "22%",
+							"filter": true,
+							"sort": true
+						},
+						{
+							"type": "select",
+							"attr": "type",
+							"title": "Type",
+							"width": "15%",
+							"filter": true,
+							"options": [
+								{
+									"label": "light",
+									"value": "light"
+								},
+								{
+									"label": "switch",
+									"value": "switch"
+								},
+								{
+									"label": "blind",
+									"value": "blind"
+								},
+								{
+									"label": "thermostat",
+									"value": "thermostat"
+								},
+								{
+									"label": "scene",
+									"value": "scene"
+								},
+								{
+									"label": "sensor",
+									"value": "sensor"
+								},
+								{
+									"label": "energy",
+									"value": "energy"
+								}
+							],
+							"default": "light"
+						},
+						{
+							"type": "checkbox",
+							"attr": "favorite",
+							"title": "Favorite",
+							"width": "8%",
+							"default": false
+						}
+					]
+				}
+			}
+		},
+		"_props": {
+			"type": "panel",
+			"label": "Properties",
+			"items": {
+				"_propHelp": {
+					"type": "staticText",
+					"text": "propsHelp",
+					"newLine": true,
+					"xs": 12
+				},
+				"props": {
+					"type": "table",
+					"newLine": true,
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12,
+					"showSecondAddAt": 10,
+					"items": [
+						{
+							"type": "text",
+							"attr": "device",
+							"title": "Device ID",
+							"width": "7%",
+							"filter": true,
+							"sort": true
+						},
+						{
+							"type": "select",
+							"attr": "key",
+							"title": "Property",
+							"width": "10%",
+							"filter": true,
+							"options": [
+								{
+									"label": "on",
+									"value": "on"
+								},
+								{
+									"label": "brightness",
+									"value": "brightness"
+								},
+								{
+									"label": "ct",
+									"value": "ct"
+								},
+								{
+									"label": "position",
+									"value": "position"
+								},
+								{
+									"label": "stop",
+									"value": "stop"
+								},
+								{
+									"label": "tilt",
+									"value": "tilt"
+								},
+								{
+									"label": "moving",
+									"value": "moving"
+								},
+								{
+									"label": "setpoint",
+									"value": "setpoint"
+								},
+								{
+									"label": "actual",
+									"value": "actual"
+								},
+								{
+									"label": "mode",
+									"value": "mode"
+								},
+								{
+									"label": "humidity",
+									"value": "humidity"
+								},
+								{
+									"label": "trigger",
+									"value": "trigger"
+								},
+								{
+									"label": "temperature",
+									"value": "temperature"
+								},
+								{
+									"label": "contact",
+									"value": "contact"
+								},
+								{
+									"label": "motion",
+									"value": "motion"
+								},
+								{
+									"label": "co2",
+									"value": "co2"
+								},
+								{
+									"label": "voc",
+									"value": "voc"
+								},
+								{
+									"label": "air_quality",
+									"value": "air_quality"
+								},
+								{
+									"label": "battery_low",
+									"value": "battery_low"
+								},
+								{
+									"label": "pv",
+									"value": "pv"
+								},
+								{
+									"label": "load",
+									"value": "load"
+								},
+								{
+									"label": "grid",
+									"value": "grid"
+								},
+								{
+									"label": "battery_power",
+									"value": "battery_power"
+								},
+								{
+									"label": "battery",
+									"value": "battery"
+								}
+							],
+							"default": "on"
+						},
+						{
+							"type": "objectId",
+							"attr": "state",
+							"title": "State",
+							"width": "24%",
+							"filter": true
+						},
+						{
+							"type": "objectId",
+							"attr": "stateWrite",
+							"title": "State for commands (optional)",
+							"width": "20%"
+						},
+						{
+							"type": "checkbox",
+							"attr": "ackOnly",
+							"title": "Only confirmed",
+							"width": "6%",
+							"default": false
+						},
+						{
+							"type": "select",
+							"attr": "convert",
+							"title": "Conversion",
+							"width": "12%",
+							"options": [
+								{
+									"label": "No conversion",
+									"value": "none"
+								},
+								{
+									"label": "Invert (max − value)",
+									"value": "invert"
+								},
+								{
+									"label": "Scale range to 0–100",
+									"value": "scale"
+								},
+								{
+									"label": "Value table",
+									"value": "map"
+								},
+								{
+									"label": "On/off from level",
+									"value": "level"
+								},
+								{
+									"label": "Invert on/off",
+									"value": "not"
+								}
+							],
+							"default": "none"
+						},
+						{
+							"type": "text",
+							"attr": "param",
+							"title": "Parameter",
+							"width": "9%"
+						},
+						{
+							"type": "number",
+							"attr": "min",
+							"title": "Min",
+							"width": "4%"
+						},
+						{
+							"type": "number",
+							"attr": "max",
+							"title": "Max",
+							"width": "4%"
+						},
+						{
+							"type": "number",
+							"attr": "step",
+							"title": "Step",
+							"width": "4%"
+						}
+					]
+				}
+			}
+		},
+		"_rooms": {
+			"type": "panel",
+			"label": "Rooms",
+			"items": {
+				"_roomHelp": {
+					"type": "staticText",
+					"text": "roomsHelp",
+					"newLine": true,
+					"xs": 12
+				},
+				"rooms": {
+					"type": "table",
+					"newLine": true,
+					"xs": 12,
+					"md": 8,
+					"items": [
+						{
+							"type": "text",
+							"attr": "id",
+							"title": "ID",
+							"width": "15%",
+							"readOnly": true
+						},
+						{
+							"type": "text",
+							"attr": "name",
+							"title": "Name",
+							"width": "55%"
+						},
+						{
+							"type": "text",
+							"attr": "icon",
+							"title": "Icon",
+							"width": "30%"
+						}
+					]
+				}
+			}
+		},
+		"_import": {
+			"type": "panel",
+			"label": "Import",
+			"items": {
+				"_importHelp": {
+					"type": "staticText",
+					"text": "importHelp",
+					"newLine": true,
+					"xs": 12
+				},
+				"yahkaInstance": {
+					"type": "instance",
+					"adapter": "yahka",
+					"short": true,
+					"label": "yahka instance",
+					"newLine": true,
+					"xs": 12,
+					"sm": 6,
+					"md": 4
+				},
+				"yahkaReplace": {
+					"type": "checkbox",
+					"label": "Replace all devices (otherwise add new ones)",
+					"xs": 12,
+					"sm": 6,
+					"md": 6
+				},
+				"_importBtn": {
+					"type": "sendTo",
+					"command": "importYahka",
+					"label": "Import from yahka",
+					"variant": "contained",
+					"showProcess": true,
+					"useNative": true,
+					"newLine": true,
+					"jsonData": "{\"instance\": \"${data.yahkaInstance}\", \"replace\": ${!!data.yahkaReplace}, \"rooms\": ${JSON.stringify(data.rooms || [])}, \"devices\": ${JSON.stringify(data.devices || [])}, \"props\": ${JSON.stringify(data.props || [])}}"
+				}
+			}
+		},
+		"_connection": {
+			"type": "panel",
+			"label": "Connection",
+			"items": {
+				"port": {
+					"type": "number",
+					"label": "WebSocket port for the knobs",
+					"min": 1,
+					"max": 65535,
+					"newLine": true,
+					"xs": 12,
+					"sm": 12,
+					"md": 6,
+					"lg": 4,
+					"xl": 4
+				}
+			}
 		}
 	}
 }

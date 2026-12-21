@@ -16,7 +16,8 @@ Connects [HomeKnob](https://github.com/timo-g/HomeKnob) rotary displays (round t
 rotary ring, running the HomeKnob firmware) to ioBroker and maps ioBroker states to HomeKnob devices such as
 lights, blinds, thermostats, scenes and sensors.
 
-> **Status: in development.** Knobs can connect and pair; mapping states to devices follows.
+> **Status: in development.** Knobs can connect and pair, states are mapped to devices; not yet tested
+> with a knob (the firmware side is being written).
 
 ### How it works
 
@@ -26,6 +27,27 @@ lights, blinds, thermostats, scenes and sensors.
   the knob itself; scripts can switch it (see below).
 - A new knob shows a 6-digit code. The adapter writes the same code to `knobs.<id>.pairingCode`; confirm it
   with the button `knobs.<id>.approve`. The knob then receives its own key.
+
+### Settings
+
+- **Devices:** name, room, type (`light`, `switch`, `blind`, `thermostat`, `scene`, `sensor`, `energy`) and
+  favourite. The order is the order on the knobs. Ids (`d1`, `d2` …) are given when the adapter starts.
+- **Properties:** which state a device property (for example `brightness`) reads and writes. Optional: a
+  separate state for commands, "only confirmed" values, limits, and a conversion:
+
+  | Conversion | Parameter | Example |
+  |---|---|---|
+  | Invert | maximum (default 100) | blind with 100 = closed |
+  | Scale range to 0–100 | range of the state | `0..255` |
+  | Value table | `state=knob;…` | `0=stop;1=up;2=down` |
+  | On/off from level | level when switching on, if no earlier level is known | dimmer with one level state |
+  | Invert on/off | – | contact with `true` = closed |
+
+- **Rooms:** order of the rooms; rooms named by devices are added automatically.
+- **Import:** takes over the devices of a yahka instance (lights, sockets, switches, blinds, thermostats,
+  sensors); rooms are suggested from ioBroker's room enums. Also available to scripts:
+  `sendTo('homeknob.0', 'importYahka', { instance: 'yahka.0' }, r => log(r.result))` (returns the new
+  settings in `r.native`; they are not saved).
 
 ### States
 
@@ -145,6 +167,7 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 
 ### **WORK IN PROGRESS**
 * (timo-g) initial release: WebSocket server, pairing, per-knob states, protocol version 1
+* (timo-g) mapping of states to devices with conversions, import from yahka
 
 ## License
 								 Apache License
