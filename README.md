@@ -137,6 +137,12 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
+
+### 0.0.4 (2026-12-21)
+* (timo-g) pairing only with the code shown on the knob (typed in the tab Test or written to `knobs.<id>.approve`)
+* (timo-g) devices without a room are marked: the knobs do not show them
+* (timo-g) the instance is green as soon as the server waits for knobs; `knobs.<id>.online` tells whether a knob is connected
+* (timo-g) the first tab is called Start
 -->
 
 ### **WORK IN PROGRESS**

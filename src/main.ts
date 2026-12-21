@@ -8,7 +8,7 @@
 import * as utils from '@iobroker/adapter-core';
 import { Bonjour, type Service } from 'bonjour-service';
 import { type StateInfo, suggestDevice } from './lib/detect';
-import { type KnobHooks, type KnobRecord, KnobServer } from './lib/knobServer';
+import { type KnobHooks, type KnobRecord, KnobServer, normCode } from './lib/knobServer';
 import { type MappingConfig, Mapper, coerceToType } from './lib/mapping';
 import { DEFAULT_PORT, KNOB_ID_RE, PROTOCOL_VERSION, WS_PATH } from './lib/protocol';
 import {
@@ -98,6 +98,8 @@ class Homeknob extends utils.Adapter {
 			await this.server.start(port, bind);
 			this.listening = `${bind}:${port}`;
 			this.log.info(`waiting for knobs on ${this.listening}`);
+			/* "connected" = the server is ready for knobs; whether a knob is online is in knobs.<id>.online */
+			await this.setState('info.connection', true, true);
 		} catch (e) {
 			this.log.error(`cannot listen on ${bind}:${port}: ${(e as Error).message}`);
 			return;
@@ -176,6 +178,19 @@ class Homeknob extends utils.Adapter {
 		this.log.info(
 			`${this.mapper.layout.devices.length} devices in ${this.mapper.layout.rooms.length} rooms, ${reads.length} states watched`,
 		);
+		const homeless = this.devicesWithoutRoom();
+		if (homeless.length) {
+			this.log.warn(
+				`${homeless.length} devices without a room are not shown on the knobs (choose a room in the tab Devices): ${homeless.join(', ')}`,
+			);
+		}
+	}
+
+	/** Names of the devices that have no room and are no favourite: the knobs do not show them. */
+	private devicesWithoutRoom(): string[] {
+		const l = this.mapper.layout;
+		const fav = new Set(l.favorites);
+		return l.devices.filter(d => !d.room && !fav.has(d.id)).map(d => d.name);
 	}
 
 	/** Connects the protocol server to ioBroker objects and states. */
@@ -211,7 +226,7 @@ class Homeknob extends utils.Adapter {
 					await this.setState(`knobs.${id}.firmware`, fw, true);
 				}
 				this.log.info(
-					`knob ${id} asks to be paired, code ${code} on its screen; confirm with ${this.namespace}.knobs.${id}.approve`,
+					`knob ${id} asks to be paired, code ${code} on its screen; type the code in the tab Test or write it to ${this.namespace}.knobs.${id}.approve`,
 				);
 			},
 			getLayout: () => this.mapper.layout,
@@ -234,7 +249,6 @@ class Homeknob extends utils.Adapter {
 			},
 			onlineChanged: async (id, online) => {
 				await this.setState(`knobs.${id}.online`, online, true);
-				await this.setState('info.connection', (this.server?.onlineKnobs().length ?? 0) > 0, true);
 			},
 			roomChanged: async (id, room) => {
 				await this.setState(`knobs.${id}.room`, room ?? '', true);
@@ -309,10 +323,24 @@ class Homeknob extends utils.Adapter {
 				'pairingCode',
 				{ name: 'Pairing code shown on the knob', type: 'string', role: 'text', read: true, write: false },
 			],
-			['approve', { name: 'Confirm pairing', type: 'boolean', role: 'button', read: false, write: true }],
+			[
+				'approve',
+				{
+					name: 'Confirm pairing: write the code shown on the knob',
+					type: 'string',
+					role: 'text',
+					read: true,
+					write: true,
+				},
+			],
 		];
 		for (const [s, common] of states) {
 			await this.setObjectNotExistsAsync(`knobs.${id}.${s}`, { type: 'state', common, native: {} });
+		}
+		/* up to 0.0.3 `approve` was a button without the code */
+		const approve = await this.getObjectAsync(`knobs.${id}.approve`);
+		if (approve?.type === 'state' && approve.common.type !== 'string') {
+			await this.extendObjectAsync(`knobs.${id}.approve`, { common: states.find(x => x[0] === 'approve')![1] });
 		}
 	}
 
@@ -321,7 +349,7 @@ class Homeknob extends utils.Adapter {
 	 * - `importYahka` `{ instance, replace, rooms, devices }`: devices of a yahka instance added to the form data
 	 * - `addDevice` `{ obj, rooms, devices }`: device suggested for an ioBroker object, added to the form data
 	 * - `status`: HTML with the state of the server and the knobs
-	 * - `approve`: confirms pairing of all knobs that show a code
+	 * - `approve` `{ code }`: confirms pairing of the knob that shows this code
 	 * Answers with `native` are put into the form by the admin page; saving applies them.
 	 *
 	 * @param obj - Message
@@ -342,7 +370,7 @@ class Homeknob extends utils.Adapter {
 				case 'status':
 					return this.statusHtml();
 				case 'approve':
-					return this.approvePending();
+					return this.approveCode(obj.message);
 				default:
 					return { error: `unknown command ${obj.command}` };
 			}
@@ -479,6 +507,12 @@ class Homeknob extends utils.Adapter {
 		lines.push(`${ok(!!this.mdnsService)} mDNS: ${this.mdnsService ? `_${MDNS_TYPE}._tcp` : 'off'}`);
 		const l = this.mapper.layout;
 		lines.push(`${ok(l.devices.length > 0)} ${l.devices.length} devices in ${l.rooms.length} rooms`);
+		const homeless = this.devicesWithoutRoom();
+		if (homeless.length) {
+			lines.push(
+				`⚠️ ${homeless.length} devices without a room are not shown on the knobs: ${esc(homeless.join(', '))}`,
+			);
+		}
 		for (const w of this.mapper.warnings) {
 			lines.push(`⚠️ ${esc(w)}`);
 		}
@@ -499,22 +533,36 @@ class Homeknob extends utils.Adapter {
 		return `<div style="line-height:1.7">${lines.join('<br>')}</div>`;
 	}
 
-	/** Confirms pairing of all knobs that wait for it. */
-	private async approvePending(): Promise<Record<string, unknown>> {
-		const pending = this.server?.pendingKnobs() ?? [];
-		if (!pending.length) {
-			return { result: 'No knob waits for pairing' };
+	/**
+	 * Confirms pairing of the knob that shows the code the user typed.
+	 *
+	 * @param msg - `{ code }`
+	 */
+	private async approveCode(msg: unknown): Promise<Record<string, unknown>> {
+		const code = typeof msg === 'object' && msg !== null ? (msg as { code?: unknown }).code : undefined;
+		if (!normCode(code)) {
+			return { error: 'Enter the six-digit code shown on the knob' };
 		}
-		const done: string[] = [];
-		for (const p of pending) {
-			const obj = await this.getObjectAsync(`knobs.${p.id}`);
-			const name = obj && typeof obj.common.name === 'string' ? obj.common.name : defaultName(p.id);
-			if (await this.server?.approve(p.id, name)) {
-				done.push(`${name} (${p.code})`);
-				this.log.info(`knob ${p.id} paired in the admin`);
-			}
+		const p = this.server?.pendingByCode(String(code));
+		if (!p) {
+			return { error: 'No knob waits for pairing with this code' };
 		}
-		return { result: `Paired: ${done.join(', ')}` };
+		const name = await this.knobName(p.id);
+		if (!(await this.server?.approve(p.id, name, String(code)))) {
+			return { error: 'No knob waits for pairing with this code' };
+		}
+		this.log.info(`knob ${p.id} paired in the admin`);
+		return { result: `Paired: ${name}`, native: { pairCode: '' } };
+	}
+
+	/**
+	 * Name of a knob: its object name, or the default name.
+	 *
+	 * @param id - Knob id
+	 */
+	private async knobName(id: string): Promise<string> {
+		const obj = await this.getObjectAsync(`knobs.${id}`);
+		return obj && typeof obj.common.name === 'string' ? obj.common.name : defaultName(id);
 	}
 
 	/**
@@ -582,10 +630,11 @@ class Homeknob extends utils.Adapter {
 				this.log.info(`no connected knob for ${knob}; room ${state.val} not shown`);
 			}
 		} else if (what === 'approve' && KNOB_ID_RE.test(knob)) {
-			void this.getObjectAsync(`knobs.${knob}`).then(async obj => {
-				const name = obj && typeof obj.common.name === 'string' ? obj.common.name : defaultName(knob);
-				const ok = await this.server?.approve(knob, name);
-				this.log.info(ok ? `knob ${knob} paired` : `knob ${knob} is not waiting for pairing`);
+			/* the code shown on the knob confirms pairing */
+			void this.knobName(knob).then(async name => {
+				const ok = await this.server?.approve(knob, name, String(state.val ?? ''));
+				this.log.info(ok ? `knob ${knob} paired` : `knob ${knob}: not waiting for pairing or wrong code`);
+				await this.setState(`knobs.${knob}.approve`, '', true);
 			});
 		}
 	}

@@ -11,7 +11,7 @@ den Raum wählt jeder für sich.
 
 Die Reiter der Einstellungen folgen diesen Schritten. Nach jedem Schritt speichern.
 
-1. **Willkommen** – kurze Einführung und ein Link auf diese Seite.
+1. **Start** – kurze Einführung und ein Link auf diese Seite.
 2. **Import** (nur wenn yahka installiert ist) – übernimmt die Geräte einer yahka-Instanz: Typ, Name, Raum
    und die Datenpunkte ihrer Eigenschaften. „Alle Geräte ersetzen“ fragt vorher nach. Das Ergebnis steht
    unter dem Knopf; speichern, um die Geräte zu behalten.
@@ -22,11 +22,14 @@ Die Reiter der Einstellungen folgen diesen Schritten. Nach jedem Schritt speiche
    drücken. Der Adapter sieht sich die Datenpunkte darunter an und schlägt Typ, Name, Raum und
    Eigenschaften vor (siehe „Wie Geräte erkannt werden“). Danach das Gerät aufklappen und prüfen. Jedes
    Gerät zeigt nur die Eigenschaften seines Typs.
+   Jedes Gerät braucht einen **Raum**: Ein Gerät ohne Raum zeigen die Knobs nur, wenn es ein Favorit ist.
+   Solche Geräte sind in der Liste und im Reiter Test markiert.
 5. **Netzwerk** – Adresse und Port des Servers (Standard: alle Adressen, Port 8099). Mit **Im Netzwerk
    ankündigen** finden die Knobs den Adapter selbst (mDNS-Dienst `_homeknob._tcp`).
 6. **Test** – zeigt, ob der Server läuft, wie viele Geräte und Räume es gibt, Warnungen zu den Einstellungen
-   und alle Knobs. Knob einschalten: Er zeigt einen sechsstelligen Code. Steht hier derselbe Code,
-   **Koppeln bestätigen** drücken. Der Knob bekommt seinen eigenen Schlüssel und zeigt deine Räume.
+   und alle Knobs. Knob einschalten: Er zeigt einen sechsstelligen Code. Diesen Code ins Feld
+   **Code auf dem Knob** tippen und **Koppeln bestätigen** drücken. Gekoppelt wird nur der Knob mit diesem
+   Code; er bekommt seinen eigenen Schlüssel und zeigt deine Räume.
 
 An deine Geräte wird erst etwas geschrieben, wenn ein gekoppelter Knob einen Befehl schickt.
 
@@ -112,10 +115,10 @@ Alles lässt sich danach ändern.
 
 | Datenpunkt | Bedeutung |
 |---|---|
-| `info.connection` | mindestens ein Knob ist verbunden |
+| `info.connection` | der Server wartet auf Knobs (ob ein Knob verbunden ist: `knobs.<id>.online`) |
 | `knobs.<id>.online` | Knob verbunden |
 | `knobs.<id>.room` | gezeigter Raum; einen Raumnamen (oder seinen ioBroker-Raum) schreiben, um diesen Raum zu zeigen |
 | `knobs.all.room` | Raumnamen schreiben, um ihn auf allen Knobs zu zeigen |
 | `knobs.<id>.battery`, `.charging`, `.rssi`, `.firmware` | vom Knob gemeldet |
-| `knobs.<id>.pairingCode`, `.approve` | Koppeln (geht auch im Reiter Test) |
+| `knobs.<id>.pairingCode`, `.approve` | Koppeln: den Code vom Knob in `.approve` schreiben (oder Reiter Test) |
 | `knobs.<id>.events.*` | Eingaben am Knob, für Skripte |

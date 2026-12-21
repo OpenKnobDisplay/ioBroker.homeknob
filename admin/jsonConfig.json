@@ -4,7 +4,7 @@
 	"items": {
 		"_welcome": {
 			"type": "panel",
-			"label": "Welcome",
+			"label": "Start",
 			"items": {
 				"_wHead": {
 					"type": "header",
@@ -331,11 +331,10 @@
 							{
 								"attr": "room",
 								"type": "room",
-								"label": "Room",
+								"label": "Room (required)",
 								"xs": 12,
 								"sm": 6,
-								"md": 3,
-								"allowDeactivate": true
+								"md": 3
 							},
 							{
 								"attr": "favorite",
@@ -344,6 +343,16 @@
 								"xs": 12,
 								"sm": 6,
 								"md": 2
+							},
+							{
+								"attr": "_noRoom",
+								"type": "infoBox",
+								"text": "noRoomText",
+								"boxType": "warning",
+								"closeable": false,
+								"hidden": "!!data.room || data.enabled === false",
+								"xs": 12,
+								"newLine": true
 							},
 							{
 								"attr": "_type_light",
@@ -2552,13 +2561,29 @@
 					"xs": 12,
 					"newLine": true
 				},
+				"pairCode": {
+					"type": "text",
+					"label": "Code on the knob",
+					"help": "Six digits, as shown on the knob",
+					"maxLength": 7,
+					"xs": 12,
+					"sm": 6,
+					"md": 3,
+					"newLine": true
+				},
 				"_approve": {
 					"type": "sendTo",
 					"command": "approve",
 					"label": "Confirm pairing",
+					"jsonData": "{\"code\":\"${data.pairCode}\"}",
+					"useNative": true,
+					"showProcess": true,
 					"variant": "contained",
 					"icon": "auth",
-					"newLine": true
+					"disabled": "!/^\\s*\\d{3}\\s?\\d{3}\\s*$/.test(data.pairCode || \"\")",
+					"xs": 12,
+					"sm": 6,
+					"md": 3
 				},
 				"_tAlive": {
 					"type": "infoBox",

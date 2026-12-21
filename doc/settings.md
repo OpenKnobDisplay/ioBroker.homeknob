@@ -10,7 +10,7 @@ number of knobs can connect; they show the same devices and favourites, and each
 
 The tabs of the settings follow these steps. Save after each step.
 
-1. **Welcome** – a short introduction and a link to this page.
+1. **Start** – a short introduction and a link to this page.
 2. **Import** (only if yahka is installed) – takes over the devices of a yahka instance: type, name, room and
    the states of their properties. "Replace all devices" first asks for confirmation. The result is shown
    below the button; save to keep the devices.
@@ -20,11 +20,14 @@ The tabs of the settings follow these steps. Save after each step.
 4. **Devices** – the list on the left, the selected device on the right. Choose an ioBroker device, channel or state and press **Add device**, or add an empty device with **+**. The adapter looks at
    the states below it and suggests type, name, room and properties (see "How devices are recognised").
    Then open the device and check it. Each device shows only the properties of its type.
+   Every device needs a **room**: the knobs show a device without a room only if it is a favourite. Such
+   devices are marked in the list and in the tab Test.
 5. **Network** – address and port of the server (default all addresses, port 8099). With
    **Announce in the network** the knobs find the adapter on their own (mDNS service `_homeknob._tcp`).
 6. **Test** – shows whether the server runs, how many devices and rooms there are, warnings about the
    settings and every knob. Switch a knob on: it shows a six-digit code. If the same code appears here,
-   press **Confirm pairing**. The knob gets its own key and shows your rooms.
+   type this code into the field **Code on the knob** and press **Confirm pairing**. Only the knob with this
+   code is paired; it gets its own key and shows your rooms.
 
 Nothing is written to your devices until a paired knob sends a command.
 
@@ -109,12 +112,12 @@ Everything can be changed afterwards.
 
 | State | Meaning |
 |---|---|
-| `info.connection` | at least one knob is connected |
+| `info.connection` | the server waits for knobs (whether a knob is connected: `knobs.<id>.online`) |
 | `knobs.<id>.online` | knob connected |
 | `knobs.<id>.room` | room shown on the knob; write a room name (or its ioBroker room) to show that room |
 | `knobs.all.room` | write a room name to show it on all knobs |
 | `knobs.<id>.battery`, `.charging`, `.rssi`, `.firmware` | reported by the knob |
-| `knobs.<id>.pairingCode`, `.approve` | pairing (also possible in the tab Test) |
+| `knobs.<id>.pairingCode`, `.approve` | pairing: write the code shown on the knob to `.approve` (or use the tab Test) |
 | `knobs.<id>.events.*` | inputs of the knob, for scripts |
 
 ## For scripts

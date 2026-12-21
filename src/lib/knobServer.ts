@@ -93,6 +93,16 @@ export function rawText(data: RawData): string {
 	return Buffer.from(data).toString('utf8');
 }
 
+/**
+ * Pairing code as typed by the user: digits only, or empty if it cannot be a code.
+ *
+ * @param code - Typed code
+ */
+export function normCode(code: unknown): string {
+	const c = typeof code === 'string' || typeof code === 'number' ? String(code).replace(/[\s-]/g, '') : '';
+	return /^\d{6}$/.test(c) ? c : '';
+}
+
 export class KnobServer {
 	private wss?: WebSocketServer;
 	private readonly sessions = new Set<Session>();
@@ -139,26 +149,37 @@ export class KnobServer {
 		this.wss = undefined;
 	}
 
-	/** Ids of the knobs connected and accepted right now. */
 	/** Knobs that wait for the user to confirm pairing, with the code on their screen. */
 	public pendingKnobs(): Array<{ id: string; code: string }> {
 		return [...this.sessions].filter(x => x.pending).map(x => ({ ...x.pending! }));
 	}
 
+	/** Ids of the knobs connected and accepted right now. */
 	public onlineKnobs(): string[] {
 		return [...this.sessions].filter(s => s.knob).map(s => s.knob!.id);
 	}
 
 	/**
-	 * The user confirmed pairing in the admin: store a new key and tell the knob.
+	 * Knob waiting for pairing that shows this code.
+	 *
+	 * @param code - Code the user typed (spaces are ignored)
+	 */
+	public pendingByCode(code: string): { id: string; code: string } | undefined {
+		const c = normCode(code);
+		return c ? this.pendingKnobs().find(p => p.code === c) : undefined;
+	}
+
+	/**
+	 * The user confirmed pairing with the code shown on the knob: store a new key and tell the knob.
 	 *
 	 * @param id - Knob id
 	 * @param name - Name for the knob
-	 * @returns false if the knob is not waiting for pairing (any more)
+	 * @param code - Code the user typed; must be the code on the knob's screen
+	 * @returns false if the knob is not waiting for pairing (any more) or the code is wrong
 	 */
-	public async approve(id: string, name: string): Promise<boolean> {
+	public async approve(id: string, name: string, code: string): Promise<boolean> {
 		const s = [...this.sessions].find(x => x.pending?.id === id);
-		if (!s) {
+		if (!s || !s.pending || s.pending.code !== normCode(code)) {
 			return false;
 		}
 		const key = randomBytes(18).toString('base64');

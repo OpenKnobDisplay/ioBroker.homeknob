@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.3",
+		"version": "0.0.4",
 		"news": {
+			"0.0.4": {
+				"en": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
+				"de": "Koppeln nur mit dem Code vom Knob, Warnung bei Geräten ohne Raum, grün sobald der Server läuft",
+				"ru": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
+				"pt": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
+				"nl": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
+				"fr": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
+				"it": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
+				"es": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
+				"pl": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
+				"uk": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
+				"zh-cn": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs"
+			},
 			"0.0.3": {
 				"en": "device list with the properties of the selected device",
 				"de": "Geräteliste mit den Eigenschaften des gewählten Geräts",
@@ -129,6 +142,7 @@
 		"yahkaInstance": "yahka.0",
 		"yahkaReplace": false,
 		"wizardObj": "",
+		"pairCode": "",
 		"lastImport": ""
 	},
 	"objects": [],

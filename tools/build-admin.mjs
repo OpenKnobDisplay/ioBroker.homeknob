@@ -180,7 +180,7 @@ const html = (en, de, key) => ({ type: 'staticText', text: t(en, de, key), forma
 
 const welcome = {
 	type: 'panel',
-	label: t('Welcome', 'Willkommen'),
+	label: t('Start', 'Start'),
 	items: {
 		_wHead: { type: 'header', text: t('Welcome to HomeKnob', 'Willkommen bei HomeKnob'), size: 2 },
 		_wText: html(
@@ -329,8 +329,21 @@ const devItems = {
 		noTranslation: true,
 		options: Object.keys(TYPES).map(ty => ({ value: ty, label: ty })),
 	},
-	room: { type: 'room', label: t('Room', 'Raum'), xs: 12, sm: 6, md: 3, allowDeactivate: true },
+	room: { type: 'room', label: t('Room (required)', 'Raum (Pflichtfeld)'), xs: 12, sm: 6, md: 3 },
 	favorite: { type: 'checkbox', label: t('Favourite', 'Favorit'), xs: 12, sm: 6, md: 2 },
+	_noRoom: {
+		type: 'infoBox',
+		text: t(
+			'Choose a room: the knobs show a device without a room only if it is a favourite.',
+			'Bitte einen Raum wählen: Ein Gerät ohne Raum zeigen die Knobs nur, wenn es ein Favorit ist.',
+			'noRoomText',
+		),
+		boxType: 'warning',
+		closeable: false,
+		hidden: '!!data.room || data.enabled === false',
+		xs: 12,
+		newLine: true,
+	},
 };
 for (const [ty, [en, de]] of Object.entries(TYPE_HELP)) {
 	devItems[`_type_${ty}`] = {
@@ -520,18 +533,34 @@ const test = {
 	label: t('Test', 'Test'),
 	items: {
 		_tText: html(
-			'<p>Shows the state of the saved and running settings. Switch a knob on: it finds the adapter and shows a six-digit code. Compare it with the code here and confirm.</p>',
-			'<p>Zeigt den Zustand der gespeicherten, laufenden Einstellungen. Schalte einen Knob ein: Er findet den Adapter und zeigt einen sechsstelligen Code. Vergleiche ihn mit dem Code hier und bestätige.</p>',
+			'<p>Shows the state of the saved and running settings. Switch a knob on: it finds the adapter and shows a six-digit code. Type this code below and confirm. Only the knob with this code is paired.</p>',
+			'<p>Zeigt den Zustand der gespeicherten, laufenden Einstellungen. Schalte einen Knob ein: Er findet den Adapter und zeigt einen sechsstelligen Code. Tippe diesen Code unten ein und bestätige. Gekoppelt wird nur der Knob mit diesem Code.</p>',
 			'testText',
 		),
 		_status: { type: 'textSendTo', command: 'status', container: 'html', xs: 12, newLine: true },
+		pairCode: {
+			type: 'text',
+			label: t('Code on the knob', 'Code auf dem Knob'),
+			help: t('Six digits, as shown on the knob', 'Sechs Ziffern, wie sie der Knob zeigt'),
+			maxLength: 7,
+			xs: 12,
+			sm: 6,
+			md: 3,
+			newLine: true,
+		},
 		_approve: {
 			type: 'sendTo',
 			command: 'approve',
 			label: t('Confirm pairing', 'Koppeln bestätigen'),
+			jsonData: '{"code":"${data.pairCode}"}',
+			useNative: true,
+			showProcess: true,
 			variant: 'contained',
 			icon: 'auth',
-			newLine: true,
+			disabled: '!/^\\s*\\d{3}\\s?\\d{3}\\s*$/.test(data.pairCode || "")',
+			xs: 12,
+			sm: 6,
+			md: 3,
 		},
 		_tAlive: {
 			type: 'infoBox',
@@ -586,7 +615,11 @@ const C = {
 	hk_Delete: ['Delete', 'Löschen'],
 	'hk_Delete device %s?': ['Delete device %s?', 'Gerät %s löschen?'],
 	hk_unnamed: ['(no name)', '(ohne Namen)'],
-	'hk_no room': ['no room', 'kein Raum'],
+	'hk_no room': ['no room – not on the knobs', 'kein Raum – nicht auf den Knobs'],
+	'hk_%s devices without room': [
+		'%s devices without a room: the knobs do not show them. Choose a room for each.',
+		'%s Geräte ohne Raum: Die Knobs zeigen sie nicht. Bitte jeweils einen Raum wählen.',
+	],
 	hk_Active: ['Active (shown on the knobs)', 'Aktiv (auf den Knobs zu sehen)'],
 	'hk_No devices yet': [
 		'No devices yet: add one above from an ioBroker object, or with +.',

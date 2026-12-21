@@ -131,7 +131,11 @@ describe('KnobServer', () => {
 		const w = await c.next<Extract<ServerMessage, { t: 'welcome' }>>('welcome');
 		assert.equal(w.status, 'pair');
 		assert.match(w.code ?? '', /^\d{6}$/);
-		assert.equal(await server.approve(KNOB, 'Knob Lounge'), true);
+		const wrong = w.code!.slice(0, 5) + String((Number(w.code!.slice(5)) + 1) % 10);
+		assert.equal(await server.approve(KNOB, 'Knob Lounge', wrong), false);
+		assert.equal(await server.approve(KNOB, 'Knob Lounge', ''), false);
+		assert.equal(server.pendingByCode(w.code!)?.id, KNOB);
+		assert.equal(await server.approve(KNOB, 'Knob Lounge', w.code!.replace(/(\d{3})/, '$1 ')), true);
 		const p = await c.next<Extract<ServerMessage, { t: 'paired' }>>('paired');
 		await c.next('layout');
 		c.close();

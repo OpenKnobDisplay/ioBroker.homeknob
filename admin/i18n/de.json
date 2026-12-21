@@ -1,5 +1,5 @@
 {
-	"Welcome": "Willkommen",
+	"Start": "Start",
 	"Welcome to HomeKnob": "Willkommen bei HomeKnob",
 	"welcomeText": "<p>HomeKnob ist eine runde Smart-Home-Fernbedienung mit Drehring und Touch-Display. Dieser Adapter verbindet die Knobs mit ioBroker: Er legt fest, welche Räume und Geräte sie zeigen, und macht aus einer Drehung am Ring einen Befehl an deine Datenpunkte.</p><p>Du kannst beliebig viele Knobs nutzen. Alle zeigen dieselben Geräte und Favoriten; den Raum wählt jeder für sich.</p>",
 	"welcomeSteps": "<h3>Einrichtung in fünf Schritten</h3><ol><li><b>Import</b> – Geräte aus yahka übernehmen (nur sichtbar, wenn yahka installiert ist).</li><li><b>Räume</b> – deine ioBroker-Räume wählen und jedem ein Symbol geben.</li><li><b>Geräte</b> – ein Gerät aus einem ioBroker-Objekt anlegen; der Adapter schlägt Typ und Datenpunkte vor. Prüfen und ergänzen.</li><li><b>Netzwerk</b> – Adresse und Port; die Knobs finden den Adapter selbst.</li><li><b>Test</b> – Knob einschalten, den Code auf seinem Display bestätigen. Fertig.</li></ol><p>Nach jedem Schritt speichern. An deine Geräte wird erst etwas geschrieben, wenn ein gekoppelter Knob einen Befehl schickt.</p>",
@@ -41,8 +41,9 @@
 	"Active": "Aktiv",
 	"Name": "Name",
 	"Type": "Typ",
-	"Room": "Raum",
+	"Room (required)": "Raum (Pflichtfeld)",
 	"Favourite": "Favorit",
+	"noRoomText": "Bitte einen Raum wählen: Ein Gerät ohne Raum zeigen die Knobs nur, wenn es ein Favorit ist.",
 	"typeHelp_light": "<b>Eigenschaften</b> · Licht, dimmbar oder nicht. Unten stehen alle Eigenschaften, die dieser Typ kennt: Für jede, die du nutzt, einen Datenpunkt wählen, die anderen leer lassen. Andere Eigenschaften gibt es mit einem anderen Typ.",
 	"typeHelp_switch": "<b>Eigenschaften</b> · Steckdose oder alles, was ein- und ausgeschaltet wird. Unten stehen alle Eigenschaften, die dieser Typ kennt: Für jede, die du nutzt, einen Datenpunkt wählen, die anderen leer lassen. Andere Eigenschaften gibt es mit einem anderen Typ.",
 	"typeHelp_blind": "<b>Eigenschaften</b> · Rollladen, Jalousie oder Markise. Unten stehen alle Eigenschaften, die dieser Typ kennt: Für jede, die du nutzt, einen Datenpunkt wählen, die anderen leer lassen. Andere Eigenschaften gibt es mit einem anderen Typ.",
@@ -126,7 +127,9 @@
 	"Port": "Port",
 	"Announce in the network (mDNS)": "Im Netzwerk ankündigen (mDNS)",
 	"Test": "Test",
-	"testText": "<p>Zeigt den Zustand der gespeicherten, laufenden Einstellungen. Schalte einen Knob ein: Er findet den Adapter und zeigt einen sechsstelligen Code. Vergleiche ihn mit dem Code hier und bestätige.</p>",
+	"testText": "<p>Zeigt den Zustand der gespeicherten, laufenden Einstellungen. Schalte einen Knob ein: Er findet den Adapter und zeigt einen sechsstelligen Code. Tippe diesen Code unten ein und bestätige. Gekoppelt wird nur der Knob mit diesem Code.</p>",
+	"Code on the knob": "Code auf dem Knob",
+	"Six digits, as shown on the knob": "Sechs Ziffern, wie sie der Knob zeigt",
 	"Confirm pairing": "Koppeln bestätigen",
 	"The adapter is not running: start the instance, then open this tab again.": "Der Adapter läuft nicht: Instanz starten, dann diesen Reiter neu öffnen.",
 	"doneText": "<h3>Fertig?</h3><p>Speichern und schließen. Der Knob zeigt jetzt deine Räume; Ring drehen, um ein Gerät zu wählen, tippen, um es zu öffnen.</p>"

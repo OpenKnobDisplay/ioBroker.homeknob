@@ -1,5 +1,5 @@
 {
-	"Welcome": "Welcome",
+	"Start": "Start",
 	"Welcome to HomeKnob": "Welcome to HomeKnob",
 	"welcomeText": "<p>HomeKnob is a round smart-home remote with a rotary ring and a touch display. This adapter connects the knobs to ioBroker: it decides which rooms and devices they show and turns a turn of the ring into a command for your states.</p><p>You can use any number of knobs. All of them show the same devices and favourites; each one chooses its room on its own.</p>",
 	"welcomeSteps": "<h3>Setup in five steps</h3><ol><li><b>Import</b> – take over your devices from yahka (only shown if yahka is installed).</li><li><b>Rooms</b> – pick your ioBroker rooms and give each an icon.</li><li><b>Devices</b> – add a device from an ioBroker object; the adapter suggests its type and states. Check and complete them.</li><li><b>Network</b> – address and port; the knobs find the adapter on their own.</li><li><b>Test</b> – switch the knob on, confirm the code on its screen. Done.</li></ol><p>Save after each step; nothing is written to your devices until a paired knob sends a command.</p>",
@@ -41,8 +41,9 @@
 	"Active": "Active",
 	"Name": "Name",
 	"Type": "Type",
-	"Room": "Room",
+	"Room (required)": "Room (required)",
 	"Favourite": "Favourite",
+	"noRoomText": "Choose a room: the knobs show a device without a room only if it is a favourite.",
 	"typeHelp_light": "<b>Properties</b> · Light, dimmable or not. Every property this type knows is listed below: pick a state for each one you use, leave the others empty. Other properties come with another type.",
 	"typeHelp_switch": "<b>Properties</b> · Socket or anything that is switched on and off. Every property this type knows is listed below: pick a state for each one you use, leave the others empty. Other properties come with another type.",
 	"typeHelp_blind": "<b>Properties</b> · Blind, shutter or awning. Every property this type knows is listed below: pick a state for each one you use, leave the others empty. Other properties come with another type.",
@@ -126,7 +127,9 @@
 	"Port": "Port",
 	"Announce in the network (mDNS)": "Announce in the network (mDNS)",
 	"Test": "Test",
-	"testText": "<p>Shows the state of the saved and running settings. Switch a knob on: it finds the adapter and shows a six-digit code. Compare it with the code here and confirm.</p>",
+	"testText": "<p>Shows the state of the saved and running settings. Switch a knob on: it finds the adapter and shows a six-digit code. Type this code below and confirm. Only the knob with this code is paired.</p>",
+	"Code on the knob": "Code on the knob",
+	"Six digits, as shown on the knob": "Six digits, as shown on the knob",
 	"Confirm pairing": "Confirm pairing",
 	"The adapter is not running: start the instance, then open this tab again.": "The adapter is not running: start the instance, then open this tab again.",
 	"doneText": "<h3>Done?</h3><p>Save and close. The knob now shows your rooms; turn the ring to choose a device, tap to open it.</p>"

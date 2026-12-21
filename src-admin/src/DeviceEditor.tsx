@@ -8,6 +8,7 @@
 import React from 'react';
 
 import {
+	Alert,
 	Box,
 	Checkbox,
 	IconButton,
@@ -200,6 +201,11 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 			this.store(devices, false);
 		};
 
+	/** Active device that the knobs do not show: no room and no favourite. */
+	private static homeless(dev: Device): boolean {
+		return dev.enabled !== false && !dev.room && !dev.favorite;
+	}
+
 	private roomOf(dev: Device): string {
 		const r = dev.room || '';
 		return r ? this.state.roomNames[r] || r.split('.').pop() || r : I18n.t('hk_no room');
@@ -278,6 +284,14 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 						</span>
 					</Tooltip>
 				</Box>
+				{devices.some(DeviceEditor.homeless) ? (
+					<Alert
+						severity="warning"
+						sx={{ mx: 1, mb: 1 }}
+					>
+						{I18n.t('hk_%s devices without room', devices.filter(DeviceEditor.homeless).length)}
+					</Alert>
+				) : null}
 				<List
 					dense
 					sx={{ overflowY: 'auto', maxHeight: { md: 'calc(100vh - 300px)' }, minHeight: 120 }}
@@ -297,7 +311,16 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 								<ListItemText
 									primary={dev.name || I18n.t('hk_unnamed')}
 									secondary={this.roomOf(dev)}
-									slotProps={{ primary: { noWrap: true }, secondary: { noWrap: true } }}
+									slotProps={{
+										primary: { noWrap: true },
+										secondary: {
+											noWrap: true,
+											sx:
+												DeviceEditor.homeless(dev) && i !== selected
+													? { color: 'warning.main' }
+													: undefined,
+										},
+									}}
 								/>
 								{dev.favorite ? <IconStar sx={{ fontSize: 16, color: '#FFB347', mr: 0.5 }} /> : null}
 								<Tooltip title={I18n.t('hk_Active')}>
