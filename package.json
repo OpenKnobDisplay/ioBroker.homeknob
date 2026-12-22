@@ -1,10 +1,10 @@
 {
   "name": "iobroker.homeknob",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "Connects HomeKnob rotary displays and maps ioBroker states to HomeKnob devices",
   "author": {
     "name": "timo-g",
-    "email": "32018557+timo-g@users.noreply.github.com"
+    "email": "github@timoguddat.de"
   },
   "contributors": [],
   "homepage": "https://github.com/OpenKnobDisplay/ioBroker.homeknob",

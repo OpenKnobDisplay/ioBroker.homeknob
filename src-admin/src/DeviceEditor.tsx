@@ -298,7 +298,10 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 
 	private roomOf(dev: Device): string {
 		const r = dev.room || '';
-		return r ? this.state.roomNames[r] || r.split('.').pop() || r : I18n.t('hk_no room');
+		if (r) {
+			return this.state.roomNames[r] || r.split('.').pop() || r;
+		}
+		return I18n.t(dev.favorite ? 'hk_no room, favourite' : 'hk_no room');
 	}
 
 	private renderList(): React.JSX.Element {
@@ -406,9 +409,11 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 										secondary: {
 											noWrap: true,
 											sx:
-												DeviceEditor.homeless(dev) && i !== selected
-													? { color: 'warning.main' }
-													: undefined,
+												i === selected
+													? { color: 'inherit', opacity: 0.8 }
+													: DeviceEditor.homeless(dev)
+														? { color: 'warning.main' }
+														: undefined,
 										},
 									}}
 								/>

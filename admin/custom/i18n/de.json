@@ -14,6 +14,7 @@
 	"hk_Delete device %s?": "Gerät %s löschen?",
 	"hk_unnamed": "(ohne Namen)",
 	"hk_no room": "kein Raum – nicht auf den Knobs",
+	"hk_no room, favourite": "kein Raum – nur als Favorit",
 	"hk_%s devices without room": "%s Geräte ohne Raum: Die Knobs zeigen sie nicht. Bitte jeweils einen Raum wählen.",
 	"hk_Active": "Aktiv (auf den Knobs zu sehen)",
 	"hk_No devices yet": "Noch keine Geräte: oben aus einem ioBroker-Objekt hinzufügen oder mit +.",

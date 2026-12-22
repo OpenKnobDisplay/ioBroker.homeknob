@@ -4,41 +4,59 @@
 	"items": {
 		"_welcome": {
 			"type": "panel",
-			"label": "Start",
+			"label": "cfg_Start",
 			"items": {
 				"_wHead": {
 					"type": "header",
-					"text": "Welcome to HomeKnob",
-					"size": 2
+					"text": "cfg_Welcome to HomeKnob",
+					"size": 2,
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_wText": {
 					"type": "staticText",
 					"text": "welcomeText",
 					"format": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_wSteps": {
 					"type": "staticText",
 					"text": "welcomeSteps",
 					"format": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_wDoc": {
 					"type": "staticLink",
-					"label": "Documentation: all device types and properties",
+					"label": "cfg_Documentation: all device types and properties",
 					"href": "https://github.com/OpenKnobDisplay/ioBroker.homeknob/blob/main/doc/settings.md",
 					"button": true,
 					"variant": "outlined",
 					"icon": "book",
-					"newLine": true
+					"sm": 8,
+					"lg": 6,
+					"newLine": true,
+					"xs": 12,
+					"md": 8,
+					"xl": 6
 				}
 			}
 		},
 		"_import": {
 			"type": "panel",
-			"label": "Import",
+			"label": "cfg_Import",
 			"showByAdapters": [
 				"yahka"
 			],
@@ -48,68 +66,91 @@
 					"text": "importText",
 					"format": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"yahkaInstance": {
 					"type": "instance",
 					"adapter": "yahka",
-					"label": "yahka instance",
+					"label": "cfg_yahka instance",
 					"sm": 6,
 					"md": 4,
-					"newLine": true
+					"newLine": true,
+					"xs": 12,
+					"lg": 4,
+					"xl": 4
 				},
 				"yahkaReplace": {
 					"type": "checkbox",
-					"label": "Replace all devices (otherwise add new ones)",
+					"label": "cfg_Replace all devices (otherwise add new ones)",
 					"sm": 6,
-					"md": 6
+					"md": 6,
+					"xs": 12,
+					"lg": 6,
+					"xl": 6
 				},
 				"_importBtn": {
 					"type": "sendTo",
 					"command": "importYahka",
-					"label": "Import from yahka",
+					"label": "cfg_Import from yahka",
 					"jsonData": "{\"instance\":\"${data.yahkaInstance}\",\"replace\":${!!data.yahkaReplace},\"rooms\":${JSON.stringify(data.rooms||[])},\"devices\":${JSON.stringify(data.devices||[])}}",
 					"useNative": true,
 					"showProcess": true,
 					"variant": "contained",
 					"icon": "send",
+					"sm": 6,
+					"md": 4,
 					"newLine": true,
 					"confirm": {
 						"condition": "!!data.yahkaReplace",
-						"title": "Replace devices?",
-						"text": "All devices in the tab Devices are replaced by the devices of yahka.",
-						"ok": "Replace",
-						"cancel": "Cancel",
+						"title": "cfg_Replace devices?",
+						"text": "cfg_All devices in the tab Devices are replaced by the devices of yahka.",
+						"ok": "cfg_Replace",
+						"cancel": "cfg_Cancel",
 						"type": "warning"
-					}
+					},
+					"xs": 12,
+					"lg": 4,
+					"xl": 4
 				},
 				"lastImport": {
 					"type": "text",
-					"label": "Result of the last import (save to keep the devices)",
+					"label": "cfg_Result of the last import (save to keep the devices)",
 					"readOnly": true,
 					"minRows": 4,
 					"maxRows": 14,
 					"hidden": "!data.lastImport",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				}
 			}
 		},
 		"_rooms": {
 			"type": "panel",
-			"label": "Rooms",
+			"label": "cfg_Rooms",
 			"items": {
 				"_rText": {
 					"type": "staticText",
 					"text": "roomsText",
 					"format": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_roomTable": {
 					"type": "custom",
-					"url": "custom/customComponents-0.0.8.js",
-					"name": "ConfigCustomHomeKnobSet_0_0_8/Components/RoomTable",
+					"url": "custom/customComponents-0.0.9.js",
+					"name": "ConfigCustomHomeKnobSet_0_0_9/Components/RoomTable",
 					"i18n": true,
 					"xs": 12,
 					"newLine": true,
@@ -124,20 +165,20 @@
 									{
 										"type": "room",
 										"attr": "enum",
-										"title": "ioBroker room",
+										"title": "cfg_ioBroker room",
 										"width": "40%",
 										"allowDeactivate": true
 									},
 									{
 										"type": "text",
 										"attr": "name",
-										"title": "Name on the knob (optional)",
+										"title": "cfg_Name on the knob (optional)",
 										"width": "30%"
 									},
 									{
 										"type": "select",
 										"attr": "icon",
-										"title": "Icon",
+										"title": "cfg_Icon",
 										"width": "25%",
 										"default": "house",
 										"options": [
@@ -222,29 +263,42 @@
 								]
 							}
 						}
-					}
+					},
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				}
 			}
 		},
 		"_devices": {
 			"type": "panel",
-			"label": "Devices",
+			"label": "cfg_Devices",
 			"items": {
 				"_dHead": {
 					"type": "header",
-					"text": "Add a device",
-					"size": 4
+					"text": "cfg_Add a device",
+					"size": 4,
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_dText": {
 					"type": "staticText",
 					"text": "addText",
 					"format": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"wizardObj": {
 					"type": "objectId",
-					"label": "ioBroker object",
+					"label": "cfg_ioBroker object",
 					"customFilter": {
 						"type": [
 							"device",
@@ -254,12 +308,15 @@
 					},
 					"xs": 12,
 					"md": 8,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"lg": 8,
+					"xl": 8
 				},
 				"_addBtn": {
 					"type": "sendTo",
 					"command": "addDevice",
-					"label": "Add device",
+					"label": "cfg_Add device",
 					"jsonData": "{\"obj\":\"${data.wizardObj}\",\"rooms\":${JSON.stringify(data.rooms||[])},\"devices\":${JSON.stringify(data.devices||[])}}",
 					"useNative": true,
 					"showProcess": true,
@@ -267,25 +324,37 @@
 					"icon": "search",
 					"disabled": "!data.wizardObj",
 					"xs": 12,
-					"md": 4
+					"md": 4,
+					"sm": 12,
+					"lg": 4,
+					"xl": 4
 				},
 				"_dHead2": {
 					"type": "header",
-					"text": "Your devices",
+					"text": "cfg_Your devices",
 					"size": 4,
-					"newLine": true
+					"newLine": true,
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_dText2": {
 					"type": "staticText",
 					"text": "devicesText",
 					"format": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"devices": {
 					"type": "custom",
-					"url": "custom/customComponents-0.0.8.js",
-					"name": "ConfigCustomHomeKnobSet_0_0_8/Components/DeviceEditor",
+					"url": "custom/customComponents-0.0.9.js",
+					"name": "ConfigCustomHomeKnobSet_0_0_9/Components/DeviceEditor",
 					"i18n": true,
 					"xs": 12,
 					"newLine": true,
@@ -294,7 +363,7 @@
 							{
 								"attr": "name",
 								"type": "text",
-								"label": "Name",
+								"label": "cfg_Name",
 								"xs": 12,
 								"sm": 6,
 								"md": 4,
@@ -303,7 +372,7 @@
 							{
 								"attr": "type",
 								"type": "select",
-								"label": "Type",
+								"label": "cfg_Type",
 								"xs": 12,
 								"sm": 6,
 								"md": 3,
@@ -351,7 +420,7 @@
 							{
 								"attr": "room",
 								"type": "room",
-								"label": "Room (required)",
+								"label": "cfg_Room (required)",
 								"xs": 12,
 								"sm": 6,
 								"md": 3
@@ -359,7 +428,7 @@
 							{
 								"attr": "favorite",
 								"type": "checkbox",
-								"label": "Favourite",
+								"label": "cfg_Favourite",
 								"xs": 12,
 								"sm": 6,
 								"md": 2
@@ -501,8 +570,8 @@
 							{
 								"attr": "p_on_w",
 								"type": "objectId",
-								"label": "State for commands (optional)",
-								"help": "Only if commands go to another state, for example a target value",
+								"label": "cfg_State for commands (optional)",
+								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"light\",\"switch\"].includes(data.type)",
 								"xs": 12,
 								"md": 3
@@ -510,7 +579,7 @@
 							{
 								"attr": "p_on_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"light\",\"switch\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -518,27 +587,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									},
 									{
 										"value": "level",
-										"label": "On/off from level"
+										"label": "cfg_On/off from level"
 									},
 									{
 										"value": "not",
-										"label": "Invert on/off"
+										"label": "cfg_Invert on/off"
 									}
 								]
 							},
 							{
 								"attr": "p_on_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"light\",\"switch\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_on_conv)",
 								"xs": 6,
 								"md": 2
@@ -546,7 +615,7 @@
 							{
 								"attr": "p_on_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"light\",\"switch\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -571,8 +640,8 @@
 							{
 								"attr": "p_brightness_w",
 								"type": "objectId",
-								"label": "State for commands (optional)",
-								"help": "Only if commands go to another state, for example a target value",
+								"label": "cfg_State for commands (optional)",
+								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"light\"].includes(data.type)",
 								"xs": 12,
 								"md": 3
@@ -580,7 +649,7 @@
 							{
 								"attr": "p_brightness_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"light\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -588,27 +657,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_brightness_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"light\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_brightness_conv)",
 								"xs": 6,
 								"md": 2
@@ -616,7 +685,7 @@
 							{
 								"attr": "p_brightness_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -625,7 +694,7 @@
 							{
 								"attr": "p_brightness_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -634,7 +703,7 @@
 							{
 								"attr": "p_brightness_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -643,7 +712,7 @@
 							{
 								"attr": "p_brightness_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -652,7 +721,7 @@
 							{
 								"attr": "p_brightness_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -661,8 +730,8 @@
 							{
 								"attr": "p_brightness_travel",
 								"type": "number",
-								"label": "Travel time (s)",
-								"help": "From 0 to 100 %. The knob keeps showing the target while the device moves and animates the actual value. Empty: blind 30 s, dimmer 3 s.",
+								"label": "cfg_Travel time (s)",
+								"help": "cfg_From 0 to 100 %. The knob keeps showing the target while the device moves and animates the actual value. Empty: blind 30 s, dimmer 3 s.",
 								"min": 0,
 								"max": 600,
 								"hidden": "![\"light\"].includes(data.type)",
@@ -688,8 +757,8 @@
 							{
 								"attr": "p_ct_w",
 								"type": "objectId",
-								"label": "State for commands (optional)",
-								"help": "Only if commands go to another state, for example a target value",
+								"label": "cfg_State for commands (optional)",
+								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"light\"].includes(data.type)",
 								"xs": 12,
 								"md": 3
@@ -697,7 +766,7 @@
 							{
 								"attr": "p_ct_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"light\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -705,27 +774,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_ct_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"light\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_ct_conv)",
 								"xs": 6,
 								"md": 2
@@ -733,7 +802,7 @@
 							{
 								"attr": "p_ct_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -742,7 +811,7 @@
 							{
 								"attr": "p_ct_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -751,7 +820,7 @@
 							{
 								"attr": "p_ct_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -760,7 +829,7 @@
 							{
 								"attr": "p_ct_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -769,7 +838,7 @@
 							{
 								"attr": "p_ct_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"light\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -794,8 +863,8 @@
 							{
 								"attr": "p_position_w",
 								"type": "objectId",
-								"label": "State for commands (optional)",
-								"help": "Only if commands go to another state, for example a target value",
+								"label": "cfg_State for commands (optional)",
+								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"xs": 12,
 								"md": 3
@@ -803,7 +872,7 @@
 							{
 								"attr": "p_position_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -811,27 +880,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_position_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_position_conv)",
 								"xs": 6,
 								"md": 2
@@ -839,7 +908,7 @@
 							{
 								"attr": "p_position_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -848,7 +917,7 @@
 							{
 								"attr": "p_position_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -857,7 +926,7 @@
 							{
 								"attr": "p_position_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -866,7 +935,7 @@
 							{
 								"attr": "p_position_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -875,7 +944,7 @@
 							{
 								"attr": "p_position_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -884,8 +953,8 @@
 							{
 								"attr": "p_position_travel",
 								"type": "number",
-								"label": "Travel time (s)",
-								"help": "From 0 to 100 %. The knob keeps showing the target while the device moves and animates the actual value. Empty: blind 30 s, dimmer 3 s.",
+								"label": "cfg_Travel time (s)",
+								"help": "cfg_From 0 to 100 %. The knob keeps showing the target while the device moves and animates the actual value. Empty: blind 30 s, dimmer 3 s.",
 								"min": 0,
 								"max": 600,
 								"hidden": "![\"blind\"].includes(data.type)",
@@ -911,7 +980,7 @@
 							{
 								"attr": "p_stop_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -919,15 +988,15 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									}
 								]
 							},
 							{
 								"attr": "p_stop_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_stop_conv)",
 								"xs": 6,
 								"md": 2
@@ -935,7 +1004,7 @@
 							{
 								"attr": "p_stop_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -960,8 +1029,8 @@
 							{
 								"attr": "p_tilt_w",
 								"type": "objectId",
-								"label": "State for commands (optional)",
-								"help": "Only if commands go to another state, for example a target value",
+								"label": "cfg_State for commands (optional)",
+								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"xs": 12,
 								"md": 3
@@ -969,7 +1038,7 @@
 							{
 								"attr": "p_tilt_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -977,27 +1046,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_tilt_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_tilt_conv)",
 								"xs": 6,
 								"md": 2
@@ -1005,7 +1074,7 @@
 							{
 								"attr": "p_tilt_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1014,7 +1083,7 @@
 							{
 								"attr": "p_tilt_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1023,7 +1092,7 @@
 							{
 								"attr": "p_tilt_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1032,7 +1101,7 @@
 							{
 								"attr": "p_tilt_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1041,7 +1110,7 @@
 							{
 								"attr": "p_tilt_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1066,7 +1135,7 @@
 							{
 								"attr": "p_moving_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1074,19 +1143,19 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_moving_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_moving_conv)",
 								"xs": 6,
 								"md": 2
@@ -1094,7 +1163,7 @@
 							{
 								"attr": "p_moving_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1119,7 +1188,7 @@
 							{
 								"attr": "p_working_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1127,27 +1196,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									},
 									{
 										"value": "level",
-										"label": "On/off from level"
+										"label": "cfg_On/off from level"
 									},
 									{
 										"value": "not",
-										"label": "Invert on/off"
+										"label": "cfg_Invert on/off"
 									}
 								]
 							},
 							{
 								"attr": "p_working_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"blind\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_working_conv)",
 								"xs": 6,
 								"md": 2
@@ -1155,7 +1224,7 @@
 							{
 								"attr": "p_working_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1180,8 +1249,8 @@
 							{
 								"attr": "p_setpoint_w",
 								"type": "objectId",
-								"label": "State for commands (optional)",
-								"help": "Only if commands go to another state, for example a target value",
+								"label": "cfg_State for commands (optional)",
+								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"xs": 12,
 								"md": 3
@@ -1189,7 +1258,7 @@
 							{
 								"attr": "p_setpoint_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1197,27 +1266,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_setpoint_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"thermostat\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_setpoint_conv)",
 								"xs": 6,
 								"md": 2
@@ -1225,7 +1294,7 @@
 							{
 								"attr": "p_setpoint_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1234,7 +1303,7 @@
 							{
 								"attr": "p_setpoint_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1243,7 +1312,7 @@
 							{
 								"attr": "p_setpoint_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1252,7 +1321,7 @@
 							{
 								"attr": "p_setpoint_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1261,7 +1330,7 @@
 							{
 								"attr": "p_setpoint_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1286,7 +1355,7 @@
 							{
 								"attr": "p_actual_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1294,27 +1363,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_actual_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"thermostat\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_actual_conv)",
 								"xs": 6,
 								"md": 2
@@ -1322,7 +1391,7 @@
 							{
 								"attr": "p_actual_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1331,7 +1400,7 @@
 							{
 								"attr": "p_actual_unitIn",
 								"type": "text",
-								"label": "Unit of the state",
+								"label": "cfg_Unit of the state",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -1339,7 +1408,7 @@
 							{
 								"attr": "p_actual_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1348,7 +1417,7 @@
 							{
 								"attr": "p_actual_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1357,7 +1426,7 @@
 							{
 								"attr": "p_actual_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1382,8 +1451,8 @@
 							{
 								"attr": "p_mode_w",
 								"type": "objectId",
-								"label": "State for commands (optional)",
-								"help": "Only if commands go to another state, for example a target value",
+								"label": "cfg_State for commands (optional)",
+								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"xs": 12,
 								"md": 3
@@ -1391,7 +1460,7 @@
 							{
 								"attr": "p_mode_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1399,19 +1468,19 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_mode_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"thermostat\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_mode_conv)",
 								"xs": 6,
 								"md": 2
@@ -1419,7 +1488,7 @@
 							{
 								"attr": "p_mode_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1444,7 +1513,7 @@
 							{
 								"attr": "p_humidity_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1452,27 +1521,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_humidity_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"thermostat\",\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_humidity_conv)",
 								"xs": 6,
 								"md": 2
@@ -1480,7 +1549,7 @@
 							{
 								"attr": "p_humidity_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1489,7 +1558,7 @@
 							{
 								"attr": "p_humidity_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1498,7 +1567,7 @@
 							{
 								"attr": "p_humidity_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1507,7 +1576,7 @@
 							{
 								"attr": "p_humidity_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1516,7 +1585,7 @@
 							{
 								"attr": "p_humidity_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1541,7 +1610,7 @@
 							{
 								"attr": "p_trigger_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"scene\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1549,15 +1618,15 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									}
 								]
 							},
 							{
 								"attr": "p_trigger_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"scene\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_trigger_conv)",
 								"xs": 6,
 								"md": 2
@@ -1565,7 +1634,7 @@
 							{
 								"attr": "p_trigger_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"scene\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1590,7 +1659,7 @@
 							{
 								"attr": "p_temperature_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1598,27 +1667,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_temperature_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_temperature_conv)",
 								"xs": 6,
 								"md": 2
@@ -1626,7 +1695,7 @@
 							{
 								"attr": "p_temperature_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1635,7 +1704,7 @@
 							{
 								"attr": "p_temperature_unitIn",
 								"type": "text",
-								"label": "Unit of the state",
+								"label": "cfg_Unit of the state",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -1643,7 +1712,7 @@
 							{
 								"attr": "p_temperature_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1652,7 +1721,7 @@
 							{
 								"attr": "p_temperature_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1661,7 +1730,7 @@
 							{
 								"attr": "p_temperature_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1686,7 +1755,7 @@
 							{
 								"attr": "p_contact_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1694,27 +1763,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									},
 									{
 										"value": "level",
-										"label": "On/off from level"
+										"label": "cfg_On/off from level"
 									},
 									{
 										"value": "not",
-										"label": "Invert on/off"
+										"label": "cfg_Invert on/off"
 									}
 								]
 							},
 							{
 								"attr": "p_contact_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_contact_conv)",
 								"xs": 6,
 								"md": 2
@@ -1722,7 +1791,7 @@
 							{
 								"attr": "p_contact_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1747,7 +1816,7 @@
 							{
 								"attr": "p_motion_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1755,27 +1824,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									},
 									{
 										"value": "level",
-										"label": "On/off from level"
+										"label": "cfg_On/off from level"
 									},
 									{
 										"value": "not",
-										"label": "Invert on/off"
+										"label": "cfg_Invert on/off"
 									}
 								]
 							},
 							{
 								"attr": "p_motion_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_motion_conv)",
 								"xs": 6,
 								"md": 2
@@ -1783,7 +1852,7 @@
 							{
 								"attr": "p_motion_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1808,7 +1877,7 @@
 							{
 								"attr": "p_co2_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1816,27 +1885,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_co2_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_co2_conv)",
 								"xs": 6,
 								"md": 2
@@ -1844,7 +1913,7 @@
 							{
 								"attr": "p_co2_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1853,7 +1922,7 @@
 							{
 								"attr": "p_co2_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1862,7 +1931,7 @@
 							{
 								"attr": "p_co2_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1871,7 +1940,7 @@
 							{
 								"attr": "p_co2_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1880,7 +1949,7 @@
 							{
 								"attr": "p_co2_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1904,7 +1973,7 @@
 							{
 								"attr": "p_voc_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -1912,27 +1981,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_voc_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_voc_conv)",
 								"xs": 6,
 								"md": 2
@@ -1940,7 +2009,7 @@
 							{
 								"attr": "p_voc_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -1949,7 +2018,7 @@
 							{
 								"attr": "p_voc_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1958,7 +2027,7 @@
 							{
 								"attr": "p_voc_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1967,7 +2036,7 @@
 							{
 								"attr": "p_voc_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1976,7 +2045,7 @@
 							{
 								"attr": "p_voc_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2001,7 +2070,7 @@
 							{
 								"attr": "p_air_quality_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2009,27 +2078,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_air_quality_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_air_quality_conv)",
 								"xs": 6,
 								"md": 2
@@ -2037,7 +2106,7 @@
 							{
 								"attr": "p_air_quality_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2046,7 +2115,7 @@
 							{
 								"attr": "p_air_quality_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2055,7 +2124,7 @@
 							{
 								"attr": "p_air_quality_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2064,7 +2133,7 @@
 							{
 								"attr": "p_air_quality_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2073,7 +2142,7 @@
 							{
 								"attr": "p_air_quality_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2098,7 +2167,7 @@
 							{
 								"attr": "p_battery_low_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2106,27 +2175,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									},
 									{
 										"value": "level",
-										"label": "On/off from level"
+										"label": "cfg_On/off from level"
 									},
 									{
 										"value": "not",
-										"label": "Invert on/off"
+										"label": "cfg_Invert on/off"
 									}
 								]
 							},
 							{
 								"attr": "p_battery_low_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"sensor\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_battery_low_conv)",
 								"xs": 6,
 								"md": 2
@@ -2134,7 +2203,7 @@
 							{
 								"attr": "p_battery_low_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2159,7 +2228,7 @@
 							{
 								"attr": "p_energy_total_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2167,27 +2236,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_energy_total_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_energy_total_conv)",
 								"xs": 6,
 								"md": 2
@@ -2195,7 +2264,7 @@
 							{
 								"attr": "p_energy_total_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2204,7 +2273,7 @@
 							{
 								"attr": "p_energy_total_unitIn",
 								"type": "text",
-								"label": "Unit of the state",
+								"label": "cfg_Unit of the state",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2228,7 +2297,7 @@
 							{
 								"attr": "p_gas_total_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"gas\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2236,27 +2305,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_gas_total_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"gas\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_gas_total_conv)",
 								"xs": 6,
 								"md": 2
@@ -2264,7 +2333,7 @@
 							{
 								"attr": "p_gas_total_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"gas\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2273,7 +2342,7 @@
 							{
 								"attr": "p_gas_total_unit",
 								"type": "select",
-								"label": "Unit on the knob",
+								"label": "cfg_Unit on the knob",
 								"hidden": "![\"gas\"].includes(data.type)",
 								"default": "m³",
 								"noTranslation": true,
@@ -2293,7 +2362,7 @@
 							{
 								"attr": "p_gas_total_unitIn",
 								"type": "text",
-								"label": "Unit of the state",
+								"label": "cfg_Unit of the state",
 								"hidden": "![\"gas\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2317,7 +2386,7 @@
 							{
 								"attr": "p_water_total_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"water\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2325,27 +2394,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_water_total_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"water\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_water_total_conv)",
 								"xs": 6,
 								"md": 2
@@ -2353,7 +2422,7 @@
 							{
 								"attr": "p_water_total_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"water\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2362,7 +2431,7 @@
 							{
 								"attr": "p_water_total_unit",
 								"type": "select",
-								"label": "Unit on the knob",
+								"label": "cfg_Unit on the knob",
 								"hidden": "![\"water\"].includes(data.type)",
 								"default": "l",
 								"noTranslation": true,
@@ -2382,7 +2451,7 @@
 							{
 								"attr": "p_water_total_unitIn",
 								"type": "text",
-								"label": "Unit of the state",
+								"label": "cfg_Unit of the state",
 								"hidden": "![\"water\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2406,7 +2475,7 @@
 							{
 								"attr": "p_pv_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2414,27 +2483,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_pv_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_pv_conv)",
 								"xs": 6,
 								"md": 2
@@ -2442,7 +2511,7 @@
 							{
 								"attr": "p_pv_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2451,7 +2520,7 @@
 							{
 								"attr": "p_pv_unitIn",
 								"type": "text",
-								"label": "Unit of the state",
+								"label": "cfg_Unit of the state",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2459,7 +2528,7 @@
 							{
 								"attr": "p_pv_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2468,7 +2537,7 @@
 							{
 								"attr": "p_pv_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2477,7 +2546,7 @@
 							{
 								"attr": "p_pv_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2502,7 +2571,7 @@
 							{
 								"attr": "p_load_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2510,27 +2579,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_load_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_load_conv)",
 								"xs": 6,
 								"md": 2
@@ -2538,7 +2607,7 @@
 							{
 								"attr": "p_load_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2547,7 +2616,7 @@
 							{
 								"attr": "p_load_unitIn",
 								"type": "text",
-								"label": "Unit of the state",
+								"label": "cfg_Unit of the state",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2555,7 +2624,7 @@
 							{
 								"attr": "p_load_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2564,7 +2633,7 @@
 							{
 								"attr": "p_load_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2573,7 +2642,7 @@
 							{
 								"attr": "p_load_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2598,7 +2667,7 @@
 							{
 								"attr": "p_grid_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2606,27 +2675,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_grid_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_grid_conv)",
 								"xs": 6,
 								"md": 2
@@ -2634,7 +2703,7 @@
 							{
 								"attr": "p_grid_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2643,7 +2712,7 @@
 							{
 								"attr": "p_grid_unitIn",
 								"type": "text",
-								"label": "Unit of the state",
+								"label": "cfg_Unit of the state",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2651,7 +2720,7 @@
 							{
 								"attr": "p_grid_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2660,7 +2729,7 @@
 							{
 								"attr": "p_grid_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2669,7 +2738,7 @@
 							{
 								"attr": "p_grid_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2694,7 +2763,7 @@
 							{
 								"attr": "p_battery_power_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2702,27 +2771,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_battery_power_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_battery_power_conv)",
 								"xs": 6,
 								"md": 2
@@ -2730,7 +2799,7 @@
 							{
 								"attr": "p_battery_power_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2739,7 +2808,7 @@
 							{
 								"attr": "p_battery_power_unitIn",
 								"type": "text",
-								"label": "Unit of the state",
+								"label": "cfg_Unit of the state",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2747,7 +2816,7 @@
 							{
 								"attr": "p_battery_power_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2756,7 +2825,7 @@
 							{
 								"attr": "p_battery_power_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2765,7 +2834,7 @@
 							{
 								"attr": "p_battery_power_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2790,7 +2859,7 @@
 							{
 								"attr": "p_battery_conv",
 								"type": "select",
-								"label": "Conversion",
+								"label": "cfg_Conversion",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2,
@@ -2798,27 +2867,27 @@
 								"options": [
 									{
 										"value": "none",
-										"label": "No conversion"
+										"label": "cfg_No conversion"
 									},
 									{
 										"value": "invert",
-										"label": "Invert (max − value)"
+										"label": "cfg_Invert (max − value)"
 									},
 									{
 										"value": "scale",
-										"label": "Scale range to 0–100"
+										"label": "cfg_Scale range to 0–100"
 									},
 									{
 										"value": "map",
-										"label": "Value table"
+										"label": "cfg_Value table"
 									}
 								]
 							},
 							{
 								"attr": "p_battery_param",
 								"type": "text",
-								"label": "Parameter",
-								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"label": "cfg_Parameter",
+								"help": "cfg_Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
 								"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_battery_conv)",
 								"xs": 6,
 								"md": 2
@@ -2826,7 +2895,7 @@
 							{
 								"attr": "p_battery_ack",
 								"type": "checkbox",
-								"label": "Only confirmed values",
+								"label": "cfg_Only confirmed values",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 6,
@@ -2835,7 +2904,7 @@
 							{
 								"attr": "p_battery_min",
 								"type": "number",
-								"label": "Min",
+								"label": "cfg_Min",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2844,7 +2913,7 @@
 							{
 								"attr": "p_battery_max",
 								"type": "number",
-								"label": "Max",
+								"label": "cfg_Max",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2853,7 +2922,7 @@
 							{
 								"attr": "p_battery_step",
 								"type": "number",
-								"label": "Step",
+								"label": "cfg_Step",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2862,87 +2931,112 @@
 							{
 								"attr": "p_battery_unit",
 								"type": "text",
-								"label": "Unit",
+								"label": "cfg_Unit",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
 								"md": 1
 							}
 						]
-					}
+					},
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				}
 			}
 		},
 		"_network": {
 			"type": "panel",
-			"label": "Network",
+			"label": "cfg_Network",
 			"items": {
 				"_nText": {
 					"type": "staticText",
 					"text": "networkText",
 					"format": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"bind": {
 					"type": "ip",
-					"label": "Address",
+					"label": "cfg_Address",
 					"listenOnAllPorts": true,
 					"onlyIp4": true,
 					"xs": 12,
 					"sm": 6,
 					"md": 4,
-					"newLine": true
+					"newLine": true,
+					"lg": 4,
+					"xl": 4
 				},
 				"port": {
 					"type": "port",
-					"label": "Port",
+					"label": "cfg_Port",
 					"min": 1,
 					"xs": 12,
 					"sm": 6,
-					"md": 2
+					"md": 2,
+					"lg": 2,
+					"xl": 2
 				},
 				"mdns": {
 					"type": "checkbox",
-					"label": "Announce in the network (mDNS)",
+					"label": "cfg_Announce in the network (mDNS)",
 					"xs": 12,
 					"md": 6,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"lg": 6,
+					"xl": 6
 				}
 			}
 		},
 		"_test": {
 			"type": "panel",
-			"label": "Test",
+			"label": "cfg_Test",
 			"items": {
 				"_tText": {
 					"type": "staticText",
 					"text": "testText",
 					"format": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_status": {
 					"type": "textSendTo",
 					"command": "status",
 					"container": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"pairCode": {
 					"type": "text",
-					"label": "Code on the knob",
-					"help": "Six digits, as shown on the knob",
+					"label": "cfg_Code on the knob",
+					"help": "cfg_Six digits, as shown on the knob",
 					"maxLength": 7,
 					"xs": 12,
 					"sm": 6,
 					"md": 3,
-					"newLine": true
+					"newLine": true,
+					"lg": 3,
+					"xl": 3
 				},
 				"_approve": {
 					"type": "sendTo",
 					"command": "approve",
-					"label": "Confirm pairing",
+					"label": "cfg_Confirm pairing",
 					"jsonData": "{\"code\":\"${data.pairCode}\"}",
 					"useNative": true,
 					"showProcess": true,
@@ -2951,23 +3045,33 @@
 					"disabled": "!/^\\s*\\d{3}\\s?\\d{3}\\s*$/.test(data.pairCode || \"\")",
 					"xs": 12,
 					"sm": 6,
-					"md": 3
+					"md": 3,
+					"lg": 3,
+					"xl": 3
 				},
 				"_tAlive": {
 					"type": "infoBox",
-					"text": "The adapter is not running: start the instance, then open this tab again.",
+					"text": "cfg_The adapter is not running: start the instance, then open this tab again.",
 					"boxType": "warning",
 					"closeable": false,
 					"hidden": "_alive",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				},
 				"_tDone": {
 					"type": "staticText",
 					"text": "doneText",
 					"format": "html",
 					"xs": 12,
-					"newLine": true
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
 				}
 			}
 		}

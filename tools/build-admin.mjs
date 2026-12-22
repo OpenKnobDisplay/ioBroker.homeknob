@@ -4,7 +4,8 @@
  *
  * Every device shows only the properties of its type; writing these fields by hand for 24 properties would
  * be long and error-prone, so the page is generated. Run after a change: `node tools/build-admin.mjs`.
- * German and English texts are kept here; the other languages get the English text (until translated).
+ * German and English texts are kept here, the other languages in tools/translations/<lang>.json. After a change of
+ * an English text the script stops and names it: translate it there, then put the English text into source.json.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -14,12 +15,22 @@ import { componentFile, componentSet } from './component-name.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['en', 'de', 'ru', 'pt', 'nl', 'fr', 'it', 'es', 'pl', 'uk', 'zh-cn'];
 
-/** Texts: key → [English, German]. Keys are the English text, except for long texts. */
+/**
+ * Texts: key → [English, German]. The key is `cfg_` and the English text, except for long texts: admin has its own
+ * translations for words like "Rooms", and they would win over ours if the key were just the word.
+ */
 const T = {};
-const t = (en, de, key = en) => {
+const t = (en, de, key = `cfg_${en}`) => {
 	T[key] = [en, de];
 	return key;
 };
+
+/**
+ * Translations: key → text; `source` has the English texts they were made from
+ *
+ * @param lang
+ */
+const translations = lang => JSON.parse(readFileSync(join(ROOT, 'tools/translations', `${lang}.json`), 'utf8'));
 
 /* ------------------------------------------------------------------ device types and properties */
 
@@ -281,6 +292,8 @@ const welcome = {
 			button: true,
 			variant: 'outlined',
 			icon: 'book',
+			sm: 8,
+			lg: 6,
 			newLine: true,
 		},
 	},
@@ -320,6 +333,8 @@ const importTab = {
 			showProcess: true,
 			variant: 'contained',
 			icon: 'send',
+			sm: 6,
+			md: 4,
 			newLine: true,
 			confirm: {
 				condition: '!!data.yahkaReplace',
@@ -719,23 +734,21 @@ const config = {
 	items: { _welcome: welcome, _import: importTab, _rooms: rooms, _devices: devices, _network: network, _test: test },
 };
 
-writeFileSync(join(ROOT, 'admin/jsonConfig.json'), `${JSON.stringify(config, null, '\t')}\n`);
-
-for (const lang of LANGS) {
-	const file = join(ROOT, 'admin/i18n', `${lang}.json`);
-	let old = {};
-	try {
-		old = JSON.parse(readFileSync(file, 'utf8'));
-	} catch {
-		/* new file */
+/**
+ * The checks of ioBroker want a width for every screen size; a missing one is the width of the next smaller size,
+ * which is what the browser does anyway. The fields of a device keep theirs: DeviceEditor shifts them.
+ */
+for (const tab of Object.values(config.items)) {
+	for (const [name, it] of Object.entries(tab.items)) {
+		const { xs = 12 } = it;
+		const { sm = xs } = it;
+		const { md = sm } = it;
+		const { lg = md } = it;
+		const { xl = lg } = it;
+		tab.items[name] = { ...it, xs, sm, md, lg, xl };
 	}
-	const out = {};
-	for (const [key, [en, de]] of Object.entries(T)) {
-		/* other languages keep an existing translation that is not just the English text */
-		out[key] = lang === 'en' ? en : lang === 'de' ? de : old[key] && old[key] !== en ? old[key] : en;
-	}
-	writeFileSync(file, `${JSON.stringify(out, null, '\t')}\n`);
 }
+
 /* texts of the admin component (src-admin), loaded by admin from admin/custom/i18n */
 const C = {
 	'hk_%s devices': ['%s devices', '%s Geräte'],
@@ -762,6 +775,7 @@ const C = {
 	'hk_Delete device %s?': ['Delete device %s?', 'Gerät %s löschen?'],
 	hk_unnamed: ['(no name)', '(ohne Namen)'],
 	'hk_no room': ['no room – not on the knobs', 'kein Raum – nicht auf den Knobs'],
+	'hk_no room, favourite': ['no room – only as a favourite', 'kein Raum – nur als Favorit'],
 	'hk_%s devices without room': [
 		'%s devices without a room: the knobs do not show them. Choose a room for each.',
 		'%s Geräte ohne Raum: Die Knobs zeigen sie nicht. Bitte jeweils einen Raum wählen.',
@@ -773,13 +787,45 @@ const C = {
 	],
 	'hk_Select a device': ['Select a device on the left.', 'Links ein Gerät wählen.'],
 };
-mkdirSync(join(ROOT, 'admin/custom/i18n'), { recursive: true });
-for (const lang of LANGS) {
-	const out = {};
-	for (const [key, [en, de]] of Object.entries(C)) {
-		out[key] = lang === 'de' ? de : en;
+
+/* every text translated, from the current English text? */
+const source = translations('source');
+const all = { ...T, ...C };
+const problems = Object.keys(source)
+	.filter(key => !all[key])
+	.map(key => `not used any more: ${key}`);
+for (const [key, [en]] of Object.entries(all)) {
+	if (source[key] !== en) {
+		problems.push(`English text new or changed: ${key}`);
 	}
-	writeFileSync(join(ROOT, 'admin/custom/i18n', `${lang}.json`), `${JSON.stringify(out, null, '\t')}\n`);
+}
+const byLang = {};
+for (const lang of LANGS.filter(l => l !== 'en' && l !== 'de')) {
+	byLang[lang] = translations(lang);
+	problems.push(
+		...Object.keys(all)
+			.filter(k => !byLang[lang][k])
+			.map(k => `${lang}: missing ${k}`),
+	);
+}
+if (problems.length) {
+	console.error(`tools/translations:\n  ${problems.join('\n  ')}`);
+	process.exit(1);
+}
+
+writeFileSync(join(ROOT, 'admin/jsonConfig.json'), `${JSON.stringify(config, null, '\t')}\n`);
+for (const [dir, texts] of [
+	['admin/i18n', T],
+	['admin/custom/i18n', C],
+]) {
+	mkdirSync(join(ROOT, dir), { recursive: true });
+	for (const lang of LANGS) {
+		const out = {};
+		for (const [key, [en, de]] of Object.entries(texts)) {
+			out[key] = lang === 'en' ? en : lang === 'de' ? de : byLang[lang][key];
+		}
+		writeFileSync(join(ROOT, dir, `${lang}.json`), `${JSON.stringify(out, null, '\t')}\n`);
+	}
 }
 
 console.log(`admin/jsonConfig.json and ${LANGS.length} languages written, ${Object.keys(T).length} texts`);
