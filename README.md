@@ -153,6 +153,9 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 	### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+* (timo-g) admin 8.3.5 or newer is required (the device page needs its libraries)
+
 ### 0.0.6 (2026-12-21)
 * (timo-g) travel time for blinds and dimmers: the knob keeps the target while the device moves and shows the actual value separately
 * (timo-g) blinds: optional "working" state; the adapter derives the direction from it and the last command
