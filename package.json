@@ -7,7 +7,7 @@
     "email": "32018557+timo-g@users.noreply.github.com"
   },
   "contributors": [],
-  "homepage": "https://github.com/timo-g/ioBroker.homeknob",
+  "homepage": "https://github.com/OpenKnobDisplay/ioBroker.homeknob",
   "license": "Apache-2.0",
   "keywords": [
     "ioBroker",
@@ -19,7 +19,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/timo-g/ioBroker.homeknob.git"
+    "url": "https://github.com/OpenKnobDisplay/ioBroker.homeknob.git"
   },
   "engines": {
     "node": ">= 22"
@@ -74,7 +74,7 @@
     "dev-server": "dev-server"
   },
   "bugs": {
-    "url": "https://github.com/timo-g/ioBroker.homeknob/issues"
+    "url": "https://github.com/OpenKnobDisplay/ioBroker.homeknob/issues"
   },
   "readmeFilename": "README.md"
 }

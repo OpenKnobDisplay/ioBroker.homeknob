@@ -46,7 +46,7 @@ Do not report success without running them, and report failures honestly.
 For bigger changes, run the ioBroker repository checker in the project folder. It needs network access and the repository on GitHub:
 
 ```bash
-npx @iobroker/repochecker https://github.com/timo-g/ioBroker.homeknob --local
+npx @iobroker/repochecker https://github.com/OpenKnobDisplay/ioBroker.homeknob --local
 ```
 
 ## Never do this without an explicit request of the user

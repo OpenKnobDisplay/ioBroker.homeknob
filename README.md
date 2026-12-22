@@ -8,11 +8,11 @@
 
 [![NPM](https://nodei.co/npm/iobroker.homeknob.png?downloads=true)](https://nodei.co/npm/iobroker.homeknob/)
 
-**Tests:** ![Test and Release](https://github.com/timo-g/ioBroker.homeknob/workflows/Test%20and%20Release/badge.svg)
+**Tests:** ![Test and Release](https://github.com/OpenKnobDisplay/ioBroker.homeknob/workflows/Test%20and%20Release/badge.svg)
 
 ## homeknob adapter for ioBroker
 
-Connects [HomeKnob](https://github.com/timo-g/HomeKnob) rotary displays (round touch display with a
+Connects [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) rotary displays (round touch display with a
 rotary ring, running the HomeKnob firmware) to ioBroker and maps ioBroker states to HomeKnob devices such as
 lights, blinds, thermostats, scenes and sensors.
 
@@ -30,7 +30,7 @@ lights, blinds, thermostats, scenes and sensors.
 ### Installation
 
 The adapter is not in the ioBroker repositories yet. Every version is attached to its
-[GitHub release](https://github.com/timo-g/ioBroker.homeknob/releases) as a package file
+[GitHub release](https://github.com/OpenKnobDisplay/ioBroker.homeknob/releases) as a package file
 `iobroker.homeknob-x.y.z.tgz`. Download it to the ioBroker host and install it there:
 
 ```bash
@@ -69,14 +69,14 @@ You are almost done, only a few steps left:
 	```
 1. Link your local repository with the one on GitHub:  
 	```bash
-	git remote add origin https://github.com/timo-g/ioBroker.homeknob
+	git remote add origin https://github.com/OpenKnobDisplay/ioBroker.homeknob
 	```
 
 1. Push all files to the GitHub repo:  
 	```bash
 	git push origin main
 	```
-1. Add a new secret under https://github.com/timo-g/ioBroker.homeknob/settings/secrets. It must be named `AUTO_MERGE_TOKEN` and contain a personal access token with push access to the repository, e.g. yours. You can create a new token under https://github.com/settings/tokens.
+1. Add a new secret under https://github.com/OpenKnobDisplay/ioBroker.homeknob/settings/secrets. It must be named `AUTO_MERGE_TOKEN` and contain a personal access token with push access to the repository, e.g. yours. You can create a new token under https://github.com/settings/tokens.
 
 1. Head over to [src/main.ts](src/main.ts) and start programming!
 

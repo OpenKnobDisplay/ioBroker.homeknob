@@ -28,7 +28,7 @@
 				"_wDoc": {
 					"type": "staticLink",
 					"label": "Documentation: all device types and properties",
-					"href": "https://github.com/timo-g/ioBroker.homeknob/blob/main/doc/settings.md",
+					"href": "https://github.com/OpenKnobDisplay/ioBroker.homeknob/blob/main/doc/settings.md",
 					"button": true,
 					"variant": "outlined",
 					"icon": "book",

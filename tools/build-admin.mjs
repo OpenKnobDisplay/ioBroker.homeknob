@@ -276,7 +276,7 @@ const welcome = {
 				'Documentation: all device types and properties',
 				'Dokumentation: alle Gerätetypen und Eigenschaften',
 			),
-			href: 'https://github.com/timo-g/ioBroker.homeknob/blob/main/doc/settings.md',
+			href: 'https://github.com/OpenKnobDisplay/ioBroker.homeknob/blob/main/doc/settings.md',
 			button: true,
 			variant: 'outlined',
 			icon: 'book',
