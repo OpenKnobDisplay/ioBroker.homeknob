@@ -29,7 +29,9 @@ const TYPES = {
 	thermostat: ['setpoint', 'actual', 'mode', 'humidity'],
 	scene: ['trigger'],
 	sensor: ['temperature', 'humidity', 'contact', 'motion', 'co2', 'voc', 'air_quality', 'battery_low'],
-	energy: ['pv', 'load', 'grid', 'battery_power', 'battery'],
+	energy: ['load', 'energy_total', 'pv', 'grid', 'battery_power', 'battery'],
+	gas: ['gas_total'],
+	water: ['water_total'],
 };
 const TYPE_HELP = {
 	light: ['Light, dimmable or not', 'Licht, dimmbar oder nicht'],
@@ -38,7 +40,12 @@ const TYPE_HELP = {
 	thermostat: ['Heating or cooling with a target temperature', 'Heizung oder Kühlung mit Solltemperatur'],
 	scene: ['Scene or script that is started', 'Szene oder Skript, das gestartet wird'],
 	sensor: ['Sensor: temperature, contacts, motion, air', 'Sensor: Temperatur, Kontakte, Bewegung, Luft'],
-	energy: ['Energy: solar, consumption, grid, battery', 'Energie: Solar, Verbrauch, Netz, Speicher'],
+	energy: [
+		'Electricity: a normal meter (power and reading), if you have it also solar, grid and storage',
+		'Strom: normaler Stromzähler (Leistung und Zählerstand), falls vorhanden auch Solar, Netz und Speicher',
+	],
+	gas: ['Gas meter', 'Gaszähler'],
+	water: ['Water meter', 'Wasserzähler'],
 };
 
 /** Property: label, help, writable, kind */
@@ -136,18 +143,39 @@ const PROPS = {
 		false,
 		'bool',
 	],
+	energy_total: [
+		['Meter reading (electricity)', 'Zählerstand (Strom)'],
+		['Shown in kWh. Wh and MWh are converted.', 'Anzeige in kWh. Wh und MWh werden umgerechnet.'],
+		false,
+		'number',
+	],
+	gas_total: [
+		['Meter reading (gas)', 'Zählerstand (Gas)'],
+		[
+			'In m³ or kWh, as your state delivers it: choose the same unit on the right.',
+			'In m³ oder kWh, so wie dein Datenpunkt ihn liefert: rechts dieselbe Einheit wählen.',
+		],
+		false,
+		'number',
+	],
+	water_total: [
+		['Meter reading (water)', 'Zählerstand (Wasser)'],
+		['Shown in litres or m³, converted as needed.', 'Anzeige in Liter oder m³, wird bei Bedarf umgerechnet.'],
+		false,
+		'number',
+	],
 	/* energy: power at this moment in W (protocol section 5); the knob shows kW from 1000 W on its own */
 	pv: [
 		['Solar power', 'Solarleistung'],
-		['Current power in watts (W), not kW.', 'Aktuelle Leistung in Watt (W), nicht kW.'],
+		['Current power. Shown in W, from 1000 W in kW.', 'Aktuelle Leistung. Anzeige in W, ab 1000 W in kW.'],
 		false,
 		'number',
 	],
 	load: [
 		['Power consumption (now)', 'Aktueller Verbrauch'],
 		[
-			'Current power in watts (W), not a meter reading in kWh.',
-			'Aktuelle Leistung in Watt (W), kein Zählerstand in kWh.',
+			'Current power, not a meter reading in kWh. Shown in W, from 1000 W in kW.',
+			'Aktuelle Leistung, kein Zählerstand in kWh. Anzeige in W, ab 1000 W in kW.',
 		],
 		false,
 		'number',
@@ -155,8 +183,8 @@ const PROPS = {
 	grid: [
 		['Grid power', 'Netzleistung'],
 		[
-			'Current power in watts (W): positive = import, negative = export.',
-			'Aktuelle Leistung in Watt (W): positiv = Bezug, negativ = Einspeisung.',
+			'Current power: positive = import, negative = export.',
+			'Aktuelle Leistung: positiv = Bezug, negativ = Einspeisung.',
 		],
 		false,
 		'number',
@@ -164,14 +192,29 @@ const PROPS = {
 	battery_power: [
 		['Storage power', 'Speicherleistung'],
 		[
-			'Current power in watts (W): positive = charging, negative = discharging.',
-			'Aktuelle Leistung in Watt (W): positiv = Laden, negativ = Entladen.',
+			'Current power: positive = charging, negative = discharging.',
+			'Aktuelle Leistung: positiv = Laden, negativ = Entladen.',
 		],
 		false,
 		'number',
 	],
 	battery: [['Storage level', 'Speicherstand'], ['In percent (%).', 'In Prozent (%).'], false, 'number'],
 };
+
+/** Measured values with a known unit: the adapter converts from the unit of the state */
+const UNIT_IN = [
+	'actual',
+	'temperature',
+	'load',
+	'pv',
+	'grid',
+	'battery_power',
+	'energy_total',
+	'gas_total',
+	'water_total',
+];
+/** Units to choose from for the knob, the first one is the default (as in src/lib/mapping.ts) */
+const UNIT_CHOICE = { gas_total: ['m³', 'kWh'], water_total: ['l', 'm³'] };
 
 const CONV = [
 	['none', 'No conversion', 'Keine Umrechnung', ['bool', 'number', 'text', 'momentary']],
@@ -463,7 +506,33 @@ for (const [key, [[en, de], [hEn, hDe], writable, kind]] of Object.entries(PROPS
 		xs: 6,
 		md: 2,
 	};
-	if (kind === 'number') {
+	const choice = UNIT_CHOICE[key];
+	if (choice) {
+		devItems[`p_${key}_unit`] = {
+			type: 'select',
+			label: t('Unit on the knob', 'Einheit auf dem Knob'),
+			hidden,
+			default: choice[0],
+			noTranslation: true,
+			options: choice.map(u => ({ value: u, label: u })),
+			xs: 6,
+			md: 2,
+		};
+	}
+	if (UNIT_IN.includes(key)) {
+		devItems[`p_${key}_unitIn`] = {
+			type: 'text',
+			label: t('Unit of the state', 'Einheit des Datenpunkts'),
+			help: t(
+				'Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.',
+				'Leer = Einheit des ioBroker-Objekts. Ausfüllen, wenn sie dort fehlt oder falsch ist.',
+			),
+			hidden,
+			xs: 6,
+			md: 2,
+		};
+	}
+	if (kind === 'number' && !choice && key !== 'energy_total') {
 		for (const [what, en2, de2] of [
 			['min', 'Min', 'Min'],
 			['max', 'Max', 'Max'],
@@ -478,14 +547,16 @@ for (const [key, [[en, de], [hEn, hDe], writable, kind]] of Object.entries(PROPS
 				md: 1,
 			};
 		}
-		devItems[`p_${key}_unit`] = {
-			type: 'text',
-			label: t('Unit', 'Einheit'),
-			hidden,
-			expertMode: true,
-			xs: 4,
-			md: 1,
-		};
+		if (!UNIT_IN.includes(key)) {
+			devItems[`p_${key}_unit`] = {
+				type: 'text',
+				label: t('Unit', 'Einheit'),
+				hidden,
+				expertMode: true,
+				xs: 4,
+				md: 1,
+			};
+		}
 	}
 	if (key === 'position' || key === 'brightness') {
 		devItems[`p_${key}_travel`] = {

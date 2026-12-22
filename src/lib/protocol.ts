@@ -19,7 +19,9 @@ export const DEVICE_TYPES = {
 	thermostat: ['setpoint', 'actual', 'mode', 'humidity'],
 	scene: ['trigger'],
 	sensor: ['temperature', 'humidity', 'contact', 'motion', 'co2', 'voc', 'air_quality', 'battery_low'],
-	energy: ['pv', 'load', 'grid', 'battery_power', 'battery'],
+	energy: ['load', 'energy_total', 'pv', 'grid', 'battery_power', 'battery'],
+	gas: ['gas_total'],
+	water: ['water_total'],
 } as const;
 export type DeviceType = keyof typeof DEVICE_TYPES;
 

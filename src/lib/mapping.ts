@@ -17,6 +17,7 @@ import {
 	DEVICE_TYPES,
 	valueFits,
 } from './protocol';
+import { converter } from './units';
 
 /** A room as configured. Ids look like `r3` and are given by the adapter. */
 export interface RoomConfig {
@@ -62,7 +63,10 @@ export interface PropConfig {
 	min?: number | null;
 	max?: number | null;
 	step?: number | null;
+	/** Unit on the knob */
 	unit?: string;
+	/** Unit of the state; empty = the one of the ioBroker object */
+	unitIn?: string;
 	/** Travel time in seconds (position, brightness). */
 	travel?: number | null;
 }
@@ -103,7 +107,13 @@ const KEYS: Record<string, { kind: Kind; w: boolean; spec?: PropertySpec }> = {
 	grid: { kind: 'number', w: false, spec: { unit: 'W' } },
 	battery_power: { kind: 'number', w: false, spec: { unit: 'W' } },
 	battery: { kind: 'number', w: false, spec: { min: 0, max: 100, unit: '%' } },
+	energy_total: { kind: 'number', w: false, spec: { unit: 'kWh' } },
+	gas_total: { kind: 'number', w: false, spec: { unit: 'm³' } },
+	water_total: { kind: 'number', w: false, spec: { unit: 'l' } },
 };
+
+/** The knob formats these itself (W, from 1000 W kW) or expects this unit: the display unit is fixed. */
+const FIXED_UNIT = new Set(['pv', 'load', 'grid', 'battery_power', 'energy_total']);
 
 const DEVICE_ID_RE = /^d[1-9]\d*$/;
 const ROOM_ID_RE = /^r[1-9]\d*$/;
@@ -161,6 +171,10 @@ interface Prop {
 	table: Array<[string, string]>;
 	/** Number parameter: default level (`level`) or maximum (`invert`), default 100. */
 	paramNum: number;
+	/** Unit of the state from the settings; empty = the one of the ioBroker object */
+	unitIn: string;
+	/** Converts from the unit of the state to the one on the knob */
+	toUnit?: (x: number) => number;
 }
 
 /** A state write that a knob command results in. */
@@ -326,6 +340,7 @@ export class Mapper {
 				range: parseRange(pc.param) ?? [0, 100],
 				table: parseTable(pc.param),
 				paramNum: num(pc.param) ?? 100,
+				unitIn: (pc.unitIn ?? '').trim(),
 			};
 			if (!p.read && !p.write) {
 				this.warnings.push(`device ${dev.id} (${dev.name}): property ${pc.key} has no state`);
@@ -346,7 +361,7 @@ export class Mapper {
 			if (typeof pc.step === 'number' && pc.step > 0) {
 				p.spec.step = pc.step;
 			}
-			if (pc.unit) {
+			if (pc.unit && !FIXED_UNIT.has(pc.key)) {
 				p.spec.unit = pc.unit;
 			}
 			if ((pc.key === 'position' || pc.key === 'brightness') && typeof pc.travel === 'number' && pc.travel >= 0) {
@@ -402,6 +417,37 @@ export class Mapper {
 	/** All states whose values are shown. */
 	public readStates(): string[] {
 		return [...this.byState.keys()];
+	}
+
+	/**
+	 * Tells the mapper the unit of a state (from its object). Measured values are converted to the unit on the
+	 * knob; a unit in the settings has priority. Call it before the first value and before the layout is sent.
+	 * Returns warnings for units that do not fit.
+	 *
+	 * @param id - State id
+	 * @param objectUnit - `common.unit` of the state, may be missing
+	 */
+	public setStateUnit(id: string, objectUnit: string | undefined): string[] {
+		const out: string[] = [];
+		for (const p of this.byState.get(id) ?? []) {
+			const from = p.unitIn || (objectUnit ?? '').trim();
+			if (p.kind !== 'number' || p.write || p.convert !== 'none' || !from || !p.spec.unit) {
+				continue;
+			}
+			const conv = converter(from, p.spec.unit);
+			if (conv === undefined) {
+				const what = `${p.dev}: ${p.key} is measured in ${from}, which cannot be converted to ${p.spec.unit}`;
+				if (FIXED_UNIT.has(p.key)) {
+					out.push(`${what}; choose another state`);
+				} else {
+					out.push(`${what}; the knob shows ${from}`);
+					p.spec.unit = from;
+				}
+			} else if (conv !== 'same') {
+				p.toUnit = conv;
+			}
+		}
+		return out;
 	}
 
 	/** All states that commands are written to. */
@@ -606,7 +652,7 @@ export class Mapper {
 				return bool(val) ?? undefined;
 			case 'number': {
 				const n = num(val);
-				return n === null ? undefined : round(n);
+				return n === null ? undefined : round(p.toUnit ? p.toUnit(n) : n);
 			}
 			case 'text':
 				return text(val);

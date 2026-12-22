@@ -41,7 +41,9 @@ Nothing is written to your devices until a paired knob sends a command.
 | `thermostat` | heating or cooling | `setpoint`, `actual`, `mode`, `humidity` |
 | `scene` | scene or script | `trigger` |
 | `sensor` | temperature, contacts, motion, air | `temperature`, `humidity`, `contact`, `motion`, `co2`, `voc`, `air_quality`, `battery_low` |
-| `energy` | solar, consumption, grid, storage | `pv`, `load`, `grid`, `battery_power`, `battery` |
+| `energy` | electricity: normal meter, also solar, grid, storage | `load`, `energy_total`, `pv`, `grid`, `battery_power`, `battery` |
+| `gas` | gas meter | `gas_total` |
+| `water` | water meter | `water_total` |
 
 A device needs at least one property with a state. Empty properties are not used.
 
@@ -72,6 +74,12 @@ A device needs at least one property with a state. Empty properties are not used
 | `grid` | W | no | + import, − export. |
 | `battery_power` | W | no | + charging, − discharging. |
 | `battery` | % | no | Storage level. |
+| `energy_total` | kWh | no | Meter reading; Wh and MWh are converted. |
+| `gas_total` | m³ or kWh | no | Meter reading in the unit your state delivers; m³ and kWh are not converted into each other. |
+| `water_total` | l or m³ | no | Meter reading, converted as needed. |
+
+Measured values are converted from the unit of the ioBroker object (W/kW, Wh/kWh, l/m³, °C/°F). If it is
+missing or wrong there, fill in **Unit of the state**.
 
 ### Fields of a property
 

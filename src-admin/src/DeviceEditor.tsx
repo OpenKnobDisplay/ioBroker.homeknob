@@ -29,10 +29,12 @@ import {
 	ContentCopy as IconCopy,
 	Delete as IconDelete,
 	Lightbulb as IconLight,
+	LocalFireDepartment as IconGas,
 	PowerSettingsNew as IconSwitch,
 	Sensors as IconSensor,
 	Star as IconStar,
 	Thermostat as IconThermostat,
+	WaterDrop as IconWater,
 } from '@mui/icons-material';
 
 import { I18n } from '@iobroker/gui-components';
@@ -71,6 +73,8 @@ const TYPES: Record<string, { color: string; Icon: typeof IconLight }> = {
 	scene: { color: '#B388FF', Icon: IconScene },
 	sensor: { color: '#66D19E', Icon: IconSensor },
 	energy: { color: '#FFD54F', Icon: IconEnergy },
+	gas: { color: '#F48FB1', Icon: IconGas },
+	water: { color: '#4FC3F7', Icon: IconWater },
 };
 
 const NEW_DEVICE: Device = { enabled: true, name: '', type: 'light', room: '', favorite: false };

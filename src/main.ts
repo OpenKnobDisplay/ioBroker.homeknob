@@ -164,10 +164,13 @@ class Homeknob extends utils.Adapter {
 		const reads = this.mapper.readStates();
 		for (const id of reads) {
 			const st = await this.getForeignStateAsync(id);
-			const obj = st ? undefined : await this.getForeignObjectAsync(id);
+			const obj = await this.getForeignObjectAsync(id);
 			if (!st && !obj) {
 				this.log.warn(`state ${id} does not exist`);
 				continue;
+			}
+			for (const w of this.mapper.setStateUnit(id, obj?.type === 'state' ? obj.common.unit : undefined)) {
+				this.log.warn(`settings: ${w}`);
 			}
 			if (st) {
 				this.mapper.stateChanged(id, st.val, st.ack);
@@ -455,7 +458,15 @@ class Homeknob extends utils.Adapter {
 			.filter(o => o.type === 'state')
 			.map(o => {
 				const c = o.common;
-				return { id: o._id, role: c.role, type: c.type, write: c.write !== false, min: c.min, max: c.max };
+				return {
+					id: o._id,
+					role: c.role,
+					type: c.type,
+					write: c.write !== false,
+					min: c.min,
+					max: c.max,
+					unit: c.unit,
+				};
 			});
 		/* a single state: look at its siblings too (for example the LEVEL next to a chosen STATE) */
 		if (root.type === 'state') {
@@ -471,6 +482,7 @@ class Homeknob extends utils.Adapter {
 						write: c.write !== false,
 						min: c.min,
 						max: c.max,
+						unit: c.unit,
 					});
 				}
 			}

@@ -50,6 +50,7 @@ export const PROP_FIELDS = {
 	max: '_max',
 	step: '_step',
 	unit: '_unit',
+	unitIn: '_unitIn',
 	travel: '_travel',
 } as const;
 
@@ -123,6 +124,10 @@ export function propsOfRow(row: DeviceRow): PropConfig[] {
 		if (unit) {
 			p.unit = unit;
 		}
+		const unitIn = str(row[propField(key, 'unitIn')]);
+		if (unitIn) {
+			p.unitIn = unitIn;
+		}
 		out.push(p);
 	}
 	return out;
@@ -164,6 +169,9 @@ export function rowFromDevice(dev: DeviceConfig, props: PropConfig[]): DeviceRow
 		}
 		if (p.unit) {
 			row[propField(p.key, 'unit')] = p.unit;
+		}
+		if (p.unitIn) {
+			row[propField(p.key, 'unitIn')] = p.unitIn;
 		}
 	}
 	return row;

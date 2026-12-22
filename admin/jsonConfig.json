@@ -337,6 +337,14 @@
 									{
 										"value": "energy",
 										"label": "energy"
+									},
+									{
+										"value": "gas",
+										"label": "gas"
+									},
+									{
+										"value": "water",
+										"label": "water"
 									}
 								]
 							},
@@ -444,6 +452,30 @@
 								"text": "typeHelp_energy",
 								"format": "html",
 								"hidden": "data.type !== 'energy'",
+								"xs": 12,
+								"newLine": true,
+								"style": {
+									"opacity": 0.8
+								}
+							},
+							{
+								"attr": "_type_gas",
+								"type": "staticText",
+								"text": "typeHelp_gas",
+								"format": "html",
+								"hidden": "data.type !== 'gas'",
+								"xs": 12,
+								"newLine": true,
+								"style": {
+									"opacity": 0.8
+								}
+							},
+							{
+								"attr": "_type_water",
+								"type": "staticText",
+								"text": "typeHelp_water",
+								"format": "html",
+								"hidden": "data.type !== 'water'",
 								"xs": 12,
 								"newLine": true,
 								"style": {
@@ -1297,6 +1329,15 @@
 								"md": 2
 							},
 							{
+								"attr": "p_actual_unitIn",
+								"type": "text",
+								"label": "Unit of the state",
+								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
+								"hidden": "![\"thermostat\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
 								"attr": "p_actual_min",
 								"type": "number",
 								"label": "Min",
@@ -1318,15 +1359,6 @@
 								"attr": "p_actual_step",
 								"type": "number",
 								"label": "Step",
-								"hidden": "![\"thermostat\"].includes(data.type)",
-								"expertMode": true,
-								"xs": 4,
-								"md": 1
-							},
-							{
-								"attr": "p_actual_unit",
-								"type": "text",
-								"label": "Unit",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -1602,6 +1634,15 @@
 								"md": 2
 							},
 							{
+								"attr": "p_temperature_unitIn",
+								"type": "text",
+								"label": "Unit of the state",
+								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
+								"hidden": "![\"sensor\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
 								"attr": "p_temperature_min",
 								"type": "number",
 								"label": "Min",
@@ -1623,15 +1664,6 @@
 								"attr": "p_temperature_step",
 								"type": "number",
 								"label": "Step",
-								"hidden": "![\"sensor\"].includes(data.type)",
-								"expertMode": true,
-								"xs": 4,
-								"md": 1
-							},
-							{
-								"attr": "p_temperature_unit",
-								"type": "text",
-								"label": "Unit",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2111,6 +2143,256 @@
 								"md": 2
 							},
 							{
+								"attr": "_div_energy_total",
+								"type": "divider",
+								"hidden": "![\"energy\"].includes(data.type)",
+								"height": 1
+							},
+							{
+								"attr": "p_energy_total",
+								"type": "objectId",
+								"label": "prop_energy_total",
+								"help": "propHelp_energy_total",
+								"hidden": "![\"energy\"].includes(data.type)",
+								"xs": 12,
+								"md": 8,
+								"newLine": true
+							},
+							{
+								"attr": "p_energy_total_conv",
+								"type": "select",
+								"label": "Conversion",
+								"hidden": "![\"energy\"].includes(data.type)",
+								"xs": 6,
+								"md": 2,
+								"default": "none",
+								"options": [
+									{
+										"value": "none",
+										"label": "No conversion"
+									},
+									{
+										"value": "invert",
+										"label": "Invert (max − value)"
+									},
+									{
+										"value": "scale",
+										"label": "Scale range to 0–100"
+									},
+									{
+										"value": "map",
+										"label": "Value table"
+									}
+								]
+							},
+							{
+								"attr": "p_energy_total_param",
+								"type": "text",
+								"label": "Parameter",
+								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"hidden": "![\"energy\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_energy_total_conv)",
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "p_energy_total_ack",
+								"type": "checkbox",
+								"label": "Only confirmed values",
+								"hidden": "![\"energy\"].includes(data.type)",
+								"expertMode": true,
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "p_energy_total_unitIn",
+								"type": "text",
+								"label": "Unit of the state",
+								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
+								"hidden": "![\"energy\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "_div_gas_total",
+								"type": "divider",
+								"hidden": "![\"gas\"].includes(data.type)",
+								"height": 1
+							},
+							{
+								"attr": "p_gas_total",
+								"type": "objectId",
+								"label": "prop_gas_total",
+								"help": "propHelp_gas_total",
+								"hidden": "![\"gas\"].includes(data.type)",
+								"xs": 12,
+								"md": 8,
+								"newLine": true
+							},
+							{
+								"attr": "p_gas_total_conv",
+								"type": "select",
+								"label": "Conversion",
+								"hidden": "![\"gas\"].includes(data.type)",
+								"xs": 6,
+								"md": 2,
+								"default": "none",
+								"options": [
+									{
+										"value": "none",
+										"label": "No conversion"
+									},
+									{
+										"value": "invert",
+										"label": "Invert (max − value)"
+									},
+									{
+										"value": "scale",
+										"label": "Scale range to 0–100"
+									},
+									{
+										"value": "map",
+										"label": "Value table"
+									}
+								]
+							},
+							{
+								"attr": "p_gas_total_param",
+								"type": "text",
+								"label": "Parameter",
+								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"hidden": "![\"gas\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_gas_total_conv)",
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "p_gas_total_ack",
+								"type": "checkbox",
+								"label": "Only confirmed values",
+								"hidden": "![\"gas\"].includes(data.type)",
+								"expertMode": true,
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "p_gas_total_unit",
+								"type": "select",
+								"label": "Unit on the knob",
+								"hidden": "![\"gas\"].includes(data.type)",
+								"default": "m³",
+								"noTranslation": true,
+								"options": [
+									{
+										"value": "m³",
+										"label": "m³"
+									},
+									{
+										"value": "kWh",
+										"label": "kWh"
+									}
+								],
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "p_gas_total_unitIn",
+								"type": "text",
+								"label": "Unit of the state",
+								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
+								"hidden": "![\"gas\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "_div_water_total",
+								"type": "divider",
+								"hidden": "![\"water\"].includes(data.type)",
+								"height": 1
+							},
+							{
+								"attr": "p_water_total",
+								"type": "objectId",
+								"label": "prop_water_total",
+								"help": "propHelp_water_total",
+								"hidden": "![\"water\"].includes(data.type)",
+								"xs": 12,
+								"md": 8,
+								"newLine": true
+							},
+							{
+								"attr": "p_water_total_conv",
+								"type": "select",
+								"label": "Conversion",
+								"hidden": "![\"water\"].includes(data.type)",
+								"xs": 6,
+								"md": 2,
+								"default": "none",
+								"options": [
+									{
+										"value": "none",
+										"label": "No conversion"
+									},
+									{
+										"value": "invert",
+										"label": "Invert (max − value)"
+									},
+									{
+										"value": "scale",
+										"label": "Scale range to 0–100"
+									},
+									{
+										"value": "map",
+										"label": "Value table"
+									}
+								]
+							},
+							{
+								"attr": "p_water_total_param",
+								"type": "text",
+								"label": "Parameter",
+								"help": "Scale: 0..255 · Table: 0=stop;1=up · Invert: max · Level: on level",
+								"hidden": "![\"water\"].includes(data.type) || !['scale','map','invert','level'].includes(data.p_water_total_conv)",
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "p_water_total_ack",
+								"type": "checkbox",
+								"label": "Only confirmed values",
+								"hidden": "![\"water\"].includes(data.type)",
+								"expertMode": true,
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "p_water_total_unit",
+								"type": "select",
+								"label": "Unit on the knob",
+								"hidden": "![\"water\"].includes(data.type)",
+								"default": "l",
+								"noTranslation": true,
+								"options": [
+									{
+										"value": "l",
+										"label": "l"
+									},
+									{
+										"value": "m³",
+										"label": "m³"
+									}
+								],
+								"xs": 6,
+								"md": 2
+							},
+							{
+								"attr": "p_water_total_unitIn",
+								"type": "text",
+								"label": "Unit of the state",
+								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
+								"hidden": "![\"water\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
 								"attr": "_div_pv",
 								"type": "divider",
 								"hidden": "![\"energy\"].includes(data.type)",
@@ -2172,6 +2454,15 @@
 								"md": 2
 							},
 							{
+								"attr": "p_pv_unitIn",
+								"type": "text",
+								"label": "Unit of the state",
+								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
+								"hidden": "![\"energy\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
 								"attr": "p_pv_min",
 								"type": "number",
 								"label": "Min",
@@ -2193,15 +2484,6 @@
 								"attr": "p_pv_step",
 								"type": "number",
 								"label": "Step",
-								"hidden": "![\"energy\"].includes(data.type)",
-								"expertMode": true,
-								"xs": 4,
-								"md": 1
-							},
-							{
-								"attr": "p_pv_unit",
-								"type": "text",
-								"label": "Unit",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2269,6 +2551,15 @@
 								"md": 2
 							},
 							{
+								"attr": "p_load_unitIn",
+								"type": "text",
+								"label": "Unit of the state",
+								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
+								"hidden": "![\"energy\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
 								"attr": "p_load_min",
 								"type": "number",
 								"label": "Min",
@@ -2290,15 +2581,6 @@
 								"attr": "p_load_step",
 								"type": "number",
 								"label": "Step",
-								"hidden": "![\"energy\"].includes(data.type)",
-								"expertMode": true,
-								"xs": 4,
-								"md": 1
-							},
-							{
-								"attr": "p_load_unit",
-								"type": "text",
-								"label": "Unit",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2366,6 +2648,15 @@
 								"md": 2
 							},
 							{
+								"attr": "p_grid_unitIn",
+								"type": "text",
+								"label": "Unit of the state",
+								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
+								"hidden": "![\"energy\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
 								"attr": "p_grid_min",
 								"type": "number",
 								"label": "Min",
@@ -2387,15 +2678,6 @@
 								"attr": "p_grid_step",
 								"type": "number",
 								"label": "Step",
-								"hidden": "![\"energy\"].includes(data.type)",
-								"expertMode": true,
-								"xs": 4,
-								"md": 1
-							},
-							{
-								"attr": "p_grid_unit",
-								"type": "text",
-								"label": "Unit",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,
@@ -2463,6 +2745,15 @@
 								"md": 2
 							},
 							{
+								"attr": "p_battery_power_unitIn",
+								"type": "text",
+								"label": "Unit of the state",
+								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
+								"hidden": "![\"energy\"].includes(data.type)",
+								"xs": 6,
+								"md": 2
+							},
+							{
 								"attr": "p_battery_power_min",
 								"type": "number",
 								"label": "Min",
@@ -2484,15 +2775,6 @@
 								"attr": "p_battery_power_step",
 								"type": "number",
 								"label": "Step",
-								"hidden": "![\"energy\"].includes(data.type)",
-								"expertMode": true,
-								"xs": 4,
-								"md": 1
-							},
-							{
-								"attr": "p_battery_power_unit",
-								"type": "text",
-								"label": "Unit",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"expertMode": true,
 								"xs": 4,

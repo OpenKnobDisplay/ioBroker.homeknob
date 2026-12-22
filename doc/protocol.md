@@ -278,6 +278,9 @@ states for target and actual value) is the server's job.
 | | `battery_low` | bool | |
 | `energy` | `pv`, `load`, `grid`, `battery_power` | number (W) | `grid` > 0 = drawing from the grid |
 | | `battery` | number 0–100 (%) | |
+| | `energy_total` | number (kWh) | meter reading, read only |
+| `gas` | `gas_total` | number | meter reading, `unit` is `m³` or `kWh`, read only |
+| `water` | `water_total` | number | meter reading, `unit` is `l` or `m³`, read only |
 
 New types and properties may be added in later versions; a knob ignores what it does not know.
 

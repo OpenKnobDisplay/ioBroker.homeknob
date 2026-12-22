@@ -43,7 +43,9 @@ An deine Geräte wird erst etwas geschrieben, wenn ein gekoppelter Knob einen Be
 | `thermostat` | Heizung oder Kühlung | `setpoint`, `actual`, `mode`, `humidity` |
 | `scene` | Szene oder Skript | `trigger` |
 | `sensor` | Temperatur, Kontakte, Bewegung, Luft | `temperature`, `humidity`, `contact`, `motion`, `co2`, `voc`, `air_quality`, `battery_low` |
-| `energy` | Solar, Verbrauch, Netz, Speicher | `pv`, `load`, `grid`, `battery_power`, `battery` |
+| `energy` | Strom: normaler Zähler, auch Solar, Netz, Speicher | `load`, `energy_total`, `pv`, `grid`, `battery_power`, `battery` |
+| `gas` | Gaszähler | `gas_total` |
+| `water` | Wasserzähler | `water_total` |
 
 Ein Gerät braucht mindestens eine Eigenschaft mit Datenpunkt. Leere Eigenschaften werden nicht genutzt.
 
@@ -74,6 +76,12 @@ Ein Gerät braucht mindestens eine Eigenschaft mit Datenpunkt. Leere Eigenschaft
 | `grid` | W | nein | + Bezug, − Einspeisung. |
 | `battery_power` | W | nein | + Laden, − Entladen. |
 | `battery` | % | nein | Speicherstand. |
+| `energy_total` | kWh | nein | Zählerstand; Wh und MWh werden umgerechnet. |
+| `gas_total` | m³ oder kWh | nein | Zählerstand in der Einheit deines Datenpunkts; m³ und kWh werden nicht ineinander umgerechnet. |
+| `water_total` | l oder m³ | nein | Zählerstand, wird bei Bedarf umgerechnet. |
+
+Messwerte rechnet der Adapter aus der Einheit des ioBroker-Objekts um (W/kW, Wh/kWh, l/m³, °C/°F). Fehlt sie
+dort oder ist sie falsch, **Einheit des Datenpunkts** ausfüllen.
 
 ### Felder einer Eigenschaft
 

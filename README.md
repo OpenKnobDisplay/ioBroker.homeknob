@@ -155,7 +155,8 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 
 ### 0.0.7 (2026-12-22)
 * (timo-g) rooms created in ioBroker appear in the room lists of the settings without reloading the admin page
-* (timo-g) device properties: units written out; the energy values are current power in watts
+* (timo-g) meters: electricity (power and reading), gas (m³ or kWh) and water (l or m³)
+* (timo-g) measured values are converted from the unit of the state (W/kW, Wh/kWh, l/m³, °C/°F); the unit comes from the ioBroker object or from the settings
 * (timo-g) admin 8.3.5 or newer is required (the device page needs its libraries)
 
 ### 0.0.6 (2026-12-21)

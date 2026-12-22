@@ -4,17 +4,17 @@
 		"version": "0.0.7",
 		"news": {
 			"0.0.7": {
-				"en": "new rooms appear in the room lists without reloading the admin page",
-				"de": "neue Räume erscheinen ohne Neuladen der Admin-Seite in der Raumauswahl",
-				"ru": "new rooms appear in the room lists without reloading the admin page",
-				"pt": "new rooms appear in the room lists without reloading the admin page",
-				"nl": "new rooms appear in the room lists without reloading the admin page",
-				"fr": "new rooms appear in the room lists without reloading the admin page",
-				"it": "new rooms appear in the room lists without reloading the admin page",
-				"es": "new rooms appear in the room lists without reloading the admin page",
-				"pl": "new rooms appear in the room lists without reloading the admin page",
-				"uk": "new rooms appear in the room lists without reloading the admin page",
-				"zh-cn": "new rooms appear in the room lists without reloading the admin page"
+				"en": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",
+				"de": "Zähler für Strom, Gas und Wasser, Einheiten werden umgerechnet, neue Räume erscheinen ohne Neuladen",
+				"ru": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",
+				"pt": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",
+				"nl": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",
+				"fr": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",
+				"it": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",
+				"es": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",
+				"pl": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",
+				"uk": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",
+				"zh-cn": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page"
 			},
 			"0.0.6": {
 				"en": "travel time for blinds and dimmers, optional working state for blinds",

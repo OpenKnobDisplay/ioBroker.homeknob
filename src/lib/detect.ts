@@ -5,6 +5,7 @@
  */
 import type { PropConfig } from './mapping';
 import type { DeviceType } from './protocol';
+import { quantityOf } from './units';
 
 /** What the detection needs to know about a state. */
 export interface StateInfo {
@@ -14,6 +15,7 @@ export interface StateInfo {
 	write?: boolean;
 	min?: number;
 	max?: number;
+	unit?: string;
 }
 
 /** A suggested device. */
@@ -39,7 +41,8 @@ const ROLES: Array<[RegExp, string]> = [
 	[/^indicator\.(maintenance\.)?lowbat$/, 'battery_low'],
 	[/^value\.battery$/, 'battery'],
 	[/^value\.power\.produced$/, 'pv'],
-	[/^value\.power(\.consumption)?$/, 'load'],
+	[/^value\.power(\.active)?$/, 'load'],
+	[/^value\.(power\.consumption|energy(\.(consumed|import|active))?)$/, 'energy_total'],
 	[/^switch(\.power)?$/, 'on'],
 	[/^button(\.press)?$/, 'trigger'],
 ];
@@ -64,6 +67,16 @@ const NAMES: Array<[RegExp, string]> = [
 
 const BLIND_WORDS = /(rollladen|rolladen|rollo|jalousie|shutter|blind|markise|awning|curtain|vorhang)/i;
 
+const WATER_WORDS = /(wasser|water)/i;
+const GAS_WORDS = /(^|[^a-z])gas([^a-z]|$|z(ä|ae)hler|meter|verbrauch|stand)/i;
+
+/** Roles of power and energy are often mixed up: the unit of the state decides. */
+function rightUnit(key: string, st: StateInfo): boolean {
+	const want = key === 'energy_total' ? 'energy' : key === 'load' || key === 'pv' ? 'power' : '';
+	const have = st.unit ? quantityOf(st.unit) : undefined;
+	return !want || !have || want === have;
+}
+
 /**
  * Suggests a device for the states below an object.
  *
@@ -79,10 +92,23 @@ export function suggestDevice(name: string, rootRole: string, states: StateInfo[
 			found.set(key, st);
 		}
 	};
+	/* meters: the unit says what is measured, the name what flows */
+	const flows = (st: StateInfo): string => `${name} ${st.role ?? ''} ${st.id}`;
+	for (const st of states) {
+		const q = st.unit && st.type !== 'boolean' && st.type !== 'string' ? quantityOf(st.unit) : undefined;
+		if (/\b(flow|rate)\b/i.test(st.role ?? '')) {
+			continue; /* flow, not a reading */
+		}
+		if (q === 'volume' && WATER_WORDS.test(flows(st))) {
+			put('water_total', st);
+		} else if ((q === 'volume' || q === 'energy') && GAS_WORDS.test(flows(st))) {
+			put('gas_total', st);
+		}
+	}
 	/* roles first, they are the most reliable */
 	for (const st of states) {
 		const hit = ROLES.find(([re]) => re.test(st.role ?? ''));
-		if (hit) {
+		if (hit && rightUnit(hit[1], st)) {
 			put(hit[1], st);
 		}
 	}
@@ -122,7 +148,11 @@ export function suggestDevice(name: string, rootRole: string, states: StateInfo[
 		type = 'switch';
 	} else if (found.has('trigger')) {
 		type = 'scene';
-	} else if (found.has('pv') || found.has('load')) {
+	} else if (found.has('water_total')) {
+		type = 'water';
+	} else if (found.has('gas_total')) {
+		type = 'gas';
+	} else if (found.has('pv') || found.has('load') || found.has('energy_total')) {
 		type = 'energy';
 	} else if (['temperature', 'humidity', 'contact', 'motion', 'co2', 'battery_low'].some(k => found.has(k))) {
 		type = 'sensor';
@@ -137,7 +167,9 @@ export function suggestDevice(name: string, rootRole: string, states: StateInfo[
 		thermostat: ['setpoint', 'actual', 'humidity'],
 		scene: ['trigger'],
 		sensor: ['temperature', 'humidity', 'contact', 'motion', 'co2', 'battery_low'],
-		energy: ['pv', 'load', 'grid', 'battery_power', 'battery'],
+		energy: ['load', 'energy_total', 'pv', 'grid', 'battery_power', 'battery'],
+		gas: ['gas_total'],
+		water: ['water_total'],
 	};
 	const props: Suggestion['props'] = [];
 	for (const key of allowed[type]) {
