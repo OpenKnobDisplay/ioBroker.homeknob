@@ -3,8 +3,6 @@
 
 [![NPM version](https://img.shields.io/npm/v/iobroker.homeknob.svg)](https://www.npmjs.com/package/iobroker.homeknob)
 [![Downloads](https://img.shields.io/npm/dm/iobroker.homeknob.svg)](https://www.npmjs.com/package/iobroker.homeknob)
-![Number of Installations](https://iobroker.live/badges/homeknob-installed.svg)
-![Current version in stable repository](https://iobroker.live/badges/homeknob-stable.svg)
 
 [![NPM](https://nodei.co/npm/iobroker.homeknob.png?downloads=true)](https://nodei.co/npm/iobroker.homeknob/)
 
