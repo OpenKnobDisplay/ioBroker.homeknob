@@ -92,7 +92,6 @@
 	"prop_actual": "Raumtemperatur",
 	"propHelp_actual": "Gemessen, in °C.",
 	"Unit of the state": "Einheit des Datenpunkts",
-	"Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.": "Leer = Einheit des ioBroker-Objekts. Ausfüllen, wenn sie dort fehlt oder falsch ist.",
 	"prop_mode": "Modus",
 	"propHelp_mode": "Text wie auto, manual, eco (optional).",
 	"prop_humidity": "Luftfeuchte",

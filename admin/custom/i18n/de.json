@@ -1,6 +1,12 @@
 {
 	"hk_%s devices": "%s Geräte",
 	"hk_New device": "Neues Gerät",
+	"hk_unit from object": "Aus dem ioBroker-Objekt übernommen.",
+	"hk_unit missing": "Im ioBroker-Objekt steht keine Einheit: bitte eintragen.",
+	"hk_unit own": "Eigene Angabe; im ioBroker-Objekt steht keine Einheit.",
+	"hk_unit own, object has %s": "Eigene Angabe; im ioBroker-Objekt steht %s.",
+	"hk_unit no state": "Wird eingetragen, sobald ein Datenpunkt gewählt ist.",
+	"hk_unit state missing": "Datenpunkt in ioBroker nicht gefunden.",
 	"hk_Duplicate": "Duplizieren",
 	"hk_Move up": "Nach oben",
 	"hk_Move down": "Nach unten",

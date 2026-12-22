@@ -62,6 +62,8 @@ interface DeviceEditorState extends ConfigGenericState {
 	/** changes with every structural change, so the form on the right is built anew */
 	iteration: number;
 	roomNames: Record<string, string>;
+	/** unit of each state used by the selected device; '' = its object has none, null = no such state */
+	units: Record<string, string | null>;
 }
 
 /** Colours and icons of the device types, as on the knob */
@@ -77,6 +79,9 @@ const TYPES: Record<string, { color: string; Icon: typeof IconLight }> = {
 	water: { color: '#4FC3F7', Icon: IconWater },
 };
 
+/** Fields for the unit of a state: `p_<property>_unitIn` belongs to the state in `p_<property>` */
+const UNIT_FIELD = /^(p_.+)_unitIn$/;
+
 const NEW_DEVICE: Device = { enabled: true, name: '', type: 'light', room: '', favorite: false };
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
@@ -84,6 +89,10 @@ const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> {
 	private typingTimer: ReturnType<typeof setTimeout> | null = null;
 	private endWatch: (() => void) | null = null;
+	/** states whose units were read last, see loadUnits() */
+	private unitStates = '';
+	/** what the user typed into the unit fields of the selected device, so an emptied field stays empty */
+	private typedUnits: Record<string, string> = {};
 
 	constructor(props: ConfigGenericProps) {
 		super(props);
@@ -93,6 +102,7 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 			selected: 0,
 			iteration: 0,
 			roomNames: {},
+			units: {},
 		};
 	}
 
@@ -116,9 +126,79 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 			/* new iteration: the room picker of the form reads its list only once */
 			this.setState(s => ({ roomNames, iteration: s.iteration + 1 }));
 		});
+		this.loadUnits();
 	}
 
-	componentDidUpdate(prevProps: ConfigGenericProps): void {
+	/** Reads the units of the states of the selected device from their objects, if the device or its states changed */
+	private loadUnits(): void {
+		const dev = this.state.devices[this.state.selected] || {};
+		const ids = this.formItems()
+			.map(it => dev[UNIT_FIELD.exec(it.attr || '')?.[1] || ''])
+			.filter((id): id is string => typeof id === 'string' && !!id);
+		const key = JSON.stringify([this.state.selected, ids]);
+		if (key === this.unitStates) {
+			return;
+		}
+		this.unitStates = key;
+		void Promise.all(
+			ids.map(async (id): Promise<[string, string | null]> => {
+				try {
+					const obj = await this.props.oContext.socket.getObject(id);
+					const unit = (obj?.common as { unit?: unknown } | undefined)?.unit;
+					return [id, obj ? (typeof unit === 'string' ? unit.trim() : '') : null];
+				} catch {
+					return [id, null];
+				}
+			}),
+		).then(list => {
+			if (key === this.unitStates) {
+				this.setState({ units: Object.fromEntries(list) });
+			}
+		});
+	}
+
+	/**
+	 * Fills the unit fields with the units of the ioBroker objects and explains where each one comes from. Only a unit
+	 * that differs from the object is stored (see onChange of the form), so later changes of the object still count.
+	 */
+	private withUnits(dev: Device, items: Record<string, any>[]): { dev: Device; items: Record<string, any>[] } {
+		const shown: Device = { ...dev };
+		const list = items.map(it => {
+			const state = UNIT_FIELD.exec(it.attr || '')?.[1];
+			if (!state) {
+				return it;
+			}
+			const id = dev[state] as string | undefined;
+			const unit = id ? this.state.units[id] : undefined;
+			const own = (dev[it.attr] as string | undefined) || '';
+			shown[it.attr] = this.typedUnits[it.attr] ?? (own || unit || '');
+			let help: string;
+			if (!id) {
+				help = I18n.t('hk_unit no state');
+			} else if (unit === undefined) {
+				help = ''; /* still reading */
+			} else if (unit === null) {
+				help = I18n.t('hk_unit state missing');
+			} else if (own && own !== unit) {
+				help = unit ? I18n.t('hk_unit own, object has %s', unit) : I18n.t('hk_unit own');
+			} else {
+				help = I18n.t(unit ? 'hk_unit from object' : 'hk_unit missing');
+			}
+			return { ...it, help };
+		});
+		return { dev: shown, items: list };
+	}
+
+	/** The fields of one device, from tools/build-admin.mjs (`items` is not allowed for custom) */
+	private formItems(): Record<string, any>[] {
+		return (this.props.schema as { data?: { items?: Record<string, any>[] } }).data?.items || [];
+	}
+
+	componentDidUpdate(prevProps: ConfigGenericProps, prevState: DeviceEditorState): void {
+		if (prevState.selected !== this.state.selected || prevState.iteration !== this.state.iteration) {
+			this.typedUnits = {};
+		}
+		this.loadUnits();
 		/* changed outside, e.g. by "Add device" or the import: take it over */
 		const next = this.devicesOf(this.props.data);
 		if (this.devicesOf(prevProps.data) !== next && JSON.stringify(next) !== JSON.stringify(this.state.devices)) {
@@ -388,8 +468,7 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 		if (!dev) {
 			return null;
 		}
-		/* the fields of one device, from tools/build-admin.mjs (`items` is not allowed for custom) */
-		const list = (this.props.schema as { data?: { items?: Record<string, any>[] } }).data?.items || [];
+		const { dev: shown, items: list } = this.withUnits(dev, this.formItems());
 		const schema: ConfigItemPanel = {
 			type: 'panel',
 			items: Object.fromEntries(list.filter(it => it.attr).map(it => [it.attr, DeviceEditor.narrower(it)])),
@@ -407,14 +486,26 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 				common={this.props.common}
 				alive={this.props.alive}
 				themeName={this.props.themeName}
-				data={DeviceEditor.withDefaults(dev, list)}
+				data={DeviceEditor.withDefaults(shown, list)}
 				custom
 				schema={schema}
 				originalData={this.props.originalData}
 				onChange={(attr: string | Record<string, any> | undefined, value?: unknown) => {
 					if (typeof attr === 'string' && attr) {
 						const next = clone(this.state.devices);
-						next[selected][attr] = value;
+						if (UNIT_FIELD.test(attr)) {
+							const unit = this.state.units[next[selected][attr.replace(UNIT_FIELD, '$1')] as string];
+							const typed = typeof value === 'string' ? value : '';
+							this.typedUnits[attr] = typed;
+							next[selected][attr] = typed.trim() === unit ? '' : typed;
+						} else {
+							next[selected][attr] = value;
+							/* another state: an own unit belonged to the old one, show the unit of the new one */
+							delete this.typedUnits[`${attr}_unitIn`];
+							if (next[selected][`${attr}_unitIn`]) {
+								next[selected][`${attr}_unitIn`] = '';
+							}
+						}
 						this.store(next, false);
 					}
 				}}

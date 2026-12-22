@@ -1332,7 +1332,6 @@
 								"attr": "p_actual_unitIn",
 								"type": "text",
 								"label": "Unit of the state",
-								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -1637,7 +1636,6 @@
 								"attr": "p_temperature_unitIn",
 								"type": "text",
 								"label": "Unit of the state",
-								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
 								"hidden": "![\"sensor\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2207,7 +2205,6 @@
 								"attr": "p_energy_total_unitIn",
 								"type": "text",
 								"label": "Unit of the state",
-								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2297,7 +2294,6 @@
 								"attr": "p_gas_total_unitIn",
 								"type": "text",
 								"label": "Unit of the state",
-								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
 								"hidden": "![\"gas\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2387,7 +2383,6 @@
 								"attr": "p_water_total_unitIn",
 								"type": "text",
 								"label": "Unit of the state",
-								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
 								"hidden": "![\"water\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2457,7 +2452,6 @@
 								"attr": "p_pv_unitIn",
 								"type": "text",
 								"label": "Unit of the state",
-								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2554,7 +2548,6 @@
 								"attr": "p_load_unitIn",
 								"type": "text",
 								"label": "Unit of the state",
-								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2651,7 +2644,6 @@
 								"attr": "p_grid_unitIn",
 								"type": "text",
 								"label": "Unit of the state",
-								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2
@@ -2748,7 +2740,6 @@
 								"attr": "p_battery_power_unitIn",
 								"type": "text",
 								"label": "Unit of the state",
-								"help": "Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.",
 								"hidden": "![\"energy\"].includes(data.type)",
 								"xs": 6,
 								"md": 2

@@ -81,7 +81,8 @@ Ein Gerät braucht mindestens eine Eigenschaft mit Datenpunkt. Leere Eigenschaft
 | `water_total` | l oder m³ | nein | Zählerstand, wird bei Bedarf umgerechnet. |
 
 Messwerte rechnet der Adapter aus der Einheit des ioBroker-Objekts um (W/kW, Wh/kWh, l/m³, °C/°F). Fehlt sie
-dort oder ist sie falsch, **Einheit des Datenpunkts** ausfüllen.
+dort oder ist sie falsch, **Einheit des Datenpunkts** ändern: Das Feld zeigt die Einheit des Objekts, darunter steht,
+ob dort eine gefunden wurde.
 
 ### Felder einer Eigenschaft
 

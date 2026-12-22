@@ -4,17 +4,17 @@
 		"version": "0.0.8",
 		"news": {
 			"0.0.8": {
-				"en": "the settings work right after an update, without reloading the admin page",
-				"de": "Einstellungen funktionieren nach einem Update sofort, ohne die Admin-Seite neu zu laden",
-				"ru": "the settings work right after an update, without reloading the admin page",
-				"pt": "the settings work right after an update, without reloading the admin page",
-				"nl": "the settings work right after an update, without reloading the admin page",
-				"fr": "the settings work right after an update, without reloading the admin page",
-				"it": "the settings work right after an update, without reloading the admin page",
-				"es": "the settings work right after an update, without reloading the admin page",
-				"pl": "the settings work right after an update, without reloading the admin page",
-				"uk": "the settings work right after an update, without reloading the admin page",
-				"zh-cn": "the settings work right after an update, without reloading the admin page"
+				"en": "unit of the state is filled in from the ioBroker object, settings work right after an update",
+				"de": "Einheit des Datenpunkts wird aus dem ioBroker-Objekt eingetragen, Einstellungen funktionieren nach einem Update sofort",
+				"ru": "unit of the state is filled in from the ioBroker object, settings work right after an update",
+				"pt": "unit of the state is filled in from the ioBroker object, settings work right after an update",
+				"nl": "unit of the state is filled in from the ioBroker object, settings work right after an update",
+				"fr": "unit of the state is filled in from the ioBroker object, settings work right after an update",
+				"it": "unit of the state is filled in from the ioBroker object, settings work right after an update",
+				"es": "unit of the state is filled in from the ioBroker object, settings work right after an update",
+				"pl": "unit of the state is filled in from the ioBroker object, settings work right after an update",
+				"uk": "unit of the state is filled in from the ioBroker object, settings work right after an update",
+				"zh-cn": "unit of the state is filled in from the ioBroker object, settings work right after an update"
 			},
 			"0.0.7": {
 				"en": "meters for electricity, gas and water, units are converted, new rooms appear without reloading the page",

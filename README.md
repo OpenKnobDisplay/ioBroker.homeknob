@@ -155,6 +155,7 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 
 ### 0.0.8 (2026-12-22)
 * (timo-g) the settings work right after an update: admin no longer keeps using the old device page until it is reloaded
+* (timo-g) the field "Unit of the state" shows the unit found in the ioBroker object and says if there is none
 * (timo-g) the repository moved to the GitHub organization OpenKnobDisplay
 
 ### 0.0.7 (2026-12-22)

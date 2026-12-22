@@ -524,10 +524,7 @@ for (const [key, [[en, de], [hEn, hDe], writable, kind]] of Object.entries(PROPS
 		devItems[`p_${key}_unitIn`] = {
 			type: 'text',
 			label: t('Unit of the state', 'Einheit des Datenpunkts'),
-			help: t(
-				'Empty = unit of the ioBroker object. Fill in if it is missing or wrong there.',
-				'Leer = Einheit des ioBroker-Objekts. Ausfüllen, wenn sie dort fehlt oder falsch ist.',
-			),
+			/* value from the object and help text: DeviceEditor, withUnits() */
 			hidden,
 			xs: 6,
 			md: 2,
@@ -743,6 +740,21 @@ for (const lang of LANGS) {
 const C = {
 	'hk_%s devices': ['%s devices', '%s Geräte'],
 	'hk_New device': ['New device', 'Neues Gerät'],
+	'hk_unit from object': ['Taken from the ioBroker object.', 'Aus dem ioBroker-Objekt übernommen.'],
+	'hk_unit missing': [
+		'The ioBroker object has no unit: please fill in.',
+		'Im ioBroker-Objekt steht keine Einheit: bitte eintragen.',
+	],
+	'hk_unit own': [
+		'Your own entry; the ioBroker object has no unit.',
+		'Eigene Angabe; im ioBroker-Objekt steht keine Einheit.',
+	],
+	'hk_unit own, object has %s': [
+		'Your own entry; the ioBroker object says %s.',
+		'Eigene Angabe; im ioBroker-Objekt steht %s.',
+	],
+	'hk_unit no state': ['Filled in when a state is chosen.', 'Wird eingetragen, sobald ein Datenpunkt gewählt ist.'],
+	'hk_unit state missing': ['State not found in ioBroker.', 'Datenpunkt in ioBroker nicht gefunden.'],
 	hk_Duplicate: ['Duplicate', 'Duplizieren'],
 	'hk_Move up': ['Move up', 'Nach oben'],
 	'hk_Move down': ['Move down', 'Nach unten'],

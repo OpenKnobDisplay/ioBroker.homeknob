@@ -79,7 +79,8 @@ A device needs at least one property with a state. Empty properties are not used
 | `water_total` | l or m³ | no | Meter reading, converted as needed. |
 
 Measured values are converted from the unit of the ioBroker object (W/kW, Wh/kWh, l/m³, °C/°F). If it is
-missing or wrong there, fill in **Unit of the state**.
+missing or wrong there, change **Unit of the state**: the field shows the unit of the object, and below it whether
+it was found there.
 
 ### Fields of a property
 
