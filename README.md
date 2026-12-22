@@ -58,6 +58,10 @@ admin shows in the tab "Usage" of a state which HomeKnob device uses it, and war
 	### **WORK IN PROGRESS**
 -->
 
+### 0.0.10 (2026-12-22)
+* (timo-g) the firmware for the knob installs from the browser: [web flasher](https://openknobdisplay.github.io/HomeKnob/)
+* (timo-g) versions are published on npm by the release workflow (trusted publishing)
+
 ### 0.0.9 (2026-12-22)
 * (timo-g) settings in all eleven languages of ioBroker; nine of them were mostly English, partly with outdated texts
 * (timo-g) the device list no longer says "not on the knobs" for a favourite without a room

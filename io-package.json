@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.9",
+		"version": "0.0.10",
 		"news": {
+			"0.0.10": {
+				"en": "the firmware for the knob installs from the browser, documentation updated",
+				"de": "Die Firmware für den Knob lässt sich im Browser installieren, Dokumentation aktualisiert",
+				"ru": "Прошивка для HomeKnob устанавливается из браузера, документация обновлена",
+				"pt": "O firmware do HomeKnob pode ser instalado a partir do navegador, documentação atualizada",
+				"nl": "De firmware voor de HomeKnob is te installeren vanuit de browser, documentatie bijgewerkt",
+				"fr": "Le micrologiciel du HomeKnob s'installe depuis le navigateur, documentation mise à jour",
+				"it": "Il firmware di HomeKnob si installa dal browser, documentazione aggiornata",
+				"es": "El firmware de HomeKnob se instala desde el navegador, documentación actualizada",
+				"pl": "Oprogramowanie HomeKnob można zainstalować z przeglądarki, zaktualizowano dokumentację",
+				"uk": "Прошивка для HomeKnob встановлюється з браузера, документацію оновлено",
+				"zh-cn": "HomeKnob 固件可直接在浏览器中安装，文档已更新"
+			},
 			"0.0.9": {
 				"en": "settings in all eleven languages, admin shows which HomeKnob device uses a state, message help for scripts and AI agents",
 				"de": "Einstellungen in allen elf Sprachen, Admin zeigt, welches HomeKnob-Gerät einen Datenpunkt nutzt, Nachricht help für Skripte und KI-Agenten",
@@ -80,19 +93,6 @@
 				"pl": "Parowanie tylko z kodem widocznym na urządzeniu Knob, ostrzeżenie o urządzeniach bez pomieszczenia, zielony status po uruchomieniu serwera",
 				"uk": "Спарювання лише з кодом, показаним на Knob, попередження для пристроїв без кімнати, зелений статус одразу після запуску сервера",
 				"zh-cn": "仅可使用 Knob 上显示的代码配对，对没有房间的设备发出警告，服务器运行后即显示绿色"
-			},
-			"0.0.3": {
-				"en": "device list with the properties of the selected device",
-				"de": "Geräteliste mit den Eigenschaften des gewählten Geräts",
-				"ru": "Список устройств со свойствами выбранного устройства",
-				"pt": "Lista de dispositivos com as propriedades do dispositivo selecionado",
-				"nl": "Apparatenlijst met de eigenschappen van het gekozen apparaat",
-				"fr": "Liste des appareils avec les propriétés de l'appareil sélectionné",
-				"it": "Elenco dei dispositivi con le proprietà del dispositivo selezionato",
-				"es": "Lista de dispositivos con las propiedades del dispositivo seleccionado",
-				"pl": "Lista urządzeń z właściwościami wybranego urządzenia",
-				"uk": "Список пристроїв із властивостями вибраного пристрою",
-				"zh-cn": "设备列表，显示所选设备的属性"
 			}
 		},
 		"titleLang": {
