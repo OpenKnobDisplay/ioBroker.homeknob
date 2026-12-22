@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { WebSocket } from 'ws';
-import { type KnobHooks, type KnobRecord, KnobServer, rawText } from './knobServer';
+import { type KnobHooks, type KnobRecord, KnobServer, type Timers, rawText } from './knobServer';
 import type { LayoutMsg, ServerMessage } from './protocol';
 
 const KNOB = 'hk-0123456789ab';
@@ -112,13 +112,24 @@ class Client {
 	}
 }
 
+const TIMERS: Timers = {
+	after: (fn, ms) => {
+		const t = setTimeout(fn, ms);
+		return () => clearTimeout(t);
+	},
+	every: (fn, ms) => {
+		const t = setInterval(fn, ms);
+		return () => clearInterval(t);
+	},
+};
+
 describe('KnobServer', () => {
 	let server: KnobServer;
 	let hooks: ReturnType<typeof memoryHooks>;
 
 	beforeEach(async () => {
 		hooks = memoryHooks();
-		server = new KnobServer(hooks);
+		server = new KnobServer(hooks, TIMERS);
 		await server.start(0);
 	});
 	afterEach(async () => {

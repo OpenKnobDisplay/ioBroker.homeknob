@@ -276,6 +276,16 @@ export function coerceToType(type: string | undefined, val: Value): ioBroker.Sta
 }
 
 /** Layout, conversions and current values of one mapping. */
+/**
+ * How the state of a property is used: values read from it, commands written to it.
+ *
+ * @param key - Property key, for example `brightness`
+ */
+export function keyAccess(key: string): { read: boolean; write: boolean } {
+	const def = KEYS[key];
+	return { read: !!def && def.kind !== 'momentary', write: !!def?.w };
+}
+
 export class Mapper {
 	public readonly layout: LayoutMsg;
 	/** Problems found in the configuration, for the log. */

@@ -56,13 +56,19 @@ export interface KnobHooks {
 	log: { debug(m: string): void; info(m: string): void; warn(m: string): void };
 }
 
+/** Timers of the adapter (ioBroker ends them when the instance stops); each call returns how to end the timer. */
+export interface Timers {
+	after(fn: () => void, ms: number): () => void;
+	every(fn: () => void, ms: number): () => void;
+}
+
 interface Session {
 	ws: WebSocket;
 	knob?: KnobRecord; /* set once the knob is accepted */
 	pending?: { id: string; code: string }; /* waiting for the user to confirm pairing */
 	watched: Set<string>;
 	lastSeen: number;
-	helloTimer?: NodeJS.Timeout;
+	endHello?: () => void;
 }
 
 /**
@@ -108,9 +114,12 @@ export function normCode(code: unknown): string {
 export class KnobServer {
 	private wss?: WebSocketServer;
 	private readonly sessions = new Set<Session>();
-	private idleTimer?: NodeJS.Timeout;
+	private endIdle?: () => void;
 
-	public constructor(private readonly hooks: KnobHooks) {}
+	public constructor(
+		private readonly hooks: KnobHooks,
+		private readonly timers: Timers,
+	) {}
 
 	/** Port the server listens on (after `start`; 0 picks a free one, useful in tests). */
 	public get port(): number {
@@ -136,15 +145,14 @@ export class KnobServer {
 			wss.once('error', reject);
 			wss.on('connection', (ws, req) => this.onConnection(ws, req));
 			this.wss = wss;
-			this.idleTimer = setInterval(() => this.dropIdle(), 10_000);
+			this.endIdle = this.timers.every(() => this.dropIdle(), 10_000);
 		});
 	}
 
 	public async stop(): Promise<void> {
-		if (this.idleTimer) {
-			clearInterval(this.idleTimer);
-		}
+		this.endIdle?.();
 		for (const s of this.sessions) {
+			s.endHello?.();
 			s.ws.terminate();
 		}
 		await new Promise<void>(resolve => (this.wss ? this.wss.close(() => resolve()) : resolve()));
@@ -249,7 +257,7 @@ export class KnobServer {
 		const s: Session = { ws, watched: new Set(), lastSeen: Date.now() };
 		this.sessions.add(s);
 		this.hooks.log.debug(`connection from ${req.socket.remoteAddress ?? '?'}`);
-		s.helloTimer = setTimeout(() => {
+		s.endHello = this.timers.after(() => {
 			if (!s.knob && !s.pending) {
 				ws.close(4000, 'no hello');
 			}
@@ -265,7 +273,7 @@ export class KnobServer {
 			);
 		});
 		ws.on('close', () => {
-			clearTimeout(s.helloTimer);
+			s.endHello?.();
 			this.sessions.delete(s);
 			if (s.knob && !this.isConnected(s.knob.id)) {
 				void this.hooks.onlineChanged(s.knob.id, false);
@@ -334,7 +342,7 @@ export class KnobServer {
 	}
 
 	private async onHello(s: Session, m: HelloMsg): Promise<void> {
-		clearTimeout(s.helloTimer);
+		s.endHello?.();
 		if (m.v < PROTOCOL_VERSION) {
 			this.send(s, { t: 'err', err: 'version', msg: `server needs protocol ${PROTOCOL_VERSION}` });
 			s.ws.close(4001, 'version');

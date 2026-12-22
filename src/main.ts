@@ -8,6 +8,7 @@
 import * as utils from '@iobroker/adapter-core';
 import { Bonjour, type Service } from 'bonjour-service';
 import { type StateInfo, suggestDevice } from './lib/detect';
+import { COMMANDS, HELP } from './lib/help';
 import { type KnobHooks, type KnobRecord, KnobServer, normCode } from './lib/knobServer';
 import { type MappingConfig, Mapper, coerceToType } from './lib/mapping';
 import { DEFAULT_PORT, KNOB_ID_RE, PROTOCOL_VERSION, WS_PATH } from './lib/protocol';
@@ -21,6 +22,7 @@ import {
 	rowFromDevice,
 	toMapping,
 } from './lib/settings';
+import { usagesOf } from './lib/usages';
 import { importYahka, roomFromEnums } from './lib/yahkaImport';
 
 /** Service type the knobs look for (`_homeknob._tcp`). */
@@ -99,7 +101,16 @@ class Homeknob extends utils.Adapter {
 		this.serverId = typeof uuid === 'string' && uuid ? `iobroker-${uuid.slice(0, 8)}-${inst}` : `iobroker-${inst}`;
 		const port = Number(this.config.port) || DEFAULT_PORT;
 		const bind = typeof this.config.bind === 'string' && this.config.bind ? this.config.bind : '0.0.0.0';
-		this.server = new KnobServer(this.hooks());
+		this.server = new KnobServer(this.hooks(), {
+			after: (fn, ms) => {
+				const t = this.setTimeout(fn, ms);
+				return () => this.clearTimeout(t);
+			},
+			every: (fn, ms) => {
+				const t = this.setInterval(fn, ms);
+				return () => this.clearInterval(t);
+			},
+		});
 		try {
 			await this.server.start(port, bind);
 			this.listening = `${bind}:${port}`;
@@ -355,7 +366,9 @@ class Homeknob extends utils.Adapter {
 	}
 
 	/**
-	 * Messages from the admin page (sendTo). Commands:
+	 * Messages (sendTo), most of them from the admin page. Commands:
+	 * - `help`: description of the commands for AI agents and scripts (lib/help.ts)
+	 * - `getStateUsages` `{ ids, lang }`: where the settings use states, shown by admin
 	 * - `importYahka` `{ instance, replace, rooms, devices }`: devices of a yahka instance added to the form data
 	 * - `addDevice` `{ obj, rooms, devices }`: device suggested for an ioBroker object, added to the form data
 	 * - `status`: HTML with the state of the server and the knobs
@@ -373,6 +386,10 @@ class Homeknob extends utils.Adapter {
 		};
 		const run = async (): Promise<unknown> => {
 			switch (obj.command) {
+				case 'help':
+					return { help: HELP, commands: COMMANDS };
+				case 'getStateUsages':
+					return this.stateUsages(obj.message);
 				case 'importYahka':
 					return this.importFromYahka(obj.message);
 				case 'addDevice':
@@ -386,6 +403,20 @@ class Homeknob extends utils.Adapter {
 			}
 		};
 		void run().then(reply, e => reply({ error: (e as Error).message }));
+	}
+
+	/**
+	 * Where the saved settings use states and rooms.
+	 *
+	 * @param msg - `{ ids, lang }`, both optional
+	 */
+	private async stateUsages(msg: unknown): Promise<ioBroker.StateUsagesAnswer> {
+		const request = (typeof msg === 'object' && msg !== null ? msg : {}) as ioBroker.StateUsagesRequest;
+		try {
+			return usagesOf(this.namespace, this.settings(), (await roomEnums(this)).names, request);
+		} catch (e) {
+			return { version: 1, usages: [], error: (e as Error).message };
+		}
 	}
 
 	/** Form data sent by the admin page, or the saved settings where missing. */
@@ -598,11 +629,11 @@ class Homeknob extends utils.Adapter {
 		}
 		const server = this.server;
 		this.server = undefined;
-		if (!server) {
-			callback();
-			return;
-		}
-		server.stop().then(
+		const stop = async (): Promise<void> => {
+			await server?.stop();
+			await this.setState('info.connection', false, true);
+		};
+		stop().then(
 			() => callback(),
 			e => {
 				this.log.error(`Error during unloading: ${(e as Error).message}`);
