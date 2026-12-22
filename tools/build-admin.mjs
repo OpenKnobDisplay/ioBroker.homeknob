@@ -9,6 +9,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { componentFile, componentSet } from './component-name.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['en', 'de', 'ru', 'pt', 'nl', 'fr', 'it', 'es', 'pl', 'uk', 'zh-cn'];
@@ -360,8 +361,8 @@ const rooms = {
 		/* the table is shown by our component, so rooms created meanwhile are in the picker (src-admin) */
 		_roomTable: {
 			type: 'custom',
-			url: 'custom/customComponents.js',
-			name: 'ConfigCustomHomeKnobSet/Components/RoomTable',
+			url: `custom/${componentFile}`,
+			name: `${componentSet}/Components/RoomTable`,
 			i18n: true,
 			xs: 12,
 			newLine: true,
@@ -616,8 +617,8 @@ const devices = {
 		/* device list on the left, the selected device on the right (src-admin, built into admin/custom) */
 		devices: {
 			type: 'custom',
-			url: 'custom/customComponents.js',
-			name: 'ConfigCustomHomeKnobSet/Components/DeviceEditor',
+			url: `custom/${componentFile}`,
+			name: `${componentSet}/Components/DeviceEditor`,
 			i18n: true,
 			xs: 12,
 			newLine: true,

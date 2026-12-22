@@ -153,6 +153,10 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 	### **WORK IN PROGRESS**
 -->
 
+### 0.0.8 (2026-12-22)
+* (timo-g) the settings work right after an update: admin no longer keeps using the old device page until it is reloaded
+* (timo-g) the repository moved to the GitHub organization OpenKnobDisplay
+
 ### 0.0.7 (2026-12-22)
 * (timo-g) rooms created in ioBroker appear in the room lists of the settings without reloading the admin page
 * (timo-g) meters: electricity (power and reading), gas (m³ or kWh) and water (l or m³)

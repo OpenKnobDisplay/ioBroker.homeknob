@@ -20,7 +20,8 @@ export default [
 			'**/adapter-config.d.ts',
 			'widgets/**/*.js',
 			'src-admin/',
-			'admin/custom/'
+			'admin/custom/',
+			'tools/*.d.mts'
 		],
 	},
 	{

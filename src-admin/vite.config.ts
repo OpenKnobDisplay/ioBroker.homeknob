@@ -5,13 +5,14 @@ import commonjs from 'vite-plugin-commonjs';
 import { federation } from '@module-federation/vite';
 import { moduleFederationShared } from '@iobroker/gui-components/modulefederation.admin.config';
 import pack from './package.json' with { type: 'json' };
+import { componentFile, componentSet } from '../tools/component-name.mjs';
 
 export default {
 	plugins: [
 		federation({
 			manifest: true,
-			name: 'ConfigCustomHomeKnobSet',
-			filename: 'customComponents.js',
+			name: componentSet,
+			filename: componentFile,
 			exposes: { './Components': './src/Components.tsx' },
 			dts: false,
 			remotes: {},
