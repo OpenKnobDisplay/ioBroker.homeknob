@@ -14,8 +14,8 @@ Connects [HomeKnob](https://github.com/OpenKnobDisplay/HomeKnob) rotary displays
 rotary ring, running the HomeKnob firmware) to ioBroker and maps ioBroker states to HomeKnob devices such as
 lights, blinds, thermostats, scenes and sensors.
 
-> **Status: in development.** Knobs can connect, pair and control the mapped states; the knob firmware is
-> being written.
+> **Status: early version.** Adapter and [firmware](https://openknobdisplay.github.io/HomeKnob/) (installs from the
+> browser) work together; please report problems as an issue.
 
 ### How it works
 
