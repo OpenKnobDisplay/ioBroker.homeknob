@@ -29,17 +29,15 @@ lights, blinds, thermostats, scenes and sensors.
 
 ### Installation
 
-The adapter is not in the ioBroker repositories yet. Every version is attached to its
-[GitHub release](https://github.com/OpenKnobDisplay/ioBroker.homeknob/releases) as a package file
-`iobroker.homeknob-x.y.z.tgz`. Download it to the ioBroker host and install it there:
+The adapter is not in the ioBroker repositories yet, but it is on [npm](https://www.npmjs.com/package/iobroker.homeknob).
+Install it on the ioBroker host:
 
 ```bash
 cd /opt/iobroker
-iobroker url /path/to/iobroker.homeknob-x.y.z.tgz
+iobroker url iobroker.homeknob@latest
 ```
 
-Then add an instance in admin. Installing from the repository URL does not work: the repository holds the
-TypeScript sources, the built code is only in the package.
+Then add an instance in admin. The same command installs updates.
 
 ### Setup
 

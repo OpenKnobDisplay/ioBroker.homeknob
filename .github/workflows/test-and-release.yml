@@ -89,44 +89,32 @@ jobs:
           NOTES=$(awk -v v="### ${VERSION} " 'index($0, v) == 1 {on=1; next} on && /^### / {exit} on' README.md)
           gh release create "$TAG" "iobroker.homeknob-${VERSION}.tgz" --title "$TAG" --notes "${NOTES:-Version ${VERSION}}"
 
-# TODO: To enable automatic npm releases, set up trusted publishing in your npm account
-# See https://docs.npmjs.com/trusted-publishers for more details
-# Then uncomment the following block:
-
-#  # Deploys the final package to NPM
-#  deploy:
-#    needs: [check-and-lint, adapter-tests]
-#
-#    # Trigger this step only when a commit on any branch is tagged with a version number
-#    if: |
-#      contains(github.event.head_commit.message, '[skip ci]') == false &&
-#      github.event_name == 'push' &&
-#      startsWith(github.ref, 'refs/tags/v')
-#
-#    runs-on: ubuntu-latest
-#
-#    # Write permissions are required to create Github releases
-#    permissions:
-#      id-token: write
-#      contents: write
-#
-#    steps:
-#      - uses: ioBroker/testing-action-deploy@v1
-#        with:
-#          node-version: '22.x'
-#          # Uncomment the following line if your adapter cannot be installed using 'npm ci'
-#          # install-command: 'npm install'
-#          build: true
-#          github-token: ${{ secrets.GITHUB_TOKEN }}
-#
-#          # When using Sentry for error reporting, Sentry can be informed about new releases
-#          # To enable create a API-Token in Sentry (User settings, API keys)
-#          # Enter this token as a GitHub secret (with name SENTRY_AUTH_TOKEN) in the repository options
-#          # Then uncomment and customize the following block:
-#          # sentry: true
-#          # sentry-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
-#          # sentry-project: "iobroker-homeknob"
-#          # sentry-version-prefix: "iobroker.homeknob"
-#          # sentry-sourcemap-paths: "build/"
-#          # If your sentry project is linked to a GitHub repository, you can enable the following option
-#          # sentry-github-integration: true
+  # Publishes the same version on npm. Uses trusted publishing (OIDC, no token): on npmjs.com, package settings →
+  # Trusted publisher: organization OpenKnobDisplay, repository ioBroker.homeknob, workflow test-and-release.yml.
+  # See https://docs.npmjs.com/trusted-publishers
+  npm-publish:
+    needs: [check-and-lint, adapter-tests]
+    if: |
+      contains(github.event.head_commit.message, '[skip ci]') == false &&
+      github.event_name == 'push' &&
+      startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.x' # trusted publishing needs npm 11.5.1 or newer
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Build and publish
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          npm ci
+          npm run build
+          # Pre-releases (v1.2.3-beta.0) must not become "latest"
+          case "$TAG" in *-*) DIST_TAG=next ;; *) DIST_TAG=latest ;; esac
+          npm publish --tag "$DIST_TAG"
