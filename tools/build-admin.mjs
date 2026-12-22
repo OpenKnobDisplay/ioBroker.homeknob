@@ -61,7 +61,7 @@ const PROPS = {
 		true,
 		'number',
 	],
-	ct: [['Colour temperature', 'Farbtemperatur'], ['In Kelvin.', 'In Kelvin.'], true, 'number'],
+	ct: [['Colour temperature', 'Farbtemperatur'], ['In kelvin (K).', 'In Kelvin (K).'], true, 'number'],
 	position: [
 		['Position', 'Position'],
 		[
@@ -98,18 +98,18 @@ const PROPS = {
 	],
 	setpoint: [
 		['Target temperature', 'Solltemperatur'],
-		['°C. Range 5–30 °C unless set in expert mode.', '°C. Bereich 5–30 °C, im Expertenmodus änderbar.'],
+		['In °C. Range 5–30 °C unless set in expert mode.', 'In °C. Bereich 5–30 °C, im Expertenmodus änderbar.'],
 		true,
 		'number',
 	],
-	actual: [['Room temperature', 'Raumtemperatur'], ['°C, measured.', '°C, gemessen.'], false, 'number'],
+	actual: [['Room temperature', 'Raumtemperatur'], ['Measured, in °C.', 'Gemessen, in °C.'], false, 'number'],
 	mode: [
 		['Mode', 'Modus'],
 		['Text such as auto, manual, eco (optional).', 'Text wie auto, manual, eco (optional).'],
 		true,
 		'text',
 	],
-	humidity: [['Humidity', 'Luftfeuchte'], ['%.', '%.'], false, 'number'],
+	humidity: [['Humidity', 'Luftfeuchte'], ['In percent (%).', 'In Prozent (%).'], false, 'number'],
 	trigger: [
 		['Start', 'Auslösen'],
 		[
@@ -119,10 +119,10 @@ const PROPS = {
 		true,
 		'momentary',
 	],
-	temperature: [['Temperature', 'Temperatur'], ['°C.', '°C.'], false, 'number'],
+	temperature: [['Temperature', 'Temperatur'], ['In °C.', 'In °C.'], false, 'number'],
 	contact: [['Contact', 'Kontakt'], ['true = open.', 'true = offen.'], false, 'bool'],
 	motion: [['Motion', 'Bewegung'], ['true = motion.', 'true = Bewegung.'], false, 'bool'],
-	co2: [['CO₂', 'CO₂'], ['ppm.', 'ppm.'], false, 'number'],
+	co2: [['CO₂', 'CO₂'], ['In ppm.', 'In ppm.'], false, 'number'],
 	voc: [['VOC', 'VOC'], ['', ''], false, 'number'],
 	air_quality: [
 		['Air quality', 'Luftqualität'],
@@ -136,16 +136,41 @@ const PROPS = {
 		false,
 		'bool',
 	],
-	pv: [['Solar power', 'Solarleistung'], ['W.', 'W.'], false, 'number'],
-	load: [['Consumption', 'Verbrauch'], ['W.', 'W.'], false, 'number'],
-	grid: [['Grid', 'Netz'], ['W, + import, − export.', 'W, + Bezug, − Einspeisung.'], false, 'number'],
-	battery_power: [
-		['Storage power', 'Speicherleistung'],
-		['W, + charging, − discharging.', 'W, + Laden, − Entladen.'],
+	/* energy: power at this moment in W (protocol section 5); the knob shows kW from 1000 W on its own */
+	pv: [
+		['Solar power', 'Solarleistung'],
+		['Current power in watts (W), not kW.', 'Aktuelle Leistung in Watt (W), nicht kW.'],
 		false,
 		'number',
 	],
-	battery: [['Storage level', 'Speicherstand'], ['%.', '%.'], false, 'number'],
+	load: [
+		['Power consumption (now)', 'Aktueller Verbrauch'],
+		[
+			'Current power in watts (W), not a meter reading in kWh.',
+			'Aktuelle Leistung in Watt (W), kein Zählerstand in kWh.',
+		],
+		false,
+		'number',
+	],
+	grid: [
+		['Grid power', 'Netzleistung'],
+		[
+			'Current power in watts (W): positive = import, negative = export.',
+			'Aktuelle Leistung in Watt (W): positiv = Bezug, negativ = Einspeisung.',
+		],
+		false,
+		'number',
+	],
+	battery_power: [
+		['Storage power', 'Speicherleistung'],
+		[
+			'Current power in watts (W): positive = charging, negative = discharging.',
+			'Aktuelle Leistung in Watt (W): positiv = Laden, negativ = Entladen.',
+		],
+		false,
+		'number',
+	],
+	battery: [['Storage level', 'Speicherstand'], ['In percent (%).', 'In Prozent (%).'], false, 'number'],
 };
 
 const CONV = [
@@ -289,37 +314,50 @@ const rooms = {
 			'<p>In dieser Reihenfolge erscheinen die Räume auf dem Knob (nach links und rechts wischen). Wähle den ioBroker-Raum; ein eigener Name ist optional. Räume, die ein Gerät nutzt, kommen beim Speichern von selbst dazu.</p>',
 			'roomsText',
 		),
-		rooms: {
-			type: 'table',
+		/* the table is shown by our component, so rooms created meanwhile are in the picker (src-admin) */
+		_roomTable: {
+			type: 'custom',
+			url: 'custom/customComponents.js',
+			name: 'ConfigCustomHomeKnobSet/Components/RoomTable',
+			i18n: true,
 			xs: 12,
 			newLine: true,
-			showSecondAddAt: 8,
-			items: [
-				{
-					type: 'room',
-					attr: 'enum',
-					title: t('ioBroker room', 'ioBroker-Raum'),
-					width: '40%',
-					allowDeactivate: true,
+			data: {
+				items: {
+					rooms: {
+						type: 'table',
+						xs: 12,
+						newLine: true,
+						showSecondAddAt: 8,
+						items: [
+							{
+								type: 'room',
+								attr: 'enum',
+								title: t('ioBroker room', 'ioBroker-Raum'),
+								width: '40%',
+								allowDeactivate: true,
+							},
+							{
+								type: 'text',
+								attr: 'name',
+								title: t('Name on the knob (optional)', 'Name auf dem Knob (optional)'),
+								width: '30%',
+							},
+							{
+								type: 'select',
+								attr: 'icon',
+								title: t('Icon', 'Symbol'),
+								width: '25%',
+								default: 'house',
+								options: ROOM_ICONS.map(([v, e, en, de]) => ({
+									value: v,
+									label: t(`${e} ${en}`, `${e} ${de}`, `icon_${v}`),
+								})),
+							},
+						],
+					},
 				},
-				{
-					type: 'text',
-					attr: 'name',
-					title: t('Name on the knob (optional)', 'Name auf dem Knob (optional)'),
-					width: '30%',
-				},
-				{
-					type: 'select',
-					attr: 'icon',
-					title: t('Icon', 'Symbol'),
-					width: '25%',
-					default: 'house',
-					options: ROOM_ICONS.map(([v, e, en, de]) => ({
-						value: v,
-						label: t(`${e} ${en}`, `${e} ${de}`, `icon_${v}`),
-					})),
-				},
-			],
+			},
 		},
 	},
 };

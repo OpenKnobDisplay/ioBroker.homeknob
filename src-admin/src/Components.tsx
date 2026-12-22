@@ -1,3 +1,4 @@
 import DeviceEditor from './DeviceEditor';
+import RoomTable from './RoomTable';
 
-export default { DeviceEditor };
+export default { DeviceEditor, RoomTable };

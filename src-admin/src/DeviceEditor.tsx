@@ -44,6 +44,8 @@ import {
 	type ConfigItemPanel,
 } from '@iobroker/json-config';
 
+import { watchRooms } from './rooms';
+
 type Device = Record<string, unknown> & {
 	enabled?: boolean;
 	name?: string;
@@ -77,6 +79,7 @@ const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
 class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> {
 	private typingTimer: ReturnType<typeof setTimeout> | null = null;
+	private endWatch: (() => void) | null = null;
 
 	constructor(props: ConfigGenericProps) {
 		super(props);
@@ -96,18 +99,19 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 
 	async componentDidMount(): Promise<void> {
 		await super.componentDidMount();
-		try {
-			const enums = await this.props.oContext.socket.getEnums('rooms');
+		this.endWatch = watchRooms(this.props.oContext.socket, enums => {
+			if (!enums) {
+				return; /* without room names the list shows the ids */
+			}
 			const lang = I18n.getLanguage();
 			const roomNames: Record<string, string> = {};
-			for (const [id, obj] of Object.entries(enums || {})) {
+			for (const [id, obj] of Object.entries(enums)) {
 				const n = obj?.common?.name;
 				roomNames[id] = typeof n === 'string' ? n : (n?.[lang] ?? n?.en ?? id.split('.').pop() ?? id);
 			}
-			this.setState({ roomNames });
-		} catch {
-			/* without room names the list shows the ids */
-		}
+			/* new iteration: the room picker of the form reads its list only once */
+			this.setState(s => ({ roomNames, iteration: s.iteration + 1 }));
+		});
 	}
 
 	componentDidUpdate(prevProps: ConfigGenericProps): void {
@@ -124,6 +128,8 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 	}
 
 	componentWillUnmount(): void {
+		this.endWatch?.();
+		this.endWatch = null;
 		if (this.typingTimer) {
 			clearTimeout(this.typingTimer);
 			this.typingTimer = null;

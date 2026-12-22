@@ -153,7 +153,9 @@ Please refer to the [`dev-server` documentation](https://github.com/ioBroker/dev
 	### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.0.7 (2026-12-22)
+* (timo-g) rooms created in ioBroker appear in the room lists of the settings without reloading the admin page
+* (timo-g) device properties: units written out; the energy values are current power in watts
 * (timo-g) admin 8.3.5 or newer is required (the device page needs its libraries)
 
 ### 0.0.6 (2026-12-21)
