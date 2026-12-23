@@ -768,6 +768,12 @@ const C = {
 	],
 	'hk_unit no state': ['Filled in when a state is chosen.', 'Wird eingetragen, sobald ein Datenpunkt gewählt ist.'],
 	'hk_unit state missing': ['State not found in ioBroker.', 'Datenpunkt in ioBroker nicht gefunden.'],
+	hk_Preview: ['Preview with the current values', 'Vorschau mit den aktuellen Werten'],
+	'hk_Preview scene': ['Preview; tapping runs the scene', 'Vorschau; Antippen löst die Szene aus'],
+	'hk_Preview no state': [
+		'Preview: choose a state, then the knobs show the device',
+		'Vorschau: Datenpunkt wählen, dann zeigen die Knobs das Gerät',
+	],
 	hk_Duplicate: ['Duplicate', 'Duplizieren'],
 	'hk_Move up': ['Move up', 'Nach oben'],
 	'hk_Move down': ['Move down', 'Nach unten'],

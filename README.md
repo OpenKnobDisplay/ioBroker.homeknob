@@ -58,6 +58,9 @@ admin shows in the tab "Usage" of a state which HomeKnob device uses it, and war
 	### **WORK IN PROGRESS**
 -->
 
+### 0.0.11 (2026-12-23)
+* (timo-g) the settings show a preview of the selected device as the knob displays it, with the current values
+
 ### 0.0.10 (2026-12-22)
 * (timo-g) the firmware for the knob installs from the browser: [web flasher](https://openknobdisplay.github.io/HomeKnob/)
 * (timo-g) versions are published on npm by the release workflow (trusted publishing)

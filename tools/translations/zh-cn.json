@@ -166,5 +166,8 @@
 	"hk_%s devices without room": "%s 个设备没有房间：Knob 不显示它们。请为每个设备选择房间。",
 	"hk_Active": "启用（在 Knob 上显示）",
 	"hk_No devices yet": "还没有设备：请在上方从 ioBroker 对象添加，或使用 + 添加。",
-	"hk_Select a device": "请在左侧选择一个设备。"
+	"hk_Select a device": "请在左侧选择一个设备。",
+	"hk_Preview": "使用当前值的预览",
+	"hk_Preview scene": "预览；点按即可执行场景",
+	"hk_Preview no state": "预览：选择一个状态后，Knob 将显示该设备"
 }

@@ -46,6 +46,8 @@ import {
 	type ConfigItemPanel,
 } from '@iobroker/json-config';
 
+import { TYPE_COLORS } from '../../src/lib/preview';
+import DevicePreview from './DevicePreview';
 import { watchRooms } from './rooms';
 
 type Device = Record<string, unknown> & {
@@ -66,17 +68,17 @@ interface DeviceEditorState extends ConfigGenericState {
 	units: Record<string, string | null>;
 }
 
-/** Colours and icons of the device types, as on the knob */
+/** Colours of the device types as on the knob, and their icons in the list */
 const TYPES: Record<string, { color: string; Icon: typeof IconLight }> = {
-	light: { color: '#FFB347', Icon: IconLight },
-	switch: { color: '#4FD1C5', Icon: IconSwitch },
-	blind: { color: '#7AA2FF', Icon: IconBlind },
-	thermostat: { color: '#FF7043', Icon: IconThermostat },
-	scene: { color: '#B388FF', Icon: IconScene },
-	sensor: { color: '#66D19E', Icon: IconSensor },
-	energy: { color: '#FFD54F', Icon: IconEnergy },
-	gas: { color: '#F48FB1', Icon: IconGas },
-	water: { color: '#4FC3F7', Icon: IconWater },
+	light: { color: TYPE_COLORS.light, Icon: IconLight },
+	switch: { color: TYPE_COLORS.switch, Icon: IconSwitch },
+	blind: { color: TYPE_COLORS.blind, Icon: IconBlind },
+	thermostat: { color: TYPE_COLORS.thermostat, Icon: IconThermostat },
+	scene: { color: TYPE_COLORS.scene, Icon: IconScene },
+	sensor: { color: TYPE_COLORS.sensor, Icon: IconSensor },
+	energy: { color: TYPE_COLORS.energy, Icon: IconEnergy },
+	gas: { color: TYPE_COLORS.gas, Icon: IconGas },
+	water: { color: TYPE_COLORS.water, Icon: IconWater },
 };
 
 /** Fields for the unit of a state: `p_<property>_unitIn` belongs to the state in `p_<property>` */
@@ -451,7 +453,8 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 		const xs = it.xs ?? 12;
 		out.sm = xs;
 		out.md = it.sm ?? xs;
-		out.lg = it.md ?? it.sm ?? xs;
+		/* from this width on the preview stands next to the form */
+		out.lg = Math.min(12, Math.ceil((it.md ?? it.sm ?? xs) * 1.5));
 		out.xl = it.lg ?? it.md ?? it.sm ?? xs;
 		return out;
 	}
@@ -465,6 +468,40 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 			}
 		}
 		return shown;
+	}
+
+	/** Name of the room on the knobs: the own name from the list of rooms, else the one of ioBroker */
+	private knobRoom(dev: Device): string {
+		const id = dev.room || '';
+		const rooms = (this.props.data as { rooms?: unknown }).rooms;
+		const row = Array.isArray(rooms)
+			? (rooms as { enum?: string; name?: string }[]).find(r => id && r.enum === id)
+			: undefined;
+		return row?.name?.trim() || (id ? this.state.roomNames[id] || id.split('.').pop() || '' : '');
+	}
+
+	private renderPreview(): React.JSX.Element | null {
+		const dev = this.state.devices[this.state.selected];
+		return dev ? (
+			<Box
+				sx={{
+					flexShrink: 0,
+					order: { xs: 0, lg: 2 },
+					alignSelf: { xs: 'center', lg: 'flex-start' },
+					position: { lg: 'sticky' },
+					top: 8,
+					pt: 2,
+					pr: { lg: 2 },
+				}}
+			>
+				<DevicePreview
+					key={this.state.selected}
+					device={dev}
+					room={this.knobRoom(dev)}
+					socket={this.props.oContext.socket}
+				/>
+			</Box>
+		) : null;
 	}
 
 	private renderForm(): React.JSX.Element | null {
@@ -537,10 +574,13 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 				}}
 			>
 				{this.renderList()}
-				<Box sx={{ flexGrow: 1, minWidth: 0, px: 2, pb: 2 }}>
-					{this.renderForm() || (
-						<Typography sx={{ p: 2, opacity: 0.7 }}>{I18n.t('hk_Select a device')}</Typography>
-					)}
+				<Box sx={{ flexGrow: 1, minWidth: 0, display: 'flex', flexDirection: { xs: 'column', lg: 'row' } }}>
+					{this.renderPreview()}
+					<Box sx={{ flexGrow: 1, minWidth: 0, order: 1, px: 2, pb: 2 }}>
+						{this.renderForm() || (
+							<Typography sx={{ p: 2, opacity: 0.7 }}>{I18n.t('hk_Select a device')}</Typography>
+						)}
+					</Box>
 				</Box>
 			</Box>
 		);

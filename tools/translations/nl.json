@@ -166,5 +166,8 @@
 	"hk_%s devices without room": "%s apparaten zonder kamer: de Knobs tonen ze niet. Kies voor elk een kamer.",
 	"hk_Active": "Actief (zichtbaar op de Knobs)",
 	"hk_No devices yet": "Nog geen apparaten: voeg er hierboven een toe vanuit een ioBroker-object of met +.",
-	"hk_Select a device": "Kies links een apparaat."
+	"hk_Select a device": "Kies links een apparaat.",
+	"hk_Preview": "Voorbeeld met de huidige waarden",
+	"hk_Preview scene": "Voorbeeld; tikken start de scène",
+	"hk_Preview no state": "Voorbeeld: kies een datapunt, dan tonen de Knobs het apparaat"
 }

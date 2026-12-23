@@ -166,5 +166,8 @@
 	"hk_%s devices without room": "%s devices without a room: the knobs do not show them. Choose a room for each.",
 	"hk_Active": "Active (shown on the knobs)",
 	"hk_No devices yet": "No devices yet: add one above from an ioBroker object, or with +.",
-	"hk_Select a device": "Select a device on the left."
+	"hk_Select a device": "Select a device on the left.",
+	"hk_Preview": "Preview with the current values",
+	"hk_Preview scene": "Preview; tapping runs the scene",
+	"hk_Preview no state": "Preview: choose a state, then the knobs show the device"
 }

@@ -166,5 +166,8 @@
 	"hk_%s devices without room": "%s dispositivi senza stanza: i Knob non li mostrano. Scegli una stanza per ciascuno.",
 	"hk_Active": "Attivo (visibile sui Knob)",
 	"hk_No devices yet": "Ancora nessun dispositivo: aggiungine uno qui sopra da un oggetto ioBroker o con +.",
-	"hk_Select a device": "Seleziona un dispositivo a sinistra."
+	"hk_Select a device": "Seleziona un dispositivo a sinistra.",
+	"hk_Preview": "Anteprima con i valori attuali",
+	"hk_Preview scene": "Anteprima; un tocco avvia la scena",
+	"hk_Preview no state": "Anteprima: scegli uno stato e i Knob mostreranno il dispositivo"
 }

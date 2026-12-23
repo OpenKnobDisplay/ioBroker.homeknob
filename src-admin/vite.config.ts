@@ -5,6 +5,7 @@ import commonjs from 'vite-plugin-commonjs';
 import { federation } from '@module-federation/vite';
 import { moduleFederationShared } from '@iobroker/gui-components/modulefederation.admin.config';
 import pack from './package.json' with { type: 'json' };
+import { fileURLToPath } from 'node:url';
 import { componentFile, componentSet } from '../tools/component-name.mjs';
 
 export default {
@@ -21,6 +22,8 @@ export default {
 		react(),
 		commonjs(),
 	],
+	/* the preview shares src/lib with the adapter, see src/noCrypto.ts */
+	resolve: { alias: { 'node:crypto': fileURLToPath(new URL('./src/noCrypto.ts', import.meta.url)) } },
 	base: './',
 	build: {
 		target: 'chrome89',

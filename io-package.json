@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.10",
+		"version": "0.0.11",
 		"news": {
+			"0.0.11": {
+				"en": "preview of the selected device in the settings, as the knob shows it, with the current values",
+				"de": "Vorschau des gewählten Geräts in den Einstellungen, wie der Knob es zeigt, mit den aktuellen Werten",
+				"ru": "Предпросмотр выбранного устройства в настройках, как его показывает Knob, с текущими значениями",
+				"pt": "Pré-visualização do dispositivo selecionado nas definições, tal como o Knob o mostra, com os valores atuais",
+				"nl": "Voorbeeld van het gekozen apparaat in de instellingen, zoals de Knob het toont, met de huidige waarden",
+				"fr": "Aperçu de l'appareil sélectionné dans les paramètres, tel que le Knob l'affiche, avec les valeurs actuelles",
+				"it": "Anteprima del dispositivo selezionato nelle impostazioni, come lo mostra il Knob, con i valori attuali",
+				"es": "Vista previa del dispositivo seleccionado en los ajustes, tal como lo muestra el Knob, con los valores actuales",
+				"pl": "Podgląd wybranego urządzenia w ustawieniach, tak jak pokazuje je Knob, z bieżącymi wartościami",
+				"uk": "Попередній перегляд вибраного пристрою в налаштуваннях, як його показує Knob, з поточними значеннями",
+				"zh-cn": "在设置中预览所选设备，与 Knob 上的显示一致，并使用当前值"
+			},
 			"0.0.10": {
 				"en": "the firmware for the knob installs from the browser, documentation updated",
 				"de": "Die Firmware für den Knob lässt sich im Browser installieren, Dokumentation aktualisiert",
@@ -80,19 +93,6 @@
 				"pl": "Unikalny identyfikator serwera dla każdej instalacji, wydania na GitHubie z pakietem do instalacji",
 				"uk": "Унікальний ідентифікатор сервера для кожного встановлення, релізи на GitHub з пакетом для встановлення",
 				"zh-cn": "每个安装具有唯一的服务器标识，GitHub 发布包含可安装的软件包"
-			},
-			"0.0.4": {
-				"en": "pairing only with the code shown on the knob, warning for devices without a room, green as soon as the server runs",
-				"de": "Koppeln nur mit dem Code vom Knob, Warnung bei Geräten ohne Raum, grün sobald der Server läuft",
-				"ru": "Сопряжение только с кодом, показанным на Knob, предупреждение для устройств без комнаты, зелёный статус сразу после запуска сервера",
-				"pt": "Emparelhamento apenas com o código mostrado no Knob, aviso para dispositivos sem divisão, verde assim que o servidor funciona",
-				"nl": "Koppelen alleen met de code op de Knob, waarschuwing bij apparaten zonder kamer, groen zodra de server draait",
-				"fr": "Association uniquement avec le code affiché sur le Knob, avertissement pour les appareils sans pièce, vert dès que le serveur fonctionne",
-				"it": "Associazione solo con il codice mostrato sul Knob, avviso per i dispositivi senza stanza, verde appena il server è attivo",
-				"es": "Emparejamiento solo con el código mostrado en el Knob, aviso para dispositivos sin habitación, verde en cuanto funciona el servidor",
-				"pl": "Parowanie tylko z kodem widocznym na urządzeniu Knob, ostrzeżenie o urządzeniach bez pomieszczenia, zielony status po uruchomieniu serwera",
-				"uk": "Спарювання лише з кодом, показаним на Knob, попередження для пристроїв без кімнати, зелений статус одразу після запуску сервера",
-				"zh-cn": "仅可使用 Knob 上显示的代码配对，对没有房间的设备发出警告，服务器运行后即显示绿色"
 			}
 		},
 		"titleLang": {
