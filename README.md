@@ -23,7 +23,7 @@ lights, blinds, thermostats, scenes and sensors.
   (mDNS `_homeknob._tcp`), so the knobs find it on their own. Protocol: [doc/protocol.md](doc/protocol.md).
 - Any number of knobs connect. All show the same rooms, devices and favourites and stay in sync; each knob
   chooses its room, scripts can switch it.
-- A new knob shows a six-digit code; type it in the settings (tab Test) to pair it.
+- A new knob shows a six-digit code; type it in the settings (tab Knobs) to pair it.
 
 ### Installation
 
@@ -39,7 +39,7 @@ Then add an instance in admin. The same command installs updates.
 
 ### Setup
 
-The settings guide you: Start → Import (from yahka, if installed) → Rooms → Devices → Network → Test.
+The settings guide you: Start → Import (from yahka, if installed) → Rooms → Devices → Knobs. The tab Network usually needs no change.
 Add a device from any ioBroker object: the adapter suggests type, room and states, you check them.
 
 **Documentation:** [settings, device types and properties](doc/settings.md) ·
@@ -58,8 +58,14 @@ admin shows in the tab "Usage" of a state which HomeKnob device uses it, and war
 	### **WORK IN PROGRESS**
 -->
 
-### 0.0.12 (2026-12-23)
+### 0.0.13 (2026-12-23)
 * (timo-g) the settings show a preview of the selected device as the knob displays it, with the current values
+* (timo-g) the tab "Knobs" replaces "Test": all knobs with connection, room, battery, Wi-Fi and firmware, updated live; a new knob shows up there and is connected with its code
+* (timo-g) settings: readable texts, less text above the device list, the tab Network moved to the end; the checkbox of the selected device is visible
+* (timo-g) scenes of the scenes adapter are recognised when adding a device
+* (timo-g) the adapter always announces itself in the network; without that the knobs could not find it, so the option is gone
+* (timo-g) fixed: with a certain address instead of "all" in the tab Network the adapter could crash when announcing itself
+* (timo-g) the message `status` answers with an object instead of HTML
 
 ### 0.0.10 (2026-12-22)
 * (timo-g) the firmware for the knob installs from the browser: [web flasher](https://openknobdisplay.github.io/HomeKnob/)

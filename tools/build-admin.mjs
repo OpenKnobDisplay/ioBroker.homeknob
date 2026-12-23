@@ -263,7 +263,16 @@ const ROOM_ICONS = [
 
 const hiddenUnlessType = types => `!${JSON.stringify(types)}.includes(data.type)`;
 const typesOfKey = key => Object.keys(TYPES).filter(ty => TYPES[ty].includes(key));
-const html = (en, de, key) => ({ type: 'staticText', text: t(en, de, key), format: 'html', xs: 12, newLine: true });
+/* explanations in the size and font of the other texts of admin */
+const TEXT_STYLE = { fontSize: 14, fontFamily: 'inherit', lineHeight: 1.5 };
+const html = (en, de, key) => ({
+	type: 'staticText',
+	text: t(en, de, key),
+	format: 'html',
+	style: TEXT_STYLE,
+	xs: 12,
+	newLine: true,
+});
 
 /* ------------------------------------------------------------------ tabs */
 
@@ -278,8 +287,8 @@ const welcome = {
 			'welcomeText',
 		),
 		_wSteps: html(
-			'<h3>Setup in five steps</h3><ol><li><b>Import</b> – take over your devices from yahka (only shown if yahka is installed).</li><li><b>Rooms</b> – pick your ioBroker rooms and give each an icon.</li><li><b>Devices</b> – add a device from an ioBroker object; the adapter suggests its type and states. Check and complete them.</li><li><b>Network</b> – address and port; the knobs find the adapter on their own.</li><li><b>Test</b> – switch the knob on, confirm the code on its screen. Done.</li></ol><p>Save after each step; nothing is written to your devices until a paired knob sends a command.</p>',
-			'<h3>Einrichtung in fünf Schritten</h3><ol><li><b>Import</b> – Geräte aus yahka übernehmen (nur sichtbar, wenn yahka installiert ist).</li><li><b>Räume</b> – deine ioBroker-Räume wählen und jedem ein Symbol geben.</li><li><b>Geräte</b> – ein Gerät aus einem ioBroker-Objekt anlegen; der Adapter schlägt Typ und Datenpunkte vor. Prüfen und ergänzen.</li><li><b>Netzwerk</b> – Adresse und Port; die Knobs finden den Adapter selbst.</li><li><b>Test</b> – Knob einschalten, den Code auf seinem Display bestätigen. Fertig.</li></ol><p>Nach jedem Schritt speichern. An deine Geräte wird erst etwas geschrieben, wenn ein gekoppelter Knob einen Befehl schickt.</p>',
+			'<h3>Setup in four steps</h3><ol><li><b>Import</b> – take over your devices from yahka (only shown if yahka is installed).</li><li><b>Rooms</b> – pick your ioBroker rooms and give each an icon.</li><li><b>Devices</b> – add a device from an ioBroker object; the adapter suggests its type and states. Check and complete them.</li><li><b>Knobs</b> – switch the knob on and type in the code from its screen. Done.</li></ol><p>Save after each step; nothing is written to your devices until a paired knob sends a command.</p>',
+			'<h3>Einrichtung in vier Schritten</h3><ol><li><b>Import</b> – Geräte aus yahka übernehmen (nur sichtbar, wenn yahka installiert ist).</li><li><b>Räume</b> – deine ioBroker-Räume wählen und jedem ein Symbol geben.</li><li><b>Geräte</b> – ein Gerät aus einem ioBroker-Objekt anlegen; der Adapter schlägt Typ und Datenpunkte vor. Prüfen und ergänzen.</li><li><b>Knobs</b> – Knob einschalten und den Code von seinem Display eintippen. Fertig.</li></ol><p>Nach jedem Schritt speichern. An deine Geräte wird erst etwas geschrieben, wenn ein gekoppelter Knob einen Befehl schickt.</p>',
 			'welcomeSteps',
 		),
 		_wDoc: {
@@ -455,15 +464,15 @@ for (const [ty, [en, de]] of Object.entries(TYPE_HELP)) {
 	devItems[`_type_${ty}`] = {
 		type: 'staticText',
 		text: t(
-			`<b>Properties</b> · ${en}. Every property this type knows is listed below: pick a state for each one you use, leave the others empty. Other properties come with another type.`,
-			`<b>Eigenschaften</b> · ${de}. Unten stehen alle Eigenschaften, die dieser Typ kennt: Für jede, die du nutzt, einen Datenpunkt wählen, die anderen leer lassen. Andere Eigenschaften gibt es mit einem anderen Typ.`,
+			`<b>Properties</b> · ${en}. Pick a state for each property you use, leave the others empty.`,
+			`<b>Eigenschaften</b> · ${de}. Für jede genutzte Eigenschaft einen Datenpunkt wählen, die anderen leer lassen.`,
 			`typeHelp_${ty}`,
 		),
 		format: 'html',
 		hidden: `data.type !== '${ty}'`,
 		xs: 12,
 		newLine: true,
-		style: { opacity: 0.8 },
+		style: { ...TEXT_STYLE, opacity: 0.8 },
 	};
 }
 for (const [key, [[en, de], [hEn, hDe], writable, kind]] of Object.entries(PROPS)) {
@@ -471,7 +480,7 @@ for (const [key, [[en, de], [hEn, hDe], writable, kind]] of Object.entries(PROPS
 	const hidden = hiddenUnlessType(types);
 	const label = t(en, de, `prop_${key}`);
 	const help = hEn ? t(hEn, hDe, `propHelp_${key}`) : undefined;
-	devItems[`_div_${key}`] = { type: 'divider', hidden, height: 1 };
+	devItems[`_div_${key}`] = { type: 'divider', hidden, height: '1px' };
 	devItems[`p_${key}`] = {
 		type: 'objectId',
 		label,
@@ -484,7 +493,7 @@ for (const [key, [[en, de], [hEn, hDe], writable, kind]] of Object.entries(PROPS
 	if (writable && kind !== 'momentary') {
 		devItems[`p_${key}_w`] = {
 			type: 'objectId',
-			label: t('State for commands (optional)', 'Datenpunkt für Befehle (optional)'),
+			label: t('Commands to (optional)', 'Befehle an (optional)'),
 			help: t(
 				'Only if commands go to another state, for example a target value',
 				'Nur wenn Befehle an einen anderen Datenpunkt gehen, z. B. einen Sollwert',
@@ -592,10 +601,9 @@ const devices = {
 	type: 'panel',
 	label: t('Devices', 'Geräte'),
 	items: {
-		_dHead: { type: 'header', text: t('Add a device', 'Gerät hinzufügen'), size: 4 },
 		_dText: html(
-			'<p>Choose an ioBroker device, channel or state. The adapter looks at its states and suggests type, name, room and properties. You can change everything afterwards.</p>',
-			'<p>Wähle ein ioBroker-Gerät, einen Kanal oder einen Datenpunkt. Der Adapter sieht sich die Datenpunkte an und schlägt Typ, Name, Raum und Eigenschaften vor. Danach lässt sich alles ändern.</p>',
+			'<p>Choose an ioBroker device, channel or state: the adapter suggests type, name, room and properties. The order of the list is the order on the knob.</p>',
+			'<p>Wähle ein ioBroker-Gerät, einen Kanal oder einen Datenpunkt: Der Adapter schlägt Typ, Name, Raum und Eigenschaften vor. Die Reihenfolge der Liste ist die Reihenfolge auf dem Knob.</p>',
 			'addText',
 		),
 		wizardObj: {
@@ -620,12 +628,6 @@ const devices = {
 			xs: 12,
 			md: 4,
 		},
-		_dHead2: { type: 'header', text: t('Your devices', 'Deine Geräte'), size: 4, newLine: true },
-		_dText2: html(
-			'<p>Pick a device on the left to see its properties on the right. Only the properties of its type are shown; empty ones are not used. Order = order on the knob.</p>',
-			'<p>Links ein Gerät wählen, rechts stehen seine Eigenschaften. Es erscheinen nur die Eigenschaften seines Typs; leere werden nicht genutzt. Reihenfolge = Reihenfolge auf dem Knob.</p>',
-			'devicesText',
-		),
 		/* device list on the left, the selected device on the right (src-admin, built into admin/custom) */
 		devices: {
 			type: 'custom',
@@ -649,8 +651,8 @@ const network = {
 	label: t('Network', 'Netzwerk'),
 	items: {
 		_nText: html(
-			'<p>The knobs connect to this address and port. With "Announce in the network" they find the adapter on their own (mDNS, like printers do); otherwise enter the address on the knob.</p>',
-			'<p>Die Knobs verbinden sich mit dieser Adresse und diesem Port. Mit „Im Netzwerk ankündigen“ finden sie den Adapter selbst (mDNS, wie bei Druckern); sonst die Adresse am Knob eintragen.</p>',
+			'<p>The knobs find the adapter on their own (mDNS, like printers do). Knobs and ioBroker have to be in the same network; if ioBroker runs in Docker, the container needs the network mode "host". Usually nothing has to be changed here.</p>',
+			'<p>Die Knobs finden den Adapter von selbst (mDNS, wie bei Druckern). Knobs und ioBroker müssen dafür im selben Netzwerk sein; läuft ioBroker in Docker, braucht der Container den Netzwerkmodus „host“. Normalerweise muss hier nichts geändert werden.</p>',
 			'networkText',
 		),
 		bind: {
@@ -664,74 +666,41 @@ const network = {
 			newLine: true,
 		},
 		port: { type: 'port', label: t('Port', 'Port'), min: 1, xs: 12, sm: 6, md: 2 },
-		mdns: {
-			type: 'checkbox',
-			label: t('Announce in the network (mDNS)', 'Im Netzwerk ankündigen (mDNS)'),
-			xs: 12,
-			md: 6,
-			newLine: true,
-		},
 	},
 };
 
-const test = {
+/* the knobs with their state, and pairing (src-admin) */
+const knobs = {
 	type: 'panel',
-	label: t('Test', 'Test'),
+	label: t('Knobs', 'Knobs'),
 	items: {
-		_tText: html(
-			'<p>Shows the state of the saved and running settings. Switch a knob on: it finds the adapter and shows a six-digit code. Type this code below and confirm. Only the knob with this code is paired.</p>',
-			'<p>Zeigt den Zustand der gespeicherten, laufenden Einstellungen. Schalte einen Knob ein: Er findet den Adapter und zeigt einen sechsstelligen Code. Tippe diesen Code unten ein und bestätige. Gekoppelt wird nur der Knob mit diesem Code.</p>',
-			'testText',
+		_kText: html(
+			'<p>All knobs at a glance. The page updates itself.</p>',
+			'<p>Alle Knobs auf einen Blick. Die Seite aktualisiert sich von selbst.</p>',
+			'knobsText',
 		),
-		_status: { type: 'textSendTo', command: 'status', container: 'html', xs: 12, newLine: true },
-		pairCode: {
-			type: 'text',
-			label: t('Code on the knob', 'Code auf dem Knob'),
-			help: t('Six digits, as shown on the knob', 'Sechs Ziffern, wie sie der Knob zeigt'),
-			maxLength: 7,
-			xs: 12,
-			sm: 6,
-			md: 3,
-			newLine: true,
-		},
-		_approve: {
-			type: 'sendTo',
-			command: 'approve',
-			label: t('Confirm pairing', 'Koppeln bestätigen'),
-			jsonData: '{"code":"${data.pairCode}"}',
-			useNative: true,
-			showProcess: true,
-			variant: 'contained',
-			icon: 'auth',
-			disabled: '!/^\\s*\\d{3}\\s?\\d{3}\\s*$/.test(data.pairCode || "")',
-			xs: 12,
-			sm: 6,
-			md: 3,
-		},
-		_tAlive: {
-			type: 'infoBox',
-			text: t(
-				'The adapter is not running: start the instance, then open this tab again.',
-				'Der Adapter läuft nicht: Instanz starten, dann diesen Reiter neu öffnen.',
-			),
-			boxType: 'warning',
-			closeable: false,
-			hidden: '_alive',
+		_knobs: {
+			type: 'custom',
+			url: `custom/${componentFile}`,
+			name: `${componentSet}/Components/KnobOverview`,
+			i18n: true,
 			xs: 12,
 			newLine: true,
 		},
-		_tDone: html(
-			'<h3>Done?</h3><p>Save and close. The knob now shows your rooms; turn the ring to choose a device, tap to open it.</p>',
-			'<h3>Fertig?</h3><p>Speichern und schließen. Der Knob zeigt jetzt deine Räume; Ring drehen, um ein Gerät zu wählen, tippen, um es zu öffnen.</p>',
-			'doneText',
-		),
 	},
 };
 
 const config = {
 	i18n: true,
 	type: 'tabs',
-	items: { _welcome: welcome, _import: importTab, _rooms: rooms, _devices: devices, _network: network, _test: test },
+	items: {
+		_welcome: welcome,
+		_import: importTab,
+		_rooms: rooms,
+		_devices: devices,
+		_knobs: knobs,
+		_network: network,
+	},
 };
 
 /**
@@ -751,7 +720,7 @@ for (const tab of Object.values(config.items)) {
 
 /* texts of the admin component (src-admin), loaded by admin from admin/custom/i18n */
 const C = {
-	'hk_%s devices': ['%s devices', '%s Geräte'],
+	'hk_%s devices': ['Devices: %s', 'Geräte: %s'],
 	'hk_New device': ['New device', 'Neues Gerät'],
 	'hk_unit from object': ['Taken from the ioBroker object.', 'Aus dem ioBroker-Objekt übernommen.'],
 	'hk_unit missing': [
@@ -783,13 +752,69 @@ const C = {
 	'hk_no room': ['no room – not on the knobs', 'kein Raum – nicht auf den Knobs'],
 	'hk_no room, favourite': ['no room – only as a favourite', 'kein Raum – nur als Favorit'],
 	'hk_%s devices without room': [
-		'%s devices without a room: the knobs do not show them. Choose a room for each.',
-		'%s Geräte ohne Raum: Die Knobs zeigen sie nicht. Bitte jeweils einen Raum wählen.',
+		'Without a room: %s. The knobs do not show these devices; please choose a room.',
+		'Ohne Raum: %s. Diese Geräte zeigen die Knobs nicht; bitte einen Raum wählen.',
 	],
 	hk_Active: ['Active (shown on the knobs)', 'Aktiv (auf den Knobs zu sehen)'],
 	'hk_No devices yet': [
 		'No devices yet: add one above from an ioBroker object, or with +.',
 		'Noch keine Geräte: oben aus einem ioBroker-Objekt hinzufügen oder mit +.',
+	],
+	/* tab Knobs */
+	hk_Connected: ['Connected', 'Verbunden'],
+	'hk_Not connected': ['Not connected', 'Nicht verbunden'],
+	'hk_Waits for its code': ['Waits for its code', 'Wartet auf den Code'],
+	hk_Blocked: ['Blocked', 'Gesperrt'],
+	'hk_signal good': ['good', 'gut'],
+	'hk_signal medium': ['medium', 'mittel'],
+	'hk_signal weak': ['weak', 'schwach'],
+	hk_Overview: ['Overview', 'Übersicht'],
+	hk_Shows: ['Shows', 'Zeigt'],
+	'hk_Last connected': ['Last connected', 'Zuletzt verbunden'],
+	hk_Battery: ['Battery', 'Akku'],
+	hk_charging: ['charging', 'lädt'],
+	'hk_Wi-Fi': ['Wi-Fi', 'WLAN'],
+	hk_Firmware: ['Firmware', 'Firmware'],
+	'hk_A new knob wants to connect': ['A new knob wants to connect', 'Ein neuer Knob möchte sich verbinden'],
+	'hk_Type the code': [
+		'Type the six-digit code shown on its screen.',
+		'Tippe den sechsstelligen Code ein, den er auf dem Display zeigt.',
+	],
+	'hk_Code on the knob': ['Code on the knob', 'Code auf dem Knob'],
+	hk_Pair: ['Connect', 'Verbinden'],
+	'hk_Wrong code': [
+		'No knob shows this code. Please compare it with the screen.',
+		'Kein Knob zeigt diesen Code. Bitte mit dem Display vergleichen.',
+	],
+	'hk_%s is paired': ['%s is connected and now shows your rooms.', '%s ist verbunden und zeigt jetzt deine Räume.'],
+	'hk_Add another knob': [
+		'Another knob? Just switch it on: it finds the adapter and appears here.',
+		'Noch ein Knob? Einfach einschalten: Er findet den Adapter und erscheint hier.',
+	],
+	'hk_No knob yet': [
+		'No knob yet. Switch a knob on in the same network: it finds the adapter and appears here.',
+		'Noch kein Knob. Schalte einen Knob im selben Netzwerk ein: Er findet den Adapter und erscheint hier.',
+	],
+	'hk_Adapter not running': [
+		'The adapter is not running. Start the instance; the knobs then appear here.',
+		'Der Adapter läuft nicht. Starte die Instanz, dann erscheinen hier die Knobs.',
+	],
+	'hk_Port %s not available': [
+		'The adapter cannot use port %s. Another program may be using it; choose another port in the tab Network.',
+		'Der Adapter kann den Port %s nicht nutzen. Vielleicht belegt ihn ein anderes Programm; wähle im Reiter Netzwerk einen anderen.',
+	],
+	'hk_Not announced': [
+		'The adapter cannot announce itself in the network, so knobs do not find it. The log shows the reason.',
+		'Der Adapter kann sich im Netzwerk nicht ankündigen, deshalb finden ihn die Knobs nicht. Der Grund steht im Protokoll.',
+	],
+	'hk_Not on the knobs: %s': [
+		'Not on the knobs, as they have no room: %s',
+		'Ohne Raum und deshalb nicht auf den Knobs: %s',
+	],
+	'hk_Check the settings': ['Please check these settings:', 'Bitte diese Einstellungen prüfen:'],
+	'hk_%s devices in %s rooms': [
+		'Saved settings – devices: %s, rooms: %s',
+		'Gespeicherte Einstellungen – Geräte: %s, Räume: %s',
 	],
 	'hk_Select a device': ['Select a device on the left.', 'Links ein Gerät wählen.'],
 };
@@ -828,7 +853,9 @@ for (const [dir, texts] of [
 	for (const lang of LANGS) {
 		const out = {};
 		for (const [key, [en, de]] of Object.entries(texts)) {
-			out[key] = lang === 'en' ? en : lang === 'de' ? de : byLang[lang][key];
+			const text = lang === 'en' ? en : lang === 'de' ? de : byLang[lang][key];
+			/* the browser's paragraphs have wide gaps above and below */
+			out[key] = text.replaceAll('<p>', '<p style="margin:0 0 8px">');
 		}
 		writeFileSync(join(ROOT, dir, `${lang}.json`), `${JSON.stringify(out, null, '\t')}\n`);
 	}

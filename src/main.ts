@@ -22,6 +22,7 @@ import {
 	rowFromDevice,
 	toMapping,
 } from './lib/settings';
+import type { KnobStatus, Status } from './lib/status';
 import { usagesOf } from './lib/usages';
 import { importYahka, roomFromEnums } from './lib/yahkaImport';
 
@@ -121,9 +122,8 @@ class Homeknob extends utils.Adapter {
 			this.log.error(`cannot listen on ${bind}:${port}: ${(e as Error).message}`);
 			return;
 		}
-		if (this.config.mdns !== false) {
-			this.announce(port, bind);
-		}
+		/* always: the address cannot be entered on the knob, without the announcement it finds no adapter */
+		this.announce(port, bind);
 	}
 
 	/**
@@ -134,10 +134,19 @@ class Homeknob extends utils.Adapter {
 	 */
 	private announce(port: number, bind: string): void {
 		try {
-			/* the options go on to multicast-dns, which knows `interface` */
-			const opts = (bind !== '0.0.0.0' ? { interface: bind } : {}) as ConstructorParameters<typeof Bonjour>[0];
+			/* The options go on to multicast-dns, which knows `interface` and `bind`: with the interface alone it would
+			   open port 5353 on that address only, which fails or misses the multicast questions of the knobs. */
+			const opts = (bind !== '0.0.0.0' ? { interface: bind, bind: '0.0.0.0' } : {}) as ConstructorParameters<
+				typeof Bonjour
+			>[0];
 			this.bonjour = new Bonjour(opts, (err: unknown) => {
 				this.log.warn(`mDNS: ${err instanceof Error ? err.message : String(err)}`);
+			});
+			/* port 5353 not available: bonjour-service does not listen for this, it would end the adapter */
+			const { mdns } = (this.bonjour as unknown as { server: { mdns: NodeJS.EventEmitter } }).server;
+			mdns.on('error', (err: Error) => {
+				this.mdnsService = undefined;
+				this.log.warn(`mDNS not available, knobs do not find the adapter: ${err.message}`);
 			});
 			this.mdnsService = this.bonjour.publish({
 				name: `HomeKnob ${this.namespace}`,
@@ -146,7 +155,7 @@ class Homeknob extends utils.Adapter {
 				txt: { v: String(PROTOCOL_VERSION), path: WS_PATH, id: this.serverId },
 			});
 			this.mdnsService.on('error', (err: Error) => this.log.warn(`mDNS: ${err.message}`));
-			this.log.info('announced in the network (mDNS), knobs find the adapter on their own');
+			this.log.info('announcing the adapter in the network (mDNS), knobs find it on their own');
 		} catch (e) {
 			this.log.warn(`mDNS not available: ${(e as Error).message}`);
 		}
@@ -247,7 +256,7 @@ class Homeknob extends utils.Adapter {
 					await this.setState(`knobs.${id}.firmware`, fw, true);
 				}
 				this.log.info(
-					`knob ${id} asks to be paired, code ${code} on its screen; type the code in the tab Test or write it to ${this.namespace}.knobs.${id}.approve`,
+					`knob ${id} asks to be paired, code ${code} on its screen; type the code in the tab Knobs or write it to ${this.namespace}.knobs.${id}.approve`,
 				);
 			},
 			getLayout: () => this.mapper.layout,
@@ -371,7 +380,7 @@ class Homeknob extends utils.Adapter {
 	 * - `getStateUsages` `{ ids, lang }`: where the settings use states, shown by admin
 	 * - `importYahka` `{ instance, replace, rooms, devices }`: devices of a yahka instance added to the form data
 	 * - `addDevice` `{ obj, rooms, devices }`: device suggested for an ioBroker object, added to the form data
-	 * - `status`: HTML with the state of the server and the knobs
+	 * - `status`: state of the server and the knobs, shown in the tab Knobs
 	 * - `approve` `{ code }`: confirms pairing of the knob that shows this code
 	 * Answers with `native` are put into the form by the admin page; saving applies them.
 	 *
@@ -395,7 +404,7 @@ class Homeknob extends utils.Adapter {
 				case 'addDevice':
 					return this.addDevice(obj.message);
 				case 'status':
-					return this.statusHtml();
+					return this.status();
 				case 'approve':
 					return this.approveCode(obj.message);
 				default:
@@ -499,8 +508,10 @@ class Homeknob extends utils.Adapter {
 					unit: c.unit,
 				};
 			});
+		/* a scene of the scenes adapter stands for itself: its siblings are other scenes */
+		const isScene = root.type === 'state' && root.common.role === 'scene.state';
 		/* a single state: look at its siblings too (for example the LEVEL next to a chosen STATE) */
-		if (root.type === 'state') {
+		if (root.type === 'state' && !isScene) {
 			const parent = id.split('.').slice(0, -1).join('.');
 			const sib = await this.getForeignObjectsAsync(`${parent}.*`, 'state');
 			for (const o of Object.values(sib)) {
@@ -519,7 +530,7 @@ class Homeknob extends utils.Adapter {
 			}
 		}
 		const name = nameOf(
-			root.type === 'state'
+			root.type === 'state' && !isScene
 				? ((await this.getForeignObjectAsync(id.split('.').slice(0, -1).join('.'))) ?? root)
 				: root,
 			lang,
@@ -548,39 +559,50 @@ class Homeknob extends utils.Adapter {
 		};
 	}
 
-	/** State of the server and the knobs, as HTML for the admin page. */
-	private async statusHtml(): Promise<string> {
-		const esc = (x: string): string => x.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-		const lines: string[] = [];
-		const ok = (b: boolean): string => (b ? '✅' : '⚠️');
-		lines.push(`${ok(!!this.listening)} Server: ${this.listening ? esc(this.listening) : 'not running'}`);
-		lines.push(`${ok(!!this.mdnsService)} mDNS: ${this.mdnsService ? `_${MDNS_TYPE}._tcp` : 'off'}`);
-		const l = this.mapper.layout;
-		lines.push(`${ok(l.devices.length > 0)} ${l.devices.length} devices in ${l.rooms.length} rooms`);
-		const homeless = this.devicesWithoutRoom();
-		if (homeless.length) {
-			lines.push(
-				`⚠️ ${homeless.length} devices without a room are not shown on the knobs: ${esc(homeless.join(', '))}`,
-			);
-		}
-		for (const w of this.mapper.warnings) {
-			lines.push(`⚠️ ${esc(w)}`);
-		}
+	/** State of the server and the knobs, for the admin page and for scripts. */
+	private async status(): Promise<Status> {
+		const layout = this.mapper.layout;
 		const online = new Set(this.server?.onlineKnobs() ?? []);
-		const pending = this.server?.pendingKnobs() ?? [];
-		const knobs = await this.getDevicesAsync();
-		lines.push('');
-		if (!knobs.length && !pending.length) {
-			lines.push('No knob has connected yet.');
-		}
-		for (const k of knobs) {
-			const id = k._id.split('.').pop() ?? '';
-			const name = typeof k.common.name === 'string' ? k.common.name : id;
-			const p = pending.find(x => x.id === id);
-			const st = p ? `waits for pairing, code <b>${esc(p.code)}</b>` : online.has(id) ? 'connected' : 'offline';
-			lines.push(`${p ? '🔑' : online.has(id) ? '🟢' : '⚪'} ${esc(name)} (${esc(id)}): ${st}`);
-		}
-		return `<div style="line-height:1.7">${lines.join('<br>')}</div>`;
+		const pending = new Set((this.server?.pendingKnobs() ?? []).map(x => x.id));
+		const states = await this.getStatesAsync('knobs.*');
+		const knobs = (await this.getDevicesAsync()).map((obj): KnobStatus => {
+			const id = obj._id.split('.').pop() ?? '';
+			const st = (key: string): ioBroker.State | null | undefined =>
+				states[`${this.namespace}.knobs.${id}.${key}`];
+			const num = (key: string): number | null => {
+				const v = st(key)?.val;
+				return typeof v === 'number' ? v : null;
+			};
+			const room = st('room')?.val;
+			return {
+				id,
+				name: typeof obj.common.name === 'string' ? obj.common.name : defaultName(id),
+				state: pending.has(id)
+					? 'pairing'
+					: online.has(id)
+						? 'online'
+						: obj.native.blocked === true
+							? 'blocked'
+							: 'offline',
+				/* no room: the knob shows its overview of the favourites */
+				room: layout.rooms.find(x => x.id === room)?.name ?? '',
+				battery: num('battery'),
+				charging: st('charging')?.val === true,
+				rssi: num('rssi'),
+				firmware: String(st('firmware')?.val ?? ''),
+				since: st('online')?.lc ?? null,
+			};
+		});
+		return {
+			listening: !!this.listening,
+			announced: !!this.mdnsService,
+			port: Number(this.config.port) || DEFAULT_PORT,
+			devices: layout.devices.length,
+			rooms: layout.rooms.length,
+			withoutRoom: this.devicesWithoutRoom(),
+			warnings: this.mapper.warnings,
+			knobs,
+		};
 	}
 
 	/**
@@ -602,7 +624,7 @@ class Homeknob extends utils.Adapter {
 			return { error: 'No knob waits for pairing with this code' };
 		}
 		this.log.info(`knob ${p.id} paired in the admin`);
-		return { result: `Paired: ${name}`, native: { pairCode: '' } };
+		return { result: `Paired: ${name}`, id: p.id, name };
 	}
 
 	/**

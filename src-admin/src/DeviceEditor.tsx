@@ -426,6 +426,7 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 										checked={dev.enabled !== false}
 										onClick={e => e.stopPropagation()}
 										onChange={this.toggle(i)}
+										sx={i === selected ? { '&, &.Mui-checked': { color: 'inherit' } } : undefined}
 									/>
 								</Tooltip>
 							</ListItemButton>

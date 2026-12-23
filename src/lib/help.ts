@@ -20,7 +20,8 @@ To switch a device, write its own states: this adapter only shows them on the kn
 
 Commands (sendTo homeknob.0):
 - help {}: this text; answer {help, commands}
-- status {}: server, devices without a room, warnings, and every knob with connected/offline; answer is one HTML string
+- status {}: {listening, announced, port, devices, rooms, withoutRoom, warnings, knobs: [{id, name, state, room,
+  battery, charging, rssi, firmware, since}]}; state = online, offline, pairing (waits for its code) or blocked
 - getStateUsages {ids?: string[], lang?}: where the settings use states and rooms; without ids all of them;
   answer {version: 1, usages: [{id, access, where, link, active?}]}
 - approve {code}: pairs the knob that shows this six-digit code (string) on its screen; answer {result} or {error}
@@ -34,5 +35,5 @@ States (homeknob.0.*):
 How to talk to the user:
 - The name of a knob is common.name of the object knobs.<id>; show names, not ids.
 - approve gives a knob control over the devices: call it only when the user asks for it and reads the code from the
-  screen of the knob. Never take the code from the state pairingCode or from status.
+  screen of the knob. Never take the code from the state pairingCode.
 - Showing a room wakes the display: do it only on the user's request.`;

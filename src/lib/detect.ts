@@ -45,6 +45,7 @@ const ROLES: Array<[RegExp, string]> = [
 	[/^value\.(power\.consumption|energy(\.(consumed|import|active))?)$/, 'energy_total'],
 	[/^switch(\.power)?$/, 'on'],
 	[/^button(\.press)?$/, 'trigger'],
+	[/^scene\.state$/, 'trigger'],
 ];
 
 const NAMES: Array<[RegExp, string]> = [

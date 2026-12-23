@@ -107,7 +107,7 @@ Pairing:
 {"t": "welcome", "v": 1, "server": "iobroker-homeknob-0", "status": "pair", "code": "482915"}
 ```
 
-The server shows the new knob with the same code in its admin page. Once the user confirms it there:
+The server says in its admin page that a new knob waits. Once the user has typed the code from the knob there:
 
 ```json
 {"t": "paired", "key": "3q2+7w…", "name": "Knob 2", "write": true}

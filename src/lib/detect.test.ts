@@ -14,6 +14,13 @@ describe('detect', () => {
 		]);
 	});
 
+	it('finds a scene of the scenes adapter', () => {
+		const s = suggestDevice('Movie night', 'scene.state', [
+			{ id: 'scene.0.movie_night', role: 'scene.state', type: 'boolean', write: true },
+		]);
+		assert.deepEqual(s, { type: 'scene', props: [{ key: 'trigger', state: 'scene.0.movie_night' }] });
+	});
+
 	it('finds a blind and scales 0..1', () => {
 		const s = suggestDevice('Rollladen Diele', '', [
 			{ id: 'x.LEVEL', type: 'number', write: true, min: 0, max: 1 },

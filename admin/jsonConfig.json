@@ -20,6 +20,11 @@
 					"type": "staticText",
 					"text": "welcomeText",
 					"format": "html",
+					"style": {
+						"fontSize": 14,
+						"fontFamily": "inherit",
+						"lineHeight": 1.5
+					},
 					"xs": 12,
 					"newLine": true,
 					"sm": 12,
@@ -31,6 +36,11 @@
 					"type": "staticText",
 					"text": "welcomeSteps",
 					"format": "html",
+					"style": {
+						"fontSize": 14,
+						"fontFamily": "inherit",
+						"lineHeight": 1.5
+					},
 					"xs": 12,
 					"newLine": true,
 					"sm": 12,
@@ -65,6 +75,11 @@
 					"type": "staticText",
 					"text": "importText",
 					"format": "html",
+					"style": {
+						"fontSize": 14,
+						"fontFamily": "inherit",
+						"lineHeight": 1.5
+					},
 					"xs": 12,
 					"newLine": true,
 					"sm": 12,
@@ -140,6 +155,11 @@
 					"type": "staticText",
 					"text": "roomsText",
 					"format": "html",
+					"style": {
+						"fontSize": 14,
+						"fontFamily": "inherit",
+						"lineHeight": 1.5
+					},
 					"xs": 12,
 					"newLine": true,
 					"sm": 12,
@@ -149,8 +169,8 @@
 				},
 				"_roomTable": {
 					"type": "custom",
-					"url": "custom/customComponents-0.0.12.js",
-					"name": "ConfigCustomHomeKnobSet_0_0_12/Components/RoomTable",
+					"url": "custom/customComponents-0.0.13.js",
+					"name": "ConfigCustomHomeKnobSet_0_0_13/Components/RoomTable",
 					"i18n": true,
 					"xs": 12,
 					"newLine": true,
@@ -275,20 +295,15 @@
 			"type": "panel",
 			"label": "cfg_Devices",
 			"items": {
-				"_dHead": {
-					"type": "header",
-					"text": "cfg_Add a device",
-					"size": 4,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
 				"_dText": {
 					"type": "staticText",
 					"text": "addText",
 					"format": "html",
+					"style": {
+						"fontSize": 14,
+						"fontFamily": "inherit",
+						"lineHeight": 1.5
+					},
 					"xs": 12,
 					"newLine": true,
 					"sm": 12,
@@ -329,32 +344,10 @@
 					"lg": 4,
 					"xl": 4
 				},
-				"_dHead2": {
-					"type": "header",
-					"text": "cfg_Your devices",
-					"size": 4,
-					"newLine": true,
-					"xs": 12,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_dText2": {
-					"type": "staticText",
-					"text": "devicesText",
-					"format": "html",
-					"xs": 12,
-					"newLine": true,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
 				"devices": {
 					"type": "custom",
-					"url": "custom/customComponents-0.0.12.js",
-					"name": "ConfigCustomHomeKnobSet_0_0_12/Components/DeviceEditor",
+					"url": "custom/customComponents-0.0.13.js",
+					"name": "ConfigCustomHomeKnobSet_0_0_13/Components/DeviceEditor",
 					"i18n": true,
 					"xs": 12,
 					"newLine": true,
@@ -452,6 +445,9 @@
 								"xs": 12,
 								"newLine": true,
 								"style": {
+									"fontSize": 14,
+									"fontFamily": "inherit",
+									"lineHeight": 1.5,
 									"opacity": 0.8
 								}
 							},
@@ -464,6 +460,9 @@
 								"xs": 12,
 								"newLine": true,
 								"style": {
+									"fontSize": 14,
+									"fontFamily": "inherit",
+									"lineHeight": 1.5,
 									"opacity": 0.8
 								}
 							},
@@ -476,6 +475,9 @@
 								"xs": 12,
 								"newLine": true,
 								"style": {
+									"fontSize": 14,
+									"fontFamily": "inherit",
+									"lineHeight": 1.5,
 									"opacity": 0.8
 								}
 							},
@@ -488,6 +490,9 @@
 								"xs": 12,
 								"newLine": true,
 								"style": {
+									"fontSize": 14,
+									"fontFamily": "inherit",
+									"lineHeight": 1.5,
 									"opacity": 0.8
 								}
 							},
@@ -500,6 +505,9 @@
 								"xs": 12,
 								"newLine": true,
 								"style": {
+									"fontSize": 14,
+									"fontFamily": "inherit",
+									"lineHeight": 1.5,
 									"opacity": 0.8
 								}
 							},
@@ -512,6 +520,9 @@
 								"xs": 12,
 								"newLine": true,
 								"style": {
+									"fontSize": 14,
+									"fontFamily": "inherit",
+									"lineHeight": 1.5,
 									"opacity": 0.8
 								}
 							},
@@ -524,6 +535,9 @@
 								"xs": 12,
 								"newLine": true,
 								"style": {
+									"fontSize": 14,
+									"fontFamily": "inherit",
+									"lineHeight": 1.5,
 									"opacity": 0.8
 								}
 							},
@@ -536,6 +550,9 @@
 								"xs": 12,
 								"newLine": true,
 								"style": {
+									"fontSize": 14,
+									"fontFamily": "inherit",
+									"lineHeight": 1.5,
 									"opacity": 0.8
 								}
 							},
@@ -548,6 +565,9 @@
 								"xs": 12,
 								"newLine": true,
 								"style": {
+									"fontSize": 14,
+									"fontFamily": "inherit",
+									"lineHeight": 1.5,
 									"opacity": 0.8
 								}
 							},
@@ -555,7 +575,7 @@
 								"attr": "_div_on",
 								"type": "divider",
 								"hidden": "![\"light\",\"switch\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_on",
@@ -570,7 +590,7 @@
 							{
 								"attr": "p_on_w",
 								"type": "objectId",
-								"label": "cfg_State for commands (optional)",
+								"label": "cfg_Commands to (optional)",
 								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"light\",\"switch\"].includes(data.type)",
 								"xs": 12,
@@ -625,7 +645,7 @@
 								"attr": "_div_brightness",
 								"type": "divider",
 								"hidden": "![\"light\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_brightness",
@@ -640,7 +660,7 @@
 							{
 								"attr": "p_brightness_w",
 								"type": "objectId",
-								"label": "cfg_State for commands (optional)",
+								"label": "cfg_Commands to (optional)",
 								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"light\"].includes(data.type)",
 								"xs": 12,
@@ -742,7 +762,7 @@
 								"attr": "_div_ct",
 								"type": "divider",
 								"hidden": "![\"light\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_ct",
@@ -757,7 +777,7 @@
 							{
 								"attr": "p_ct_w",
 								"type": "objectId",
-								"label": "cfg_State for commands (optional)",
+								"label": "cfg_Commands to (optional)",
 								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"light\"].includes(data.type)",
 								"xs": 12,
@@ -848,7 +868,7 @@
 								"attr": "_div_position",
 								"type": "divider",
 								"hidden": "![\"blind\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_position",
@@ -863,7 +883,7 @@
 							{
 								"attr": "p_position_w",
 								"type": "objectId",
-								"label": "cfg_State for commands (optional)",
+								"label": "cfg_Commands to (optional)",
 								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"xs": 12,
@@ -965,7 +985,7 @@
 								"attr": "_div_stop",
 								"type": "divider",
 								"hidden": "![\"blind\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_stop",
@@ -1014,7 +1034,7 @@
 								"attr": "_div_tilt",
 								"type": "divider",
 								"hidden": "![\"blind\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_tilt",
@@ -1029,7 +1049,7 @@
 							{
 								"attr": "p_tilt_w",
 								"type": "objectId",
-								"label": "cfg_State for commands (optional)",
+								"label": "cfg_Commands to (optional)",
 								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"blind\"].includes(data.type)",
 								"xs": 12,
@@ -1120,7 +1140,7 @@
 								"attr": "_div_moving",
 								"type": "divider",
 								"hidden": "![\"blind\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_moving",
@@ -1173,7 +1193,7 @@
 								"attr": "_div_working",
 								"type": "divider",
 								"hidden": "![\"blind\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_working",
@@ -1234,7 +1254,7 @@
 								"attr": "_div_setpoint",
 								"type": "divider",
 								"hidden": "![\"thermostat\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_setpoint",
@@ -1249,7 +1269,7 @@
 							{
 								"attr": "p_setpoint_w",
 								"type": "objectId",
-								"label": "cfg_State for commands (optional)",
+								"label": "cfg_Commands to (optional)",
 								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"xs": 12,
@@ -1340,7 +1360,7 @@
 								"attr": "_div_actual",
 								"type": "divider",
 								"hidden": "![\"thermostat\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_actual",
@@ -1436,7 +1456,7 @@
 								"attr": "_div_mode",
 								"type": "divider",
 								"hidden": "![\"thermostat\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_mode",
@@ -1451,7 +1471,7 @@
 							{
 								"attr": "p_mode_w",
 								"type": "objectId",
-								"label": "cfg_State for commands (optional)",
+								"label": "cfg_Commands to (optional)",
 								"help": "cfg_Only if commands go to another state, for example a target value",
 								"hidden": "![\"thermostat\"].includes(data.type)",
 								"xs": 12,
@@ -1498,7 +1518,7 @@
 								"attr": "_div_humidity",
 								"type": "divider",
 								"hidden": "![\"thermostat\",\"sensor\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_humidity",
@@ -1595,7 +1615,7 @@
 								"attr": "_div_trigger",
 								"type": "divider",
 								"hidden": "![\"scene\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_trigger",
@@ -1644,7 +1664,7 @@
 								"attr": "_div_temperature",
 								"type": "divider",
 								"hidden": "![\"sensor\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_temperature",
@@ -1740,7 +1760,7 @@
 								"attr": "_div_contact",
 								"type": "divider",
 								"hidden": "![\"sensor\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_contact",
@@ -1801,7 +1821,7 @@
 								"attr": "_div_motion",
 								"type": "divider",
 								"hidden": "![\"sensor\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_motion",
@@ -1862,7 +1882,7 @@
 								"attr": "_div_co2",
 								"type": "divider",
 								"hidden": "![\"sensor\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_co2",
@@ -1959,7 +1979,7 @@
 								"attr": "_div_voc",
 								"type": "divider",
 								"hidden": "![\"sensor\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_voc",
@@ -2055,7 +2075,7 @@
 								"attr": "_div_air_quality",
 								"type": "divider",
 								"hidden": "![\"sensor\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_air_quality",
@@ -2152,7 +2172,7 @@
 								"attr": "_div_battery_low",
 								"type": "divider",
 								"hidden": "![\"sensor\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_battery_low",
@@ -2213,7 +2233,7 @@
 								"attr": "_div_energy_total",
 								"type": "divider",
 								"hidden": "![\"energy\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_energy_total",
@@ -2282,7 +2302,7 @@
 								"attr": "_div_gas_total",
 								"type": "divider",
 								"hidden": "![\"gas\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_gas_total",
@@ -2371,7 +2391,7 @@
 								"attr": "_div_water_total",
 								"type": "divider",
 								"hidden": "![\"water\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_water_total",
@@ -2460,7 +2480,7 @@
 								"attr": "_div_pv",
 								"type": "divider",
 								"hidden": "![\"energy\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_pv",
@@ -2556,7 +2576,7 @@
 								"attr": "_div_load",
 								"type": "divider",
 								"hidden": "![\"energy\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_load",
@@ -2652,7 +2672,7 @@
 								"attr": "_div_grid",
 								"type": "divider",
 								"hidden": "![\"energy\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_grid",
@@ -2748,7 +2768,7 @@
 								"attr": "_div_battery_power",
 								"type": "divider",
 								"hidden": "![\"energy\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_battery_power",
@@ -2844,7 +2864,7 @@
 								"attr": "_div_battery",
 								"type": "divider",
 								"hidden": "![\"energy\"].includes(data.type)",
-								"height": 1
+								"height": "1px"
 							},
 							{
 								"attr": "p_battery",
@@ -2946,6 +2966,40 @@
 				}
 			}
 		},
+		"_knobs": {
+			"type": "panel",
+			"label": "cfg_Knobs",
+			"items": {
+				"_kText": {
+					"type": "staticText",
+					"text": "knobsText",
+					"format": "html",
+					"style": {
+						"fontSize": 14,
+						"fontFamily": "inherit",
+						"lineHeight": 1.5
+					},
+					"xs": 12,
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
+				"_knobs": {
+					"type": "custom",
+					"url": "custom/customComponents-0.0.13.js",
+					"name": "ConfigCustomHomeKnobSet_0_0_13/Components/KnobOverview",
+					"i18n": true,
+					"xs": 12,
+					"newLine": true,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				}
+			}
+		},
 		"_network": {
 			"type": "panel",
 			"label": "cfg_Network",
@@ -2954,6 +3008,11 @@
 					"type": "staticText",
 					"text": "networkText",
 					"format": "html",
+					"style": {
+						"fontSize": 14,
+						"fontFamily": "inherit",
+						"lineHeight": 1.5
+					},
 					"xs": 12,
 					"newLine": true,
 					"sm": 12,
@@ -2982,96 +3041,6 @@
 					"md": 2,
 					"lg": 2,
 					"xl": 2
-				},
-				"mdns": {
-					"type": "checkbox",
-					"label": "cfg_Announce in the network (mDNS)",
-					"xs": 12,
-					"md": 6,
-					"newLine": true,
-					"sm": 12,
-					"lg": 6,
-					"xl": 6
-				}
-			}
-		},
-		"_test": {
-			"type": "panel",
-			"label": "cfg_Test",
-			"items": {
-				"_tText": {
-					"type": "staticText",
-					"text": "testText",
-					"format": "html",
-					"xs": 12,
-					"newLine": true,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_status": {
-					"type": "textSendTo",
-					"command": "status",
-					"container": "html",
-					"xs": 12,
-					"newLine": true,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"pairCode": {
-					"type": "text",
-					"label": "cfg_Code on the knob",
-					"help": "cfg_Six digits, as shown on the knob",
-					"maxLength": 7,
-					"xs": 12,
-					"sm": 6,
-					"md": 3,
-					"newLine": true,
-					"lg": 3,
-					"xl": 3
-				},
-				"_approve": {
-					"type": "sendTo",
-					"command": "approve",
-					"label": "cfg_Confirm pairing",
-					"jsonData": "{\"code\":\"${data.pairCode}\"}",
-					"useNative": true,
-					"showProcess": true,
-					"variant": "contained",
-					"icon": "auth",
-					"disabled": "!/^\\s*\\d{3}\\s?\\d{3}\\s*$/.test(data.pairCode || \"\")",
-					"xs": 12,
-					"sm": 6,
-					"md": 3,
-					"lg": 3,
-					"xl": 3
-				},
-				"_tAlive": {
-					"type": "infoBox",
-					"text": "cfg_The adapter is not running: start the instance, then open this tab again.",
-					"boxType": "warning",
-					"closeable": false,
-					"hidden": "_alive",
-					"xs": 12,
-					"newLine": true,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
-				},
-				"_tDone": {
-					"type": "staticText",
-					"text": "doneText",
-					"format": "html",
-					"xs": 12,
-					"newLine": true,
-					"sm": 12,
-					"md": 12,
-					"lg": 12,
-					"xl": 12
 				}
 			}
 		}

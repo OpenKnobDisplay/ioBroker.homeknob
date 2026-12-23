@@ -1,20 +1,20 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.12",
+		"version": "0.0.13",
 		"news": {
-			"0.0.12": {
-				"en": "preview of the selected device in the settings, as the knob shows it, with the current values",
-				"de": "Vorschau des gewählten Geräts in den Einstellungen, wie der Knob es zeigt, mit den aktuellen Werten",
-				"ru": "Предпросмотр выбранного устройства в настройках, как его показывает Knob, с текущими значениями",
-				"pt": "Pré-visualização do dispositivo selecionado nas definições, tal como o Knob o mostra, com os valores atuais",
-				"nl": "Voorbeeld van het gekozen apparaat in de instellingen, zoals de Knob het toont, met de huidige waarden",
-				"fr": "Aperçu de l'appareil sélectionné dans les paramètres, tel que le Knob l'affiche, avec les valeurs actuelles",
-				"it": "Anteprima del dispositivo selezionato nelle impostazioni, come lo mostra il Knob, con i valori attuali",
-				"es": "Vista previa del dispositivo seleccionado en los ajustes, tal como lo muestra el Knob, con los valores actuales",
-				"pl": "Podgląd wybranego urządzenia w ustawieniach, tak jak pokazuje je Knob, z bieżącymi wartościami",
-				"uk": "Попередній перегляд вибраного пристрою в налаштуваннях, як його показує Knob, з поточними значеннями",
-				"zh-cn": "在设置中预览所选设备，与 Knob 上的显示一致，并使用当前值"
+			"0.0.13": {
+				"en": "preview of the selected device in the settings, as the knob shows it, with the current values; tab Knobs shows all knobs with their state; scenes are recognised",
+				"de": "Vorschau des gewählten Geräts in den Einstellungen, wie der Knob es zeigt, mit den aktuellen Werten; Reiter „Knobs“ zeigt alle Knobs mit ihrem Zustand; Szenen werden erkannt",
+				"ru": "Предпросмотр выбранного устройства в настройках, как его показывает Knob, с текущими значениями; вкладка «Knob» показывает состояние всех Knob; распознаются сцены",
+				"pt": "Pré-visualização do dispositivo selecionado nas definições, tal como o Knob o mostra, com os valores atuais; o separador Knobs mostra o estado de todos os Knobs; as cenas são reconhecidas",
+				"nl": "Voorbeeld van het gekozen apparaat in de instellingen, zoals de Knob het toont, met de huidige waarden; tabblad Knobs toont alle Knobs met hun status; scènes worden herkend",
+				"fr": "Aperçu de l'appareil sélectionné dans les paramètres, tel que le Knob l'affiche, avec les valeurs actuelles; l'onglet Knobs affiche l'état de tous les Knobs ; les scènes sont reconnues",
+				"it": "Anteprima del dispositivo selezionato nelle impostazioni, come lo mostra il Knob, con i valori attuali; la scheda Knob mostra lo stato di tutti i Knob; le scene vengono riconosciute",
+				"es": "Vista previa del dispositivo seleccionado en los ajustes, tal como lo muestra el Knob, con los valores actuales; la pestaña Knobs muestra el estado de todos los Knobs; se reconocen las escenas",
+				"pl": "Podgląd wybranego urządzenia w ustawieniach, tak jak pokazuje je Knob, z bieżącymi wartościami; karta Knob pokazuje stan wszystkich urządzeń Knob; sceny są rozpoznawane",
+				"uk": "Попередній перегляд вибраного пристрою в налаштуваннях, як його показує Knob, з поточними значеннями; вкладка «Knob» показує стан усіх Knob; сцени розпізнаються",
+				"zh-cn": "在设置中预览所选设备，与 Knob 上的显示一致，并使用当前值；“Knob”选项卡显示所有 Knob 的状态；可识别场景"
 			},
 			"0.0.10": {
 				"en": "the firmware for the knob installs from the browser, documentation updated",
@@ -179,14 +179,12 @@
 	"native": {
 		"bind": "0.0.0.0",
 		"port": 8099,
-		"mdns": true,
 		"rooms": [],
 		"devices": [],
 		"props": [],
 		"yahkaInstance": "yahka.0",
 		"yahkaReplace": false,
 		"wizardObj": "",
-		"pairCode": "",
 		"lastImport": ""
 	},
 	"objects": [],

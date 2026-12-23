@@ -7,7 +7,7 @@ welche Räume und Geräte die Knobs zeigen, und macht aus einer Drehung am Ring 
 ioBroker-Datenpunkt. Beliebig viele Knobs können sich verbinden; alle zeigen dieselben Geräte und Favoriten,
 den Raum wählt jeder für sich.
 
-## Einrichtung in fünf Schritten
+## Einrichtung
 
 Die Reiter der Einstellungen folgen diesen Schritten. Nach jedem Schritt speichern.
 
@@ -23,13 +23,14 @@ Die Reiter der Einstellungen folgen diesen Schritten. Nach jedem Schritt speiche
    Eigenschaften vor (siehe „Wie Geräte erkannt werden“). Danach das Gerät aufklappen und prüfen. Jedes
    Gerät zeigt nur die Eigenschaften seines Typs.
    Jedes Gerät braucht einen **Raum**: Ein Gerät ohne Raum zeigen die Knobs nur, wenn es ein Favorit ist.
-   Solche Geräte sind in der Liste und im Reiter Test markiert.
-5. **Netzwerk** – Adresse und Port des Servers (Standard: alle Adressen, Port 8099). Mit **Im Netzwerk
-   ankündigen** finden die Knobs den Adapter selbst (mDNS-Dienst `_homeknob._tcp`).
-6. **Test** – zeigt, ob der Server läuft, wie viele Geräte und Räume es gibt, Warnungen zu den Einstellungen
-   und alle Knobs. Knob einschalten: Er zeigt einen sechsstelligen Code. Diesen Code ins Feld
-   **Code auf dem Knob** tippen und **Koppeln bestätigen** drücken. Gekoppelt wird nur der Knob mit diesem
+   Solche Geräte sind in der Liste und im Reiter Knobs markiert.
+5. **Knobs** – alle Knobs mit ihrem Zustand: verbunden oder nicht, Raum auf dem Display, Akku, WLAN, Firmware. Die
+   Seite aktualisiert sich selbst. Neuen Knob einschalten: Er erscheint oben und zeigt auf seinem Display einen
+   sechsstelligen Code. Diesen Code eintippen und **Verbinden** drücken. Gekoppelt wird nur der Knob mit diesem
    Code; er bekommt seinen eigenen Schlüssel und zeigt deine Räume.
+6. **Netzwerk** – Adresse und Port des Servers (Standard: alle Adressen, Port 8099); normalerweise nichts zu ändern.
+   Die Knobs finden den Adapter von selbst (mDNS-Dienst `_homeknob._tcp`). Dafür müssen Knobs und ioBroker im
+   selben Netzwerk sein; in Docker braucht der Container den Netzwerkmodus „host“.
 
 An deine Geräte wird erst etwas geschrieben, wenn ein gekoppelter Knob einen Befehl schickt.
 
@@ -48,6 +49,19 @@ An deine Geräte wird erst etwas geschrieben, wenn ein gekoppelter Knob einen Be
 | `water` | Wasserzähler | `water_total` |
 
 Ein Gerät braucht mindestens eine Eigenschaft mit Datenpunkt. Leere Eigenschaften werden nicht genutzt.
+
+## Szenen
+
+Ein Gerät vom Typ `scene` hat eine Eigenschaft, `trigger`: Antippen am Knob schreibt `true` in den Datenpunkt.
+
+- **ioBroker-Adapter „scenes“:** die Szene dort anlegen, dann im Reiter Geräte ihren Datenpunkt `scene.0.<Name>`
+  wählen und **Gerät hinzufügen** drücken. Eine Szene mit Werten für „aus“ (Gruppe) passt besser als Typ `switch`.
+- **Skript:** einen Datenpunkt vom Typ Logikwert anlegen, als `trigger` wählen und im Skript auf `true` reagieren
+  (auf jedes Schreiben, nicht nur auf Änderungen) oder ihn am Ende wieder auf `false` setzen.
+- **Szenen einer anderen Smart-Home-App:** ioBroker sieht sie nicht. Kann die App Automationen durch einen Schalter
+  starten, in ioBroker einen Logikwert anlegen, ihn als Schalter in die App bringen (zum Beispiel mit yahka) und dort
+  mit der Automation „Schalter wird eingeschaltet“ die Szene starten und den Schalter wieder ausschalten. Dieser
+  Datenpunkt ist der `trigger`.
 
 ## Eigenschaften
 
@@ -129,5 +143,5 @@ Alles lässt sich danach ändern.
 | `knobs.<id>.room` | gezeigter Raum; einen Raumnamen (oder seinen ioBroker-Raum) schreiben, um diesen Raum zu zeigen |
 | `knobs.all.room` | Raumnamen schreiben, um ihn auf allen Knobs zu zeigen |
 | `knobs.<id>.battery`, `.charging`, `.rssi`, `.firmware` | vom Knob gemeldet |
-| `knobs.<id>.pairingCode`, `.approve` | Koppeln: den Code vom Knob in `.approve` schreiben (oder Reiter Test) |
+| `knobs.<id>.pairingCode`, `.approve` | Koppeln: den Code vom Knob in `.approve` schreiben (oder Reiter Knobs) |
 | `knobs.<id>.events.*` | Eingaben am Knob, für Skripte |

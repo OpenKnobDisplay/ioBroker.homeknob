@@ -6,7 +6,7 @@ HomeKnob is a round smart-home remote with a rotary ring and a touch display. Th
 rooms and devices the knobs show and turns a turn of the ring into a command for an ioBroker state. Any
 number of knobs can connect; they show the same devices and favourites, and each one chooses its room.
 
-## Setup in five steps
+## Setup
 
 The tabs of the settings follow these steps. Save after each step.
 
@@ -21,13 +21,13 @@ The tabs of the settings follow these steps. Save after each step.
    the states below it and suggests type, name, room and properties (see "How devices are recognised").
    Then open the device and check it. Each device shows only the properties of its type.
    Every device needs a **room**: the knobs show a device without a room only if it is a favourite. Such
-   devices are marked in the list and in the tab Test.
-5. **Network** – address and port of the server (default all addresses, port 8099). With
-   **Announce in the network** the knobs find the adapter on their own (mDNS service `_homeknob._tcp`).
-6. **Test** – shows whether the server runs, how many devices and rooms there are, warnings about the
-   settings and every knob. Switch a knob on: it shows a six-digit code. If the same code appears here,
-   type this code into the field **Code on the knob** and press **Confirm pairing**. Only the knob with this
-   code is paired; it gets its own key and shows your rooms.
+   devices are marked in the list and in the tab Knobs.
+5. **Knobs** – all knobs with their state: connected or not, room on the screen, battery, Wi-Fi, firmware. The page
+   updates itself. Switch a new knob on: it appears at the top and shows a six-digit code on its screen. Type this
+   code in and press **Connect**. Only the knob with this code is paired; it gets its own key and shows your rooms.
+6. **Network** – address and port of the server (default all addresses, port 8099); usually nothing to change.
+   The knobs find the adapter on their own (mDNS service `_homeknob._tcp`). For that, knobs and ioBroker have to
+   be in the same network; in Docker the container needs the network mode "host".
 
 Nothing is written to your devices until a paired knob sends a command.
 
@@ -46,6 +46,18 @@ Nothing is written to your devices until a paired knob sends a command.
 | `water` | water meter | `water_total` |
 
 A device needs at least one property with a state. Empty properties are not used.
+
+## Scenes
+
+A device of type `scene` has one property, `trigger`: a tap on the knob writes `true` to its state.
+
+- **ioBroker scenes adapter:** create the scene there, then choose its state `scene.0.<name>` in the tab Devices
+  and press **Add device**. A scene with values for "off" (a group) fits better as type `switch`.
+- **Script:** create a boolean state, choose it as `trigger` and react to `true` in the script (any write, not only
+  a change), or set it back to `false` at the end.
+- **Scenes of another smart-home app:** they are not visible to ioBroker. If the app can start automations with a
+  switch, create a boolean state in ioBroker, bring it into the app as a switch (for example with yahka) and
+  let its automation "switch turned on" start the scene and turn the switch off again. Use this state as `trigger`.
 
 ## Properties
 
@@ -126,7 +138,7 @@ Everything can be changed afterwards.
 | `knobs.<id>.room` | room shown on the knob; write a room name (or its ioBroker room) to show that room |
 | `knobs.all.room` | write a room name to show it on all knobs |
 | `knobs.<id>.battery`, `.charging`, `.rssi`, `.firmware` | reported by the knob |
-| `knobs.<id>.pairingCode`, `.approve` | pairing: write the code shown on the knob to `.approve` (or use the tab Test) |
+| `knobs.<id>.pairingCode`, `.approve` | pairing: write the code shown on the knob to `.approve` (or use the tab Knobs) |
 | `knobs.<id>.events.*` | inputs of the knob, for scripts |
 
 ## For scripts
