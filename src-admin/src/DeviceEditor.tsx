@@ -453,8 +453,7 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 		const xs = it.xs ?? 12;
 		out.sm = xs;
 		out.md = it.sm ?? xs;
-		/* from this width on the preview stands next to the form */
-		out.lg = Math.min(12, Math.ceil((it.md ?? it.sm ?? xs) * 1.5));
+		out.lg = it.md ?? it.sm ?? xs;
 		out.xl = it.lg ?? it.md ?? it.sm ?? xs;
 		return out;
 	}
@@ -483,17 +482,7 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 	private renderPreview(): React.JSX.Element | null {
 		const dev = this.state.devices[this.state.selected];
 		return dev ? (
-			<Box
-				sx={{
-					flexShrink: 0,
-					order: { xs: 0, lg: 2 },
-					alignSelf: { xs: 'center', lg: 'flex-start' },
-					position: { lg: 'sticky' },
-					top: 8,
-					pt: 2,
-					pr: { lg: 2 },
-				}}
-			>
+			<Box sx={{ display: 'flex', justifyContent: 'center', pt: 2 }}>
 				<DevicePreview
 					key={this.state.selected}
 					device={dev}
@@ -574,13 +563,11 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 				}}
 			>
 				{this.renderList()}
-				<Box sx={{ flexGrow: 1, minWidth: 0, display: 'flex', flexDirection: { xs: 'column', lg: 'row' } }}>
+				<Box sx={{ flexGrow: 1, minWidth: 0, px: 2, pb: 2 }}>
 					{this.renderPreview()}
-					<Box sx={{ flexGrow: 1, minWidth: 0, order: 1, px: 2, pb: 2 }}>
-						{this.renderForm() || (
-							<Typography sx={{ p: 2, opacity: 0.7 }}>{I18n.t('hk_Select a device')}</Typography>
-						)}
-					</Box>
+					{this.renderForm() || (
+						<Typography sx={{ p: 2, opacity: 0.7 }}>{I18n.t('hk_Select a device')}</Typography>
+					)}
 				</Box>
 			</Box>
 		);

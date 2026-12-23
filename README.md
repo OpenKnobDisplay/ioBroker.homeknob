@@ -58,7 +58,7 @@ admin shows in the tab "Usage" of a state which HomeKnob device uses it, and war
 	### **WORK IN PROGRESS**
 -->
 
-### 0.0.11 (2026-12-23)
+### 0.0.12 (2026-12-23)
 * (timo-g) the settings show a preview of the selected device as the knob displays it, with the current values
 
 ### 0.0.10 (2026-12-22)

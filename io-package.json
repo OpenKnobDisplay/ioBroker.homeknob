@@ -1,9 +1,9 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.11",
+		"version": "0.0.12",
 		"news": {
-			"0.0.11": {
+			"0.0.12": {
 				"en": "preview of the selected device in the settings, as the knob shows it, with the current values",
 				"de": "Vorschau des gewählten Geräts in den Einstellungen, wie der Knob es zeigt, mit den aktuellen Werten",
 				"ru": "Предпросмотр выбранного устройства в настройках, как его показывает Knob, с текущими значениями",
