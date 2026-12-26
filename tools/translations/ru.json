@@ -188,5 +188,20 @@
 	"hk_Not on the knobs: %s": "Без комнаты, поэтому не показаны на Knob: %s",
 	"hk_Check the settings": "Проверьте эти настройки:",
 	"hk_%s devices in %s rooms": "Сохранённые настройки – устройства: %s, комнаты: %s",
-	"cfg_Commands to (optional)": "Команды в (необяз.)"
+	"cfg_Commands to (optional)": "Команды в (необяз.)",
+	"hk_By type": "По типу",
+	"hk_A–Z": "А–Я",
+	"hk_Only this list": "Меняет только этот список; порядок на Knob остаётся прежним.",
+	"hk_Move needs knob order": "Стрелки меняют порядок на Knob. Сначала отключите «По типу» и «А–Я».",
+	"hk_type light": "Освещение",
+	"hk_type switch": "Выключатели",
+	"hk_type blind": "Рольставни",
+	"hk_type thermostat": "Термостаты",
+	"hk_type scene": "Сцены",
+	"hk_type sensor": "Датчики",
+	"hk_type energy": "Электричество",
+	"hk_type gas": "Газ",
+	"hk_type water": "Вода",
+	"hk_Delete knob %s?": "Удалить %s? Если он позже подключится снова, его нужно будет заново связать с помощью кода.",
+	"hk_%s not deleted": "Не удалось удалить %s. Подключённый Knob удалить нельзя."
 }

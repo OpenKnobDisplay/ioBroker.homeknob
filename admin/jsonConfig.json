@@ -169,8 +169,8 @@
 				},
 				"_roomTable": {
 					"type": "custom",
-					"url": "custom/customComponents-0.0.13.js",
-					"name": "ConfigCustomHomeKnobSet_0_0_13/Components/RoomTable",
+					"url": "custom/customComponents-0.0.14.js",
+					"name": "ConfigCustomHomeKnobSet_0_0_14/Components/RoomTable",
 					"i18n": true,
 					"xs": 12,
 					"newLine": true,
@@ -346,8 +346,8 @@
 				},
 				"devices": {
 					"type": "custom",
-					"url": "custom/customComponents-0.0.13.js",
-					"name": "ConfigCustomHomeKnobSet_0_0_13/Components/DeviceEditor",
+					"url": "custom/customComponents-0.0.14.js",
+					"name": "ConfigCustomHomeKnobSet_0_0_14/Components/DeviceEditor",
 					"i18n": true,
 					"xs": 12,
 					"newLine": true,
@@ -2988,8 +2988,8 @@
 				},
 				"_knobs": {
 					"type": "custom",
-					"url": "custom/customComponents-0.0.13.js",
-					"name": "ConfigCustomHomeKnobSet_0_0_13/Components/KnobOverview",
+					"url": "custom/customComponents-0.0.14.js",
+					"name": "ConfigCustomHomeKnobSet_0_0_14/Components/KnobOverview",
 					"i18n": true,
 					"xs": 12,
 					"newLine": true,

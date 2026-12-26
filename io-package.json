@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "homeknob",
-		"version": "0.0.13",
+		"version": "0.0.14",
 		"news": {
+			"0.0.14": {
+				"en": "device list can be grouped by type and sorted by name; knobs that are no longer used can be deleted",
+				"de": "Geräteliste lässt sich nach Typ gruppieren und nach Namen sortieren; nicht mehr genutzte Knobs lassen sich löschen",
+				"ru": "Список устройств можно группировать по типу и сортировать по имени; неиспользуемые Knob можно удалить",
+				"pt": "A lista de dispositivos pode ser agrupada por tipo e ordenada por nome; os Knobs que já não são usados podem ser eliminados",
+				"nl": "Apparatenlijst kan op type worden gegroepeerd en op naam worden gesorteerd; Knobs die niet meer worden gebruikt, kunnen worden verwijderd",
+				"fr": "La liste des appareils peut être regroupée par type et triée par nom ; les Knobs qui ne sont plus utilisés peuvent être supprimés",
+				"it": "L'elenco dei dispositivi può essere raggruppato per tipo e ordinato per nome; i Knob non più usati possono essere eliminati",
+				"es": "La lista de dispositivos se puede agrupar por tipo y ordenar por nombre; los Knobs que ya no se usan se pueden eliminar",
+				"pl": "Listę urządzeń można grupować według typu i sortować według nazwy; nieużywane urządzenia Knob można usunąć",
+				"uk": "Список пристроїв можна групувати за типом і сортувати за назвою; Knob, які більше не використовуються, можна видалити",
+				"zh-cn": "设备列表可按类型分组并按名称排序；可删除不再使用的 Knob"
+			},
 			"0.0.13": {
 				"en": "preview of the selected device in the settings, as the knob shows it, with the current values; tab Knobs shows all knobs with their state; scenes are recognised",
 				"de": "Vorschau des gewählten Geräts in den Einstellungen, wie der Knob es zeigt, mit den aktuellen Werten; Reiter „Knobs“ zeigt alle Knobs mit ihrem Zustand; Szenen werden erkannt",
@@ -80,19 +93,6 @@
 				"pl": "Czas przejazdu rolet i ściemniaczy, opcjonalny stan „w ruchu” dla rolet",
 				"uk": "Час ходу для ролет і димерів, необов'язковий стан «у русі» для ролет",
 				"zh-cn": "卷帘和调光器的行程时间，卷帘可选的“运行中”状态"
-			},
-			"0.0.5": {
-				"en": "unique server id per installation, GitHub releases with the installable package",
-				"de": "Eindeutige Server-Kennung je Installation, GitHub-Releases mit installierbarem Paket",
-				"ru": "Уникальный идентификатор сервера для каждой установки, релизы на GitHub с устанавливаемым пакетом",
-				"pt": "Identificador do servidor único por instalação, versões no GitHub com o pacote instalável",
-				"nl": "Unieke server-id per installatie, GitHub-releases met het installeerbare pakket",
-				"fr": "Identifiant de serveur unique par installation, versions GitHub avec le paquet installable",
-				"it": "Identificativo del server univoco per installazione, release GitHub con il pacchetto installabile",
-				"es": "Identificador de servidor único por instalación, versiones en GitHub con el paquete instalable",
-				"pl": "Unikalny identyfikator serwera dla każdej instalacji, wydania na GitHubie z pakietem do instalacji",
-				"uk": "Унікальний ідентифікатор сервера для кожного встановлення, релізи на GitHub з пакетом для встановлення",
-				"zh-cn": "每个安装具有唯一的服务器标识，GitHub 发布包含可安装的软件包"
 			}
 		},
 		"titleLang": {

@@ -24,10 +24,14 @@ Die Reiter der Einstellungen folgen diesen Schritten. Nach jedem Schritt speiche
    Gerät zeigt nur die Eigenschaften seines Typs.
    Jedes Gerät braucht einen **Raum**: Ein Gerät ohne Raum zeigen die Knobs nur, wenn es ein Favorit ist.
    Solche Geräte sind in der Liste und im Reiter Knobs markiert.
+   **Nach Typ** und **A–Z** über der Liste gruppieren und sortieren sie, einzeln oder zusammen. Das ändert nur die
+   Ansicht: Auf den Knobs gilt die Reihenfolge der Liste ohne beides, und nur dann ändern die Pfeile sie.
 5. **Knobs** – alle Knobs mit ihrem Zustand: verbunden oder nicht, Raum auf dem Display, Akku, WLAN, Firmware. Die
    Seite aktualisiert sich selbst. Neuen Knob einschalten: Er erscheint oben und zeigt auf seinem Display einen
    sechsstelligen Code. Diesen Code eintippen und **Verbinden** drücken. Gekoppelt wird nur der Knob mit diesem
    Code; er bekommt seinen eigenen Schlüssel und zeigt deine Räume.
+   Einen nicht mehr genutzten Knob löscht der Papierkorb, solange der Knob nicht verbunden ist. Verbindet er sich
+   wieder, muss er neu gekoppelt werden.
 6. **Netzwerk** – Adresse und Port des Servers (Standard: alle Adressen, Port 8099); normalerweise nichts zu ändern.
    Die Knobs finden den Adapter von selbst (mDNS-Dienst `_homeknob._tcp`). Dafür müssen Knobs und ioBroker im
    selben Netzwerk sein; in Docker braucht der Container den Netzwerkmodus „host“.

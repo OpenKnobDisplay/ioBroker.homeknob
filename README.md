@@ -58,6 +58,10 @@ admin shows in the tab "Usage" of a state which HomeKnob device uses it, and war
 	### **WORK IN PROGRESS**
 -->
 
+### 0.0.14 (2026-12-26)
+* (timo-g) the device list in the settings can be grouped by type and sorted by name; the order on the knobs stays
+* (timo-g) knobs that are not connected can be deleted in the tab Knobs, or with the message `deleteKnob`
+
 ### 0.0.13 (2026-12-23)
 * (timo-g) the settings show a preview of the selected device as the knob displays it, with the current values
 * (timo-g) the tab "Knobs" replaces "Test": all knobs with connection, room, battery, Wi-Fi and firmware, updated live; a new knob shows up there and is connected with its code

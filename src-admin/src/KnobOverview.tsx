@@ -6,7 +6,19 @@
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-import { Alert, Box, Button, Chip, LinearProgress, Paper, TextField, Typography } from '@mui/material';
+import {
+	Alert,
+	Box,
+	Button,
+	Chip,
+	IconButton,
+	LinearProgress,
+	Paper,
+	TextField,
+	Tooltip,
+	Typography,
+} from '@mui/material';
+import { Delete as IconDelete } from '@mui/icons-material';
 
 import { I18n } from '@iobroker/gui-components';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
@@ -94,7 +106,7 @@ function KnobPicture(props: { knob: KnobStatus }): React.JSX.Element {
 	);
 }
 
-function KnobCard(props: { knob: KnobStatus }): React.JSX.Element {
+function KnobCard(props: { knob: KnobStatus; onDelete: () => void }): React.JSX.Element {
 	const { knob } = props;
 	const on = knob.state === 'online';
 	const rows: [string, string][] = [];
@@ -135,6 +147,19 @@ function KnobCard(props: { knob: KnobStatus }): React.JSX.Element {
 						label={I18n.t(state.text)}
 						color={state.color}
 					/>
+					{/* a connected knob would come back at once and ask for a new code */}
+					{!on ? (
+						<Tooltip title={I18n.t('hk_Delete')}>
+							<IconButton
+								size="small"
+								sx={{ ml: 'auto' }}
+								aria-label={I18n.t('hk_Delete')}
+								onClick={props.onDelete}
+							>
+								<IconDelete fontSize="small" />
+							</IconButton>
+						</Tooltip>
+					) : null}
 				</Box>
 				{rows.map(([label, value]) => (
 					<Typography
@@ -216,6 +241,7 @@ function Overview(props: { socket: Socket; instance: string; alive: boolean }): 
 	const { socket, instance, alive } = props;
 	const [status, setStatus] = useState<Status | null>(null);
 	const [paired, setPaired] = useState('');
+	const [failed, setFailed] = useState('');
 	const mounted = useRef(true);
 
 	const load = useCallback(async (): Promise<void> => {
@@ -257,6 +283,25 @@ function Overview(props: { socket: Socket; instance: string; alive: boolean }): 
 		}
 	};
 
+	const remove = async (knob: KnobStatus): Promise<void> => {
+		if (!window.confirm(I18n.t('hk_Delete knob %s?', knob.name))) {
+			return;
+		}
+		setFailed('');
+		let ok = false;
+		try {
+			const r = (await socket.sendTo(instance, 'deleteKnob', { id: knob.id })) as unknown as
+				{ result?: string } | undefined;
+			ok = !!r?.result;
+		} catch {
+			/* no answer: shown below */
+		}
+		if (!ok) {
+			setFailed(knob.name);
+		}
+		await load();
+	};
+
 	if (!alive) {
 		return <Alert severity="warning">{I18n.t('hk_Adapter not running')}</Alert>;
 	}
@@ -284,6 +329,14 @@ function Overview(props: { socket: Socket; instance: string; alive: boolean }): 
 					{I18n.t('hk_%s is paired', paired)}
 				</Alert>
 			) : null}
+			{failed ? (
+				<Alert
+					severity="error"
+					onClose={() => setFailed('')}
+				>
+					{I18n.t('hk_%s not deleted', failed)}
+				</Alert>
+			) : null}
 			{knobs.length ? (
 				<Box
 					sx={{
@@ -296,6 +349,7 @@ function Overview(props: { socket: Socket; instance: string; alive: boolean }): 
 						<KnobCard
 							key={k.id}
 							knob={k}
+							onDelete={() => void remove(k)}
 						/>
 					))}
 				</Box>

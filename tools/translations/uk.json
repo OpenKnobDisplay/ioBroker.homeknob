@@ -188,5 +188,20 @@
 	"hk_Not on the knobs: %s": "Без кімнати, тому не показані на Knob: %s",
 	"hk_Check the settings": "Перевірте ці налаштування:",
 	"hk_%s devices in %s rooms": "Збережені налаштування – пристрої: %s, кімнати: %s",
-	"cfg_Commands to (optional)": "Команди до (необов'яз.)"
+	"cfg_Commands to (optional)": "Команди до (необов'яз.)",
+	"hk_By type": "За типом",
+	"hk_A–Z": "А–Я",
+	"hk_Only this list": "Змінює лише цей список; порядок на Knob залишається.",
+	"hk_Move needs knob order": "Стрілки змінюють порядок на Knob. Спочатку вимкніть «За типом» і «А–Я».",
+	"hk_type light": "Освітлення",
+	"hk_type switch": "Вимикачі",
+	"hk_type blind": "Ролети",
+	"hk_type thermostat": "Термостати",
+	"hk_type scene": "Сцени",
+	"hk_type sensor": "Датчики",
+	"hk_type energy": "Електрика",
+	"hk_type gas": "Газ",
+	"hk_type water": "Вода",
+	"hk_Delete knob %s?": "Видалити %s? Якщо він згодом підключиться знову, його потрібно буде заново з'єднати за допомогою коду.",
+	"hk_%s not deleted": "Не вдалося видалити %s. Підключений Knob видалити не можна."
 }

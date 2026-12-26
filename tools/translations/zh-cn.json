@@ -188,5 +188,20 @@
 	"hk_Not on the knobs: %s": "没有房间，因此不显示在 Knob 上：%s",
 	"hk_Check the settings": "请检查以下设置：",
 	"hk_%s devices in %s rooms": "已保存的设置 – 设备：%s，房间：%s",
-	"cfg_Commands to (optional)": "命令发送到（可选）"
+	"cfg_Commands to (optional)": "命令发送到（可选）",
+	"hk_By type": "按类型",
+	"hk_A–Z": "A–Z",
+	"hk_Only this list": "仅更改此列表；Knob 上的顺序保持不变。",
+	"hk_Move needs knob order": "箭头用于更改 Knob 上的顺序。请先关闭“按类型”和“A–Z”。",
+	"hk_type light": "灯光",
+	"hk_type switch": "开关",
+	"hk_type blind": "卷帘",
+	"hk_type thermostat": "温控器",
+	"hk_type scene": "场景",
+	"hk_type sensor": "传感器",
+	"hk_type energy": "电力",
+	"hk_type gas": "燃气",
+	"hk_type water": "水",
+	"hk_Delete knob %s?": "删除 %s？如果它之后再次连接，需要使用其代码重新配对。",
+	"hk_%s not deleted": "无法删除 %s。已连接的 Knob 不能删除。"
 }

@@ -22,9 +22,13 @@ The tabs of the settings follow these steps. Save after each step.
    Then open the device and check it. Each device shows only the properties of its type.
    Every device needs a **room**: the knobs show a device without a room only if it is a favourite. Such
    devices are marked in the list and in the tab Knobs.
+   **By type** and **A–Z** above the list group and sort it, alone or together. This only changes the view: the
+   order on the knobs is that of the list without them, and only then the arrows can change it.
 5. **Knobs** – all knobs with their state: connected or not, room on the screen, battery, Wi-Fi, firmware. The page
    updates itself. Switch a new knob on: it appears at the top and shows a six-digit code on its screen. Type this
    code in and press **Connect**. Only the knob with this code is paired; it gets its own key and shows your rooms.
+   A knob you no longer use can be deleted with the bin while it is not connected. If it connects again, it has to
+   be paired anew.
 6. **Network** – address and port of the server (default all addresses, port 8099); usually nothing to change.
    The knobs find the adapter on their own (mDNS service `_homeknob._tcp`). For that, knobs and ioBroker have to
    be in the same network; in Docker the container needs the network mode "host".

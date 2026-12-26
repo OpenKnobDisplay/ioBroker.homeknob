@@ -382,6 +382,7 @@ class Homeknob extends utils.Adapter {
 	 * - `addDevice` `{ obj, rooms, devices }`: device suggested for an ioBroker object, added to the form data
 	 * - `status`: state of the server and the knobs, shown in the tab Knobs
 	 * - `approve` `{ code }`: confirms pairing of the knob that shows this code
+	 * - `deleteKnob` `{ id }`: forgets a knob that is not connected
 	 * Answers with `native` are put into the form by the admin page; saving applies them.
 	 *
 	 * @param obj - Message
@@ -407,6 +408,8 @@ class Homeknob extends utils.Adapter {
 					return this.status();
 				case 'approve':
 					return this.approveCode(obj.message);
+				case 'deleteKnob':
+					return this.deleteKnob(obj.message);
 				default:
 					return { error: `unknown command ${obj.command}` };
 			}
@@ -625,6 +628,25 @@ class Homeknob extends utils.Adapter {
 		}
 		this.log.info(`knob ${p.id} paired in the admin`);
 		return { result: `Paired: ${name}`, id: p.id, name };
+	}
+
+	/**
+	 * Forgets a knob: its key and its states. If it connects again, it has to be paired like a new one.
+	 *
+	 * @param msg - `{ id }`
+	 */
+	private async deleteKnob(msg: unknown): Promise<Record<string, unknown>> {
+		const id = typeof msg === 'object' && msg !== null ? (msg as { id?: unknown }).id : undefined;
+		if (typeof id !== 'string' || !KNOB_ID_RE.test(id) || !(await this.getObjectAsync(`knobs.${id}`))) {
+			return { error: 'No such knob' };
+		}
+		const name = await this.knobName(id);
+		if (this.server?.isConnected(id)) {
+			return { error: `${name} is connected; only knobs that are not connected can be deleted` };
+		}
+		await this.delObjectAsync(`knobs.${id}`, { recursive: true });
+		this.log.info(`knob ${id} deleted in the admin`);
+		return { result: `Deleted: ${name}`, id, name };
 	}
 
 	/**

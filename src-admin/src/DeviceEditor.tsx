@@ -11,11 +11,13 @@ import {
 	Alert,
 	Box,
 	Checkbox,
+	Chip,
 	IconButton,
 	List,
 	ListItemButton,
 	ListItemIcon,
 	ListItemText,
+	ListSubheader,
 	Tooltip,
 	Typography,
 } from '@mui/material';
@@ -46,6 +48,7 @@ import {
 	type ConfigItemPanel,
 } from '@iobroker/json-config';
 
+import { type ListGroup, type ListView, listGroups, selectAfterRemove } from '../../src/lib/listView';
 import { TYPE_COLORS } from '../../src/lib/preview';
 import DevicePreview from './DevicePreview';
 import { watchRooms } from './rooms';
@@ -66,6 +69,7 @@ interface DeviceEditorState extends ConfigGenericState {
 	roomNames: Record<string, string>;
 	/** unit of each state used by the selected device; '' = its object has none, null = no such state */
 	units: Record<string, string | null>;
+	view: ListView;
 }
 
 /** Colours of the device types as on the knob, and their icons in the list */
@@ -84,6 +88,18 @@ const TYPES: Record<string, { color: string; Icon: typeof IconLight }> = {
 /** Fields for the unit of a state: `p_<property>_unitIn` belongs to the state in `p_<property>` */
 const UNIT_FIELD = /^(p_.+)_unitIn$/;
 
+/** The browser remembers how the user wants to see the list */
+const VIEW_KEY = 'homeknob.deviceList';
+
+function loadView(): ListView {
+	try {
+		const v = JSON.parse(window.localStorage.getItem(VIEW_KEY) || '{}') as Partial<ListView> | null;
+		return { byType: v?.byType === true, byName: v?.byName === true };
+	} catch {
+		return { byType: false, byName: false };
+	}
+}
+
 const NEW_DEVICE: Device = { enabled: true, name: '', type: 'light', room: '', favorite: false };
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
@@ -93,6 +109,7 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 	private endWatch: (() => void) | null = null;
 	/** states whose units were read last, see loadUnits() */
 	private unitStates = '';
+	private readonly selectedRow = React.createRef<HTMLDivElement>();
 	/** what the user typed into the unit fields of the selected device, so an emptied field stays empty */
 	private typedUnits: Record<string, string> = {};
 
@@ -105,6 +122,7 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 			iteration: 0,
 			roomNames: {},
 			units: {},
+			view: loadView(),
 		};
 	}
 
@@ -200,6 +218,10 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 		if (prevState.selected !== this.state.selected || prevState.iteration !== this.state.iteration) {
 			this.typedUnits = {};
 		}
+		/* a new device or another order can put the selected one out of sight */
+		if (prevState.selected !== this.state.selected || prevState.view !== this.state.view) {
+			this.selectedRow.current?.scrollIntoView({ block: 'nearest' });
+		}
 		this.loadUnits();
 		/* changed outside, e.g. by "Add device" or the import: take it over */
 		const next = this.devicesOf(this.props.data);
@@ -269,7 +291,7 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 			return;
 		}
 		const devices = this.state.devices.filter((_, j) => j !== i);
-		this.setState({ selected: Math.max(0, Math.min(i, devices.length - 1)) });
+		this.setState({ selected: selectAfterRemove(this.groups(), i) });
 		this.store(devices, true);
 	};
 
@@ -283,6 +305,21 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 		[devices[i], devices[j]] = [devices[j], devices[i]];
 		this.setState({ selected: j });
 		this.store(devices, true);
+	};
+
+	/** The list as it is shown */
+	private groups(): ListGroup[] {
+		return listGroups(this.state.devices, this.state.view, Object.keys(TYPES), I18n.getLanguage());
+	}
+
+	private toggleView = (key: keyof ListView) => (): void => {
+		const view = { ...this.state.view, [key]: !this.state.view[key] };
+		this.setState({ view });
+		try {
+			window.localStorage.setItem(VIEW_KEY, JSON.stringify(view));
+		} catch {
+			/* the choice then lasts until the page is closed */
+		}
 	};
 
 	private toggle =
@@ -306,8 +343,55 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 		return I18n.t(dev.favorite ? 'hk_no room, favourite' : 'hk_no room');
 	}
 
+	private renderRow(i: number): React.JSX.Element {
+		const { selected } = this.state;
+		const dev = this.state.devices[i];
+		const t = TYPES[dev.type || ''] || TYPES.switch;
+		return (
+			<ListItemButton
+				key={i}
+				ref={i === selected ? this.selectedRow : undefined}
+				selected={i === selected}
+				onClick={() => this.setState({ selected: i })}
+				sx={{ opacity: dev.enabled === false ? 0.5 : 1, pr: 0.5, scrollMarginTop: 36 }}
+			>
+				<ListItemIcon sx={{ minWidth: 34 }}>
+					<t.Icon sx={{ color: i === selected ? 'inherit' : t.color }} />
+				</ListItemIcon>
+				<ListItemText
+					primary={dev.name || I18n.t('hk_unnamed')}
+					secondary={this.roomOf(dev)}
+					slotProps={{
+						primary: { noWrap: true },
+						secondary: {
+							noWrap: true,
+							sx:
+								i === selected
+									? { color: 'inherit', opacity: 0.8 }
+									: DeviceEditor.homeless(dev)
+										? { color: 'warning.main' }
+										: undefined,
+						},
+					}}
+				/>
+				{dev.favorite ? <IconStar sx={{ fontSize: 16, color: '#FFB347', mr: 0.5 }} /> : null}
+				<Tooltip title={I18n.t('hk_Active')}>
+					<Checkbox
+						size="small"
+						checked={dev.enabled !== false}
+						onClick={e => e.stopPropagation()}
+						onChange={this.toggle(i)}
+						sx={i === selected ? { '&, &.Mui-checked': { color: 'inherit' } } : undefined}
+					/>
+				</Tooltip>
+			</ListItemButton>
+		);
+	}
+
 	private renderList(): React.JSX.Element {
-		const { devices, selected } = this.state;
+		const { devices, selected, view } = this.state;
+		/* the arrows change the order on the knobs, so they need the list in this order */
+		const sorted = view.byType || view.byName;
 		return (
 			<Box
 				sx={{
@@ -345,22 +429,22 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 							</IconButton>
 						</span>
 					</Tooltip>
-					<Tooltip title={I18n.t('hk_Move up')}>
+					<Tooltip title={I18n.t(sorted ? 'hk_Move needs knob order' : 'hk_Move up')}>
 						<span>
 							<IconButton
 								size="small"
-								disabled={selected <= 0}
+								disabled={sorted || selected <= 0}
 								onClick={this.move(-1)}
 							>
 								<IconUp fontSize="small" />
 							</IconButton>
 						</span>
 					</Tooltip>
-					<Tooltip title={I18n.t('hk_Move down')}>
+					<Tooltip title={I18n.t(sorted ? 'hk_Move needs knob order' : 'hk_Move down')}>
 						<span>
 							<IconButton
 								size="small"
-								disabled={selected >= devices.length - 1}
+								disabled={sorted || selected >= devices.length - 1}
 								onClick={this.move(1)}
 							>
 								<IconDown fontSize="small" />
@@ -379,6 +463,23 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 						</span>
 					</Tooltip>
 				</Box>
+				<Box sx={{ display: 'flex', gap: 1, px: 1, pb: 1 }}>
+					{(['byType', 'byName'] as const).map(key => (
+						<Tooltip
+							key={key}
+							title={I18n.t('hk_Only this list')}
+						>
+							<Chip
+								size="small"
+								label={I18n.t(key === 'byType' ? 'hk_By type' : 'hk_A–Z')}
+								color={view[key] ? 'primary' : 'default'}
+								variant={view[key] ? 'filled' : 'outlined'}
+								aria-pressed={view[key]}
+								onClick={this.toggleView(key)}
+							/>
+						</Tooltip>
+					))}
+				</Box>
 				{devices.some(DeviceEditor.homeless) ? (
 					<Alert
 						severity="warning"
@@ -389,49 +490,19 @@ class DeviceEditor extends ConfigGeneric<ConfigGenericProps, DeviceEditorState> 
 				) : null}
 				<List
 					dense
+					disablePadding /* otherwise rows shine through above the heading of a group */
 					sx={{ overflowY: 'auto', maxHeight: { md: 'calc(100vh - 300px)' }, minHeight: 120 }}
 				>
-					{devices.map((dev, i) => {
-						const t = TYPES[dev.type || ''] || TYPES.switch;
-						return (
-							<ListItemButton
-								key={i}
-								selected={i === selected}
-								onClick={() => this.setState({ selected: i })}
-								sx={{ opacity: dev.enabled === false ? 0.5 : 1, pr: 0.5 }}
-							>
-								<ListItemIcon sx={{ minWidth: 34 }}>
-									<t.Icon sx={{ color: i === selected ? 'inherit' : t.color }} />
-								</ListItemIcon>
-								<ListItemText
-									primary={dev.name || I18n.t('hk_unnamed')}
-									secondary={this.roomOf(dev)}
-									slotProps={{
-										primary: { noWrap: true },
-										secondary: {
-											noWrap: true,
-											sx:
-												i === selected
-													? { color: 'inherit', opacity: 0.8 }
-													: DeviceEditor.homeless(dev)
-														? { color: 'warning.main' }
-														: undefined,
-										},
-									}}
-								/>
-								{dev.favorite ? <IconStar sx={{ fontSize: 16, color: '#FFB347', mr: 0.5 }} /> : null}
-								<Tooltip title={I18n.t('hk_Active')}>
-									<Checkbox
-										size="small"
-										checked={dev.enabled !== false}
-										onClick={e => e.stopPropagation()}
-										onChange={this.toggle(i)}
-										sx={i === selected ? { '&, &.Mui-checked': { color: 'inherit' } } : undefined}
-									/>
-								</Tooltip>
-							</ListItemButton>
-						);
-					})}
+					{this.groups().map(g => (
+						<React.Fragment key={g.type}>
+							{g.type ? (
+								<ListSubheader sx={{ lineHeight: '32px', bgcolor: 'background.paper' }}>
+									{TYPES[g.type] ? I18n.t(`hk_type ${g.type}`) : g.type} ({g.items.length})
+								</ListSubheader>
+							) : null}
+							{g.items.map(i => this.renderRow(i))}
+						</React.Fragment>
+					))}
 					{!devices.length ? (
 						<Typography
 							variant="body2"

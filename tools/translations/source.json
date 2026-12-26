@@ -188,5 +188,20 @@
 	"hk_Not on the knobs: %s": "Not on the knobs, as they have no room: %s",
 	"hk_Check the settings": "Please check these settings:",
 	"hk_%s devices in %s rooms": "Saved settings – devices: %s, rooms: %s",
-	"cfg_Commands to (optional)": "Commands to (optional)"
+	"cfg_Commands to (optional)": "Commands to (optional)",
+	"hk_By type": "By type",
+	"hk_A–Z": "A–Z",
+	"hk_Only this list": "Only changes this list; the order on the knobs stays.",
+	"hk_Move needs knob order": "The arrows change the order on the knobs. Switch off \"By type\" and \"A–Z\" first.",
+	"hk_type light": "Lights",
+	"hk_type switch": "Switches",
+	"hk_type blind": "Blinds",
+	"hk_type thermostat": "Thermostats",
+	"hk_type scene": "Scenes",
+	"hk_type sensor": "Sensors",
+	"hk_type energy": "Electricity",
+	"hk_type gas": "Gas",
+	"hk_type water": "Water",
+	"hk_Delete knob %s?": "Delete %s? If it connects again later, it has to be paired anew with its code.",
+	"hk_%s not deleted": "%s could not be deleted. A knob that is connected cannot be deleted."
 }

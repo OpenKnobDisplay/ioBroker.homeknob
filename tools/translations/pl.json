@@ -188,5 +188,20 @@
 	"hk_Not on the knobs: %s": "Bez pomieszczenia, dlatego nie ma ich na urządzeniach Knob: %s",
 	"hk_Check the settings": "Sprawdź te ustawienia:",
 	"hk_%s devices in %s rooms": "Zapisane ustawienia – urządzenia: %s, pomieszczenia: %s",
-	"cfg_Commands to (optional)": "Polecenia do (opcjonalnie)"
+	"cfg_Commands to (optional)": "Polecenia do (opcjonalnie)",
+	"hk_By type": "Według typu",
+	"hk_A–Z": "A–Z",
+	"hk_Only this list": "Zmienia tylko tę listę; kolejność na urządzeniach Knob pozostaje bez zmian.",
+	"hk_Move needs knob order": "Strzałki zmieniają kolejność na urządzeniach Knob. Najpierw wyłącz „Według typu” i „A–Z”.",
+	"hk_type light": "Światła",
+	"hk_type switch": "Przełączniki",
+	"hk_type blind": "Rolety",
+	"hk_type thermostat": "Termostaty",
+	"hk_type scene": "Sceny",
+	"hk_type sensor": "Czujniki",
+	"hk_type energy": "Prąd",
+	"hk_type gas": "Gaz",
+	"hk_type water": "Woda",
+	"hk_Delete knob %s?": "Usunąć %s? Jeśli później połączy się ponownie, trzeba go będzie sparować od nowa za pomocą kodu.",
+	"hk_%s not deleted": "Nie udało się usunąć %s. Połączonego urządzenia Knob nie można usunąć."
 }

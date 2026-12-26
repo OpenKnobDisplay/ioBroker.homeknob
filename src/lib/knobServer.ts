@@ -170,6 +170,15 @@ export class KnobServer {
 	}
 
 	/**
+	 * Is this knob connected, accepted or waiting for its code?
+	 *
+	 * @param id - Knob id
+	 */
+	public isConnected(id: string): boolean {
+		return [...this.sessions].some(s => s.knob?.id === id || s.pending?.id === id);
+	}
+
+	/**
 	 * Knob waiting for pairing that shows this code.
 	 *
 	 * @param code - Code the user typed (spaces are ignored)
@@ -275,15 +284,11 @@ export class KnobServer {
 		ws.on('close', () => {
 			s.endHello?.();
 			this.sessions.delete(s);
-			if (s.knob && !this.isConnected(s.knob.id)) {
+			if (s.knob && !this.onlineKnobs().includes(s.knob.id)) {
 				void this.hooks.onlineChanged(s.knob.id, false);
 			}
 		});
 		ws.on('error', e => this.hooks.log.debug(`socket error: ${e.message}`));
-	}
-
-	private isConnected(id: string): boolean {
-		return [...this.sessions].some(s => s.knob?.id === id);
 	}
 
 	private dropIdle(): void {

@@ -760,7 +760,35 @@ const C = {
 		'No devices yet: add one above from an ioBroker object, or with +.',
 		'Noch keine Geräte: oben aus einem ioBroker-Objekt hinzufügen oder mit +.',
 	],
+	/* order of the device list, names of its groups */
+	'hk_By type': ['By type', 'Nach Typ'],
+	'hk_A–Z': ['A–Z', 'A–Z'],
+	'hk_Only this list': [
+		'Only changes this list; the order on the knobs stays.',
+		'Ändert nur diese Liste; die Reihenfolge auf den Knobs bleibt.',
+	],
+	'hk_Move needs knob order': [
+		'The arrows change the order on the knobs. Switch off "By type" and "A–Z" first.',
+		'Die Pfeile ändern die Reihenfolge auf den Knobs. Dafür „Nach Typ“ und „A–Z“ ausschalten.',
+	],
+	'hk_type light': ['Lights', 'Lichter'],
+	'hk_type switch': ['Switches', 'Schalter'],
+	'hk_type blind': ['Blinds', 'Rollläden'],
+	'hk_type thermostat': ['Thermostats', 'Thermostate'],
+	'hk_type scene': ['Scenes', 'Szenen'],
+	'hk_type sensor': ['Sensors', 'Sensoren'],
+	'hk_type energy': ['Electricity', 'Strom'],
+	'hk_type gas': ['Gas', 'Gas'],
+	'hk_type water': ['Water', 'Wasser'],
 	/* tab Knobs */
+	'hk_Delete knob %s?': [
+		'Delete %s? If it connects again later, it has to be paired anew with its code.',
+		'%s löschen? Verbindet er sich später wieder, muss er mit seinem Code neu gekoppelt werden.',
+	],
+	'hk_%s not deleted': [
+		'%s could not be deleted. A knob that is connected cannot be deleted.',
+		'%s konnte nicht gelöscht werden. Ein verbundener Knob lässt sich nicht löschen.',
+	],
 	hk_Connected: ['Connected', 'Verbunden'],
 	'hk_Not connected': ['Not connected', 'Nicht verbunden'],
 	'hk_Waits for its code': ['Waits for its code', 'Wartet auf den Code'],

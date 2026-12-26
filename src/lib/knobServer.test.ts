@@ -163,6 +163,21 @@ describe('KnobServer', () => {
 		assert.ok(key.length >= 24);
 	});
 
+	it('counts a knob as connected from its code on until it leaves', async () => {
+		const c = new Client(server.port);
+		await c.open();
+		assert.equal(server.isConnected(KNOB), false);
+		c.send({ t: 'hello', v: 1, knob: KNOB });
+		await c.next('welcome');
+		assert.equal(server.isConnected(KNOB), true);
+		assert.deepEqual(server.onlineKnobs(), []);
+		c.close();
+		for (let i = 0; i < 50 && server.isConnected(KNOB); i++) {
+			await new Promise(resolve => setTimeout(resolve, 10));
+		}
+		assert.equal(server.isConnected(KNOB), false);
+	});
+
 	it('accepts a paired knob with its key, sends the layout and values', async () => {
 		const key = await pair();
 		const c = new Client(server.port);

@@ -188,5 +188,20 @@
 	"hk_Not on the knobs: %s": "Sin habitación, por eso no aparecen en los Knobs: %s",
 	"hk_Check the settings": "Compruebe estos ajustes:",
 	"hk_%s devices in %s rooms": "Ajustes guardados – dispositivos: %s, habitaciones: %s",
-	"cfg_Commands to (optional)": "Órdenes a (opcional)"
+	"cfg_Commands to (optional)": "Órdenes a (opcional)",
+	"hk_By type": "Por tipo",
+	"hk_A–Z": "A–Z",
+	"hk_Only this list": "Solo cambia esta lista; el orden en los Knobs se mantiene.",
+	"hk_Move needs knob order": "Las flechas cambian el orden en los Knobs. Desactive antes «Por tipo» y «A–Z».",
+	"hk_type light": "Luces",
+	"hk_type switch": "Interruptores",
+	"hk_type blind": "Persianas",
+	"hk_type thermostat": "Termostatos",
+	"hk_type scene": "Escenas",
+	"hk_type sensor": "Sensores",
+	"hk_type energy": "Electricidad",
+	"hk_type gas": "Gas",
+	"hk_type water": "Agua",
+	"hk_Delete knob %s?": "¿Eliminar %s? Si vuelve a conectarse más tarde, habrá que emparejarlo de nuevo con su código.",
+	"hk_%s not deleted": "No se pudo eliminar %s. Un Knob conectado no se puede eliminar."
 }
